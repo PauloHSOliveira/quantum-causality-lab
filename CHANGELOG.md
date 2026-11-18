@@ -1,3 +1,13 @@
+## 0.3.0a1 — Sprint 3 (2026-11-18)
+
+- Instância SDP de distância diamante com certificados primal/dual exatos e coincidência de objetivos (`3/40000`).
+- Verificador de inviabilidade por Farkas sobre cone PSD `S_+^2`, com adjunto recomputado e margem estrita `−2`.
+- Família sintética FO de quatro slots; certificado dual uniforme `δ ≤ 1/10000`, 25 testes racionais e propagação condicional `κ²δ ≤ 3969/10000`.
+- Verificador de artefato independente do gerador (usa núcleo comum de aritmética exata); testes negativos para certificados alterados.
+- CVXPY opcional, sem execução de solver neste ambiente. Sem resultados QCS-01 ou QC-CC.
+- A comparação MATLAB/Octave, o gate de capacidade e a transcrição integral QC-CC continuam bloqueios explícitos.
+
+
 ## 0.2.0a1 — Sprint 2 (2026-11-18)
 
 - Congelada a seleção de 35 rotações, SHA-256 reprodutível e menor modular não nulo em F11/F101.

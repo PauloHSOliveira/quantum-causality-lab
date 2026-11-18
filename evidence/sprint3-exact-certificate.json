@@ -1,0 +1,323 @@
+{
+  "basis_id": "QCL-A5-BASIS-35-v1",
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "diamond_exact": {
+    "delta_choi": [
+      [
+        "1/20000",
+        "0",
+        "0",
+        "1/10000"
+      ],
+      [
+        "0",
+        "-1/20000",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1/20000",
+        "0"
+      ],
+      [
+        "1/10000",
+        "0",
+        "0",
+        "1/20000"
+      ]
+    ],
+    "dual": {
+      "mu": "3/40000",
+      "objective": "3/40000",
+      "y": [
+        [
+          "3/40000",
+          "0",
+          "0",
+          "3/40000"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "3/40000",
+          "0",
+          "0",
+          "3/40000"
+        ]
+      ]
+    },
+    "evidence_level": "VERIFIED_EXACT_TOY_SDP",
+    "half_diamond_optimum": "3/40000",
+    "primal": {
+      "objective": "3/40000",
+      "rho": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "x": [
+        [
+          "1/4",
+          "0",
+          "0",
+          "1/4"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1/4",
+          "0",
+          "0",
+          "1/4"
+        ]
+      ]
+    },
+    "result": "EXACT_PRIMAL_DUAL_MATCH",
+    "theta": "1/10000"
+  },
+  "farkas_infeasible": {
+    "a_matrices": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          "1/2"
+        ],
+        [
+          "1/2",
+          0
+        ]
+      ]
+    ],
+    "adjoint": [
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "b": [
+      "0",
+      "0",
+      "1"
+    ],
+    "evidence_level": "VERIFIED_EXACT_TOY_FARKAS",
+    "margin": "-2",
+    "scope": "PSD cone S_+^2, not QC-CC",
+    "y": [
+      "1",
+      "1",
+      "-2"
+    ]
+  },
+  "four_slot_toy": {
+    "evidence_level": "PROVEN_MATH_PLUS_EXACT_TOY_CHECKS",
+    "pairs": [
+      {
+        "a": "I",
+        "b": "I",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "I",
+        "b": "X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "I",
+        "b": "Z",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "I",
+        "b": "D",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "I",
+        "b": "noisy-X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "X",
+        "b": "I",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "X",
+        "b": "X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "X",
+        "b": "Z",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "X",
+        "b": "D",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "X",
+        "b": "noisy-X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "Z",
+        "b": "I",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "Z",
+        "b": "X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "Z",
+        "b": "Z",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "Z",
+        "b": "D",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "Z",
+        "b": "noisy-X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "D",
+        "b": "I",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "D",
+        "b": "X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "D",
+        "b": "Z",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "D",
+        "b": "D",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "D",
+        "b": "noisy-X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "noisy-X",
+        "b": "I",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "noisy-X",
+        "b": "X",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "noisy-X",
+        "b": "Z",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "noisy-X",
+        "b": "D",
+        "dual_upper": "1/10000"
+      },
+      {
+        "a": "noisy-X",
+        "b": "noisy-X",
+        "dual_upper": "1/10000"
+      }
+    ],
+    "sampled_pair_coverage": "25 exact rational examples, not the 1225 A5 pairs",
+    "strategy": "fixed order B1 A1 B2 A2; comparator (1-theta)T+theta D",
+    "symbolic_witness": "For any CPTP A,B, Y=theta J_T; Y-Delta=theta J_D >=0; Tr_out(Y)=theta I",
+    "uniform_delta_upper": "1/10000",
+    "verified_rational_pairs": 25
+  },
+  "interpolation": {
+    "condition": "Same deterministic four-slot process, both repeated-channel basis expansions; eta,lambda<1",
+    "finite_basis_error_upper": "1/10000",
+    "kappa_upper_per_box": "63",
+    "not_a_qcs01_result": true,
+    "status": "CONDITIONAL_ON_VERIFIED_SPRINT2_KAPPA_AND_UNIFORM_FINITE_ERROR",
+    "tighter_direct_toy_bound": "1/10000",
+    "universal_upper": "3969/10000"
+  },
+  "schema_version": "QCL-S3-CERT-1",
+  "scope": "SYNTHETIC_FO_4SLOTS_ONLY; NOT QUANTUM_SWITCH; NOT QCS-01",
+  "selection_sha256": "87b029c74932768dc4fdaff8a8ceaf6f63e9da42bac8d32691b35572a9d6cd60",
+  "solver": {
+    "name": null,
+    "reason": "Exact analytic primal and dual witnesses; no CVXPY available in execution environment",
+    "status": "NOT_RUN"
+  },
+  "source_sha256": {
+    "evidence/basis-35-manifest.json": "d7e972bf202034029781bd462f12cacac687ee1137d4ceeccba611ce534aae92",
+    "evidence/kappa0-rigorous-bound.json": "373fc18b11d74b818d93692c942321106134cf276fe6401d55fe276cca8465a0",
+    "scripts/run_sprint3.py": "730fcfa218b47d4926d942a5555dd99395c676668e60d6145f6477c4d9ebe2b2",
+    "scripts/verify_sprint3_certificate.py": "bd0dc9ecf73bf2b6669e297aab5047543fdcdcc6949f382aaf8376534f6fec33",
+    "src/qclab/certification.py": "60f162b1273a4ced73ed6767c384d06adbd7e61ff0146eb3c2667e58caaff227",
+    "src/qclab/sdp_optional.py": "c099913703e2c386843908d3555f90da3151e68d5ce8e8233e095d439bc46b78"
+  },
+  "version": "0.3.0a1"
+}

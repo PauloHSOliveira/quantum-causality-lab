@@ -1,10 +1,31 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.2.0a1` — **Sprint 2 (base icosaédrica canônica e limite rigoroso de κ), implementação local testada**.
+**Versão:** `0.3.0a1` — **Sprint 3 (certificados exatos de SDPs sintéticos e propagação de κ), testes locais**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprint 0 ainda possui P0 pendentes; não há SDP QC-CC nem conclusão de QCS-01.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
+
+
+## Sprint 3 — Certificação exata de problemas pequenos
+
+**Verificação local:** 101 testes aprovados. GitHub Actions desativado operacionalmente por limite de minutos.
+
+- `src/qclab/certification.py`: verificadores PSD por menores principais racionais, dual de metade da norma diamante, primal correspondente e Farkas com adjunto calculado. Limitado a matrizes reais simétricas pequenas; não é um solver geral.
+- `src/qclab/sdp_optional.py`: solucionador CVXPY opcional, sempre marcado `UNVERIFIED_NUMERIC`. Não foi executado nesta entrega.
+- `scripts/run_sprint3.py`: serializa testemunhas sintéticas.
+- `scripts/verify_sprint3_certificate.py`: revalida testemunhas serializadas e hashes sem chamar o gerador.
+- `docs/SPRINT-3-STATUS.md`: derivação completa, escopos e pendências.
+
+Resultado analítico do exemplo: `½||I-[(1-θ)I+θD]||⋄=3/40000` para `θ=1/10000`, primal=dual exatos. Exemplo de quatro slots em **ordem fixa**, NÃO o quantum switch: erro em base `≤1/10000`, cota condicional por `κ` `≤3969/10000`.
+
+```bash
+python scripts/verify_sprint2_certificate.py
+python scripts/run_sprint3.py
+python scripts/verify_sprint3_certificate.py
+```
+
+A Sprint 3 **não** executa um SDP QC-CC ou QCS-01, nem substitui a validação MATLAB/Octave.
 
 ## Estrutura
 

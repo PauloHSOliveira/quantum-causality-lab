@@ -1,0 +1,64 @@
+{
+  "evidence_classifications": {
+    "conditioning": "NUMERICAL_ESTIMATE",
+    "cvxpy": "NOT_RUN",
+    "farkas": "VERIFIED_EXACT_TOY_FARKAS",
+    "interpolation": "CONDITIONAL_ON_SPRINT2_KAPPA",
+    "qcs01": "UNKNOWN",
+    "small_sdp": "VERIFIED_EXACT_TOY_SDP"
+  },
+  "exact_certification": {
+    "certificate": "evidence/sprint3-exact-certificate.json",
+    "diamond_sdp": {
+      "dual_objective": "3/40000",
+      "primal_objective": "3/40000",
+      "scope": "toy qubit identity vs convex depolarizing mixture",
+      "solver_run": false,
+      "status": "VERIFIED_EXACT_TOY_SDP"
+    },
+    "farkas": {
+      "cone": "S_+^2 real symmetric",
+      "margin": "-2",
+      "status": "VERIFIED_EXACT_TOY_FARKAS"
+    },
+    "four_slot": {
+      "interpolation_upper_conditional": "3969/10000",
+      "note": "uniform bound proved symbolically for arbitrary CPTP channels; 25 are extra exact checks",
+      "rational_pairs": 25,
+      "scope": "synthetic fixed-order, not quantum switch",
+      "uniform_diamond_upper": "1/10000"
+    },
+    "verifier": "scripts/verify_sprint3_certificate.py"
+  },
+  "execution": "LOCAL_ONLY; NO_GITHUB_ACTIONS",
+  "open_blockers": {
+    "S0-P0-05": "QC-CC proposition-5 constraints not transcribed/validated",
+    "S0-P0-06": "FO/QC-CC solver capacity gate unavailable",
+    "S0-P0-09": "MATLAB/Octave linkFAST.m not executed; conceptual mapping only"
+  },
+  "project": "Quantum Causality Lab",
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "junit": "evidence/sprint3-pytest.xml",
+    "skipped": 0,
+    "tests": 101
+  },
+  "reference_spec": "QCL-MATH-001/v0.2.1",
+  "source_sha256": {
+    "docs/SPRINT-3-STATUS.md": "f60ad02bf873c7c50302db65703a4a58a53068fb5d083c7849f3c3e4e64da228",
+    "scripts/run_sprint3.py": "730fcfa218b47d4926d942a5555dd99395c676668e60d6145f6477c4d9ebe2b2",
+    "scripts/verify_sprint3_certificate.py": "bd0dc9ecf73bf2b6669e297aab5047543fdcdcc6949f382aaf8376534f6fec33",
+    "src/qclab/certification.py": "60f162b1273a4ced73ed6767c384d06adbd7e61ff0146eb3c2667e58caaff227",
+    "src/qclab/sdp_optional.py": "c099913703e2c386843908d3555f90da3151e68d5ce8e8233e095d439bc46b78",
+    "tests/test_sprint3_certification.py": "c44cf2d53f0148e231f91262623e72a4ac41e475e63d7e972052f6a476937d41"
+  },
+  "sprint": 3,
+  "sprint2_reverification": {
+    "basis_selection_sha256": "87b029c74932768dc4fdaff8a8ceaf6f63e9da42bac8d32691b35572a9d6cd60",
+    "kappa_upper_rational": "7822560618488801431/125000000000000000",
+    "rank": 35,
+    "reconstruction_exact_entries": 6000
+  },
+  "version": "0.3.0a1"
+}
