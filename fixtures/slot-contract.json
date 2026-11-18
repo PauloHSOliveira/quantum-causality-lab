@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "choi_axes": ["channel.in", "channel.out"],
+  "external_axes": ["C.in", "T.in", "C.out", "T.out"],
+  "physical_slots": ["A1", "A2", "B1", "B2"],
+  "channel_identity_mapping": {"A1": "A", "A2": "A", "B1": "B", "B2": "B"},
+  "channel_family": "(1-eta) U(.)U^dagger + eta Tr(.) I/2",
+  "primary_eta": "1/2",
+  "primary_lambda": "1/2",
+  "final_basis_sha256": null,
+  "final_basis_status": "SPRINT_2_PENDING"
+}

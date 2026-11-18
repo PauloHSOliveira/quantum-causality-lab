@@ -1,0 +1,45 @@
+{
+  "status": "UNVALIDATED_DIMENSION_INVENTORY",
+  "warning": "Candidate upper-scale blocks, not actual solver matrix list; source Proposition 5 slot mapping remains blocking.",
+  "FO_base_4slots_dim": 256,
+  "FO_full_control_target_dim": 4096,
+  "FO_full_control_target_dense_complex128_MiB": 256,
+  "QC_CC_candidate_history_blocks": [
+    {
+      "stage": 1,
+      "history_count": 4,
+      "candidate_Hilbert_dim": 8,
+      "per_dense_PSD_complex128_MiB": 0.001,
+      "aggregate_MiB": 0.004
+    },
+    {
+      "stage": 2,
+      "history_count": 12,
+      "candidate_Hilbert_dim": 32,
+      "per_dense_PSD_complex128_MiB": 0.016,
+      "aggregate_MiB": 0.188
+    },
+    {
+      "stage": 3,
+      "history_count": 24,
+      "candidate_Hilbert_dim": 128,
+      "per_dense_PSD_complex128_MiB": 0.25,
+      "aggregate_MiB": 6.0
+    },
+    {
+      "stage": 4,
+      "history_count": 24,
+      "candidate_Hilbert_dim": 512,
+      "per_dense_PSD_complex128_MiB": 4.0,
+      "aggregate_MiB": 96.0
+    },
+    {
+      "stage": "terminal",
+      "history_count": 24,
+      "candidate_Hilbert_dim": 4096,
+      "per_dense_PSD_complex128_MiB": 256.0,
+      "aggregate_MiB": 6144.0
+    }
+  ],
+  "total_hypothetical_dense_MiB": 6246.192
+}
