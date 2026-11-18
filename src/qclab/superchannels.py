@@ -53,7 +53,11 @@ def simulate_switch_with_known_channel(unknown: Choi, known: Choi) -> Choi:
 
     Access assumption: coherent control of an implementation of the *known*
     Stinespring dilation, not coherent control of an unknown black box.
-    Uses one call to unknown; the known dilation is applied once per branch.
+    Black-box query budget: unknown=1, known=0 (known is a supplied
+    channel description with a coherently controllable unitary dilation).
+    There are TWO controlled dilation gates: one placed before unknown on
+    branch |1>, and the other after unknown on branch |0>; each path
+    activates the dilation once. These known operations are NOT free gates.
     Returns a Choi channel on control⊗target (both input and output dimension 4).
     """
     if not (is_cptp(unknown) and is_cptp(known)):

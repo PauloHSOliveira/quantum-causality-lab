@@ -1,6 +1,6 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.1.0a1` — **Sprint 1 (núcleo de canais), implementação inicial testada localmente**.
+**Versão:** `0.2.0a1` — **Sprint 2 (base icosaédrica canônica e limite rigoroso de κ), implementação local testada**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprint 0 ainda possui P0 pendentes; não há SDP QC-CC nem conclusão de QCS-01.
 
@@ -16,10 +16,13 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 | `src/qclab/superchannels.py` | Supercanal serial de um slot e switch de canal desconhecido com segundo canal **conhecido** por dilatação de Stinespring controlada |
 | `src/qclab/distances.py` | Referência analítica de distância diamante e backend numérico **opcional e não certificado** |
 | `src/qclab/exact.py` | Campo exato `Q(sqrt(5))`, grupo icosaédrico e 60 rotações |
+| `src/qclab/basis.py` | Seleção congelada de 35 rotações, transformação exata, fator de reconstrução κ e coeficientes por caracteres do grupo |
 | `src/qclab/certificates.py` | Menores modulares não nulos; posto 35 certificado com limite superior teórico |
 | `src/qclab/validation.py` | Fixture didática de Farkas; **não** verifica certificados QC-CC |
 | `scripts/run_sprint0.py` | Auditoria matemática do protótipo icosaédrico |
 | `scripts/run_sprint1.py` | Fixture determinística PTM/Bloch e caso de Stinespring conhecido |
+| `scripts/run_sprint2.py` | Seleção, certificados e auditoria da Sprint 2 |
+| `scripts/verify_sprint2_certificate.py` | Verificação independente do gerador de provas serializadas |
 | `docs/specs-v0.2.1/` | Documentos normativos científicos, de engenharia e visualização |
 | `evidence/` | Resultados reproduzíveis e hashes de origem; diferenciar evidência de prova |
 
@@ -32,6 +35,8 @@ python -m pip install -e '.[dev]'
 python -m pytest
 python scripts/run_sprint0.py
 python scripts/run_sprint1.py
+python scripts/run_sprint2.py
+python scripts/verify_sprint2_certificate.py
 python scripts/estimate_sdp_memory.py
 ```
 
@@ -42,6 +47,17 @@ python -m pip install -e '.[sdp]'
 ```
 
 Esta fase **não exige GitHub Actions**. A execução local é a referência operacional enquanto não houver minutos disponíveis.
+
+## Sprint 2 — resumo científico
+
+A versão fixa a base `QCL-A5-BASIS-35-v1` (35 das 60 rotações), com SHA-256 da seleção, certificados modulares, transformação exata das 60 amostras, e demonstra uma **cota superior rigorosa** `κ₀ < 63` para a base selecionada, válida para `η<1`. O condicionamento da representação bruta e a cota algébrica κ são quantidades distintas. Não é prova de simulabilidade ou impossibilidade do quantum switch com duas caixas desconhecidas.
+
+- [Sprint 2 — prova e certificado](docs/SPRINT-2-PROOF.md)
+- [Sprint 2 — status, resultados e limitações](docs/SPRINT-2-STATUS.md)
+- [Manifesto e hash da seleção](evidence/basis-35-manifest.json)
+- [Certificado exato e matriz de reconstrução](evidence/basis-35-exact-certificate.json)
+- [Cota rigorosa de κ₀](evidence/kappa0-rigorous-bound.json)
+- [Diagnóstico numérico de condicionamento](evidence/sprint2-conditioning.json)
 
 ## Evidências e escopo
 

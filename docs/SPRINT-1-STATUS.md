@@ -2,7 +2,7 @@
 
 **Versão:** `0.1.0a1`
 **Contrato:** `QCL-MATH-001/v0.2.1` (inalterado)
-**Status:** núcleo de canais implementado e testado localmente; Sprint 1 ainda **não** é considerada cientificamente encerrada.
+**Status:** Sprint 1 **funcionalmente completa** (núcleo de canais; clarificações de API documentadas na Sprint 2). O fechamento formal depende de revisão externa e verificações cruzadas S0-P0-09; S0-P0-06 é gate de execução antes dos SDPs, não requisito funcional de Sprint 1.
 
 ## Escopo realizado
 
@@ -41,3 +41,11 @@ python -m pip install -e '.[sdp]'
 ```
 
 Nenhum resultado desta sprint implica que o tempo inexista, que a causalidade seja emergente, ou que o quantum switch de dois canais desconhecidos seja impossível de simular com QC-CC.
+
+## Encaminhamento de pendências herdadas (revisão DeepSeek)
+
+- `S0-P0-09` / `S0-P0-02`: equivalência executada com MATLAB/Octave permanece **pendente**; é bloqueio da Sprint 4 (FO SDP), não da Sprint 2.
+- `S0-P0-06`: gate de capacidade real exige blocos PSD, variáveis, equações, RAM de canonicalização e do solver; sem transcrição das restrições os campos permanecem **BLOCKED**, não números inventados. Bloqueia jobs de otimização, não álgebra exata da Sprint 2.
+- `S0-P0-05`: caracterização completa QC-CC para quatro slots continua bloqueante antes de qualquer SDP QC-CC.
+
+**Clarificações incorporadas:** ângulo físico SO(3) na API SU(2), PTM restrita a qubits, contagem `unknown=1`, `known oracle=0` com duas posições de dilatação conhecida controlada.

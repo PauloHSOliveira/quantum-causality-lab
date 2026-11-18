@@ -1,3 +1,13 @@
+## 0.2.0a1 — Sprint 2 (2026-11-18)
+
+- Congelada a seleção de 35 rotações, SHA-256 reprodutível e menor modular não nulo em F11/F101.
+- Implementada eliminação exata em Q(√5), inversão e verificação das 6.000 coordenadas.
+- Implementado limite rigoroso de κ₀ < 63 por frame do A5 e intervalos racionais.
+- Comparadas seleção greedy exata/modular e seleção RRQR congelada; registrados diagnósticos de condicionamento.
+- Incluído verificador separado que valida o certificado serializado sem chamar a geração da inversa.
+- Esclarecidos ângulo espacial SO(3), PTM apenas qubit, orçamento de consultas da dilatação Stinespring conhecida.
+- Nenhum solver QC-CC implementado; limites e pendências herdadas preservados.
+
 # Changelog
 
 ## 0.1.0a1 — Sprint 1, núcleo científico de canais

@@ -3,6 +3,7 @@
     "half_diamond_unitary_vs_depolarizing_qubit": 0.75
   },
   "bloch_scene": {
+    "angle_convention": "physical Bloch SO(3) rotation angle; SU(2) U=exp(-i theta n.sigma/2)",
     "angle_radians": 1.5707963267948966,
     "axis": [
       0.0,
@@ -141,6 +142,28 @@
           ]
         ]
       }
+    ],
+    "su2_matrix_complex_pairs": [
+      [
+        [
+          0.707106781186548,
+          -0.707106781186547
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.707106781186548,
+          0.707106781186547
+        ]
+      ]
     ]
   },
   "conventions_id": "QCL-MATH-001/v0.2.1",
@@ -160,12 +183,13 @@
   "project": "Quantum Causality Lab",
   "source_sha256": {
     "src/qclab/__init__.py": "c42817eb9ef67995dd9dbdc8a527149a625c3a3ee58d62609f072d87bc97686c",
+    "src/qclab/basis.py": "fdc80ad6d756eee4f3088d671b4fb39a67cb1e1183a62c9f194c7ae705fd5ea8",
     "src/qclab/certificates.py": "f29a48b75161aad6cba88ab3cf80c91b53e5796458e9af2aeb78c7a429cab925",
     "src/qclab/channels.py": "ae1cacf75114852b731020c822a12b3e47ef201d32821cd881e1b5723fec3540",
     "src/qclab/distances.py": "1c5bc765c0c06b2b4be0bf2875bbeb7318d8aff37ed0f18c514e1151a526ec9b",
     "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
-    "src/qclab/representations.py": "6e068b1e5a1e0109d9e7c99e220a35a65e7b0d674d4c0b4b376ba37a1275fccc",
-    "src/qclab/superchannels.py": "3572f1b314bf593fffb9e47a18ba480c5fba472a05caf03cb4f72067774bc7b8",
+    "src/qclab/representations.py": "1ff121c093aecb4a1429b493718230d9de1df9c83d747633b1ffcb4cd121fa5c",
+    "src/qclab/superchannels.py": "470048af9b64ef83733067d6bb26f89705478d7e53a9c2d49bfea3efac882ec5",
     "src/qclab/tensors.py": "7ba01349142fa8254f0bd67df72b8a39616220ce77043ff99873f3f988859b1f",
     "src/qclab/validation.py": "bd8d35c0455de7251eb118b4f53a49b7971ef0eecce6de699e93f422fc7a6e47"
   },
@@ -174,6 +198,11 @@
   "switch_known_channel_oracle": {
     "a_eta": 0.5,
     "b_eta": 0.45,
+    "black_box_query_budget": {
+      "known": 0,
+      "unknown": 1
+    },
+    "controlled_known_dilation_gates": 2,
     "frobenius_distance": 0.0,
     "method": "known Stinespring dilation with one unknown use",
     "same_choi_dimension": 16,

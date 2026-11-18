@@ -1,0 +1,118 @@
+{
+  "exact_lexicographic": [
+    {
+      "condition_number": 119.79773551162336,
+      "eta": 0.0,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.07746975759331426
+    },
+    {
+      "condition_number": 317.97415212215,
+      "eta": 0.5,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.01981393594710771
+    },
+    {
+      "condition_number": 7391.0554121034875,
+      "eta": 0.9,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.0008013929854469342
+    },
+    {
+      "condition_number": 737850.8728288619,
+      "eta": 0.99,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 8.018079341665545e-06
+    }
+  ],
+  "fresh_rrqr_candidate_indices": [
+    0,
+    1,
+    3,
+    6,
+    8,
+    9,
+    13,
+    15,
+    16,
+    19,
+    20,
+    21,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    38,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    48,
+    51,
+    52,
+    53,
+    57,
+    58,
+    59
+  ],
+  "fresh_rrqr_matches_frozen": true,
+  "frozen_rrqr": [
+    {
+      "condition_number": 15.167887468118769,
+      "eta": 0.0,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.5751167527632505
+    },
+    {
+      "condition_number": 42.12448551518265,
+      "eta": 0.5,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.14589066368821763
+    },
+    {
+      "condition_number": 1007.4475759669173,
+      "eta": 0.9,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.005873680904240126
+    },
+    {
+      "condition_number": 100692.46393391416,
+      "eta": 0.99,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 5.875404898220188e-05
+    }
+  ],
+  "modular_greedy": [
+    {
+      "condition_number": 119.79773551162336,
+      "eta": 0.0,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.07746975759331426
+    },
+    {
+      "condition_number": 317.97415212215,
+      "eta": 0.5,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.01981393594710771
+    },
+    {
+      "condition_number": 7391.0554121034875,
+      "eta": 0.9,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 0.0008013929854469342
+    },
+    {
+      "condition_number": 737850.8728288619,
+      "eta": 0.99,
+      "rank_relative_1e-10": 35,
+      "smallest_singular": 8.018079341665545e-06
+    }
+  ]
+}

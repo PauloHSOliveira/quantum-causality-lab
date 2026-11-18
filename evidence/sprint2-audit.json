@@ -1,0 +1,43 @@
+{
+  "artifact_sha256": {
+    "basis-35-exact-certificate.json": "f8d51140ab626186b2593eaf89abf3343c7b92924a348af32106e01a6e00c861",
+    "basis-35-manifest.json": "d7e972bf202034029781bd462f12cacac687ee1137d4ceeccba611ce534aae92",
+    "kappa0-rigorous-bound.json": "373fc18b11d74b818d93692c942321106134cf276fe6401d55fe276cca8465a0",
+    "sprint2-conditioning.json": "f2a5d289a1ece836d15ea8cee9322c3fe5a04ca2cd372d8feceabe3ba8d5e342"
+  },
+  "basis_id": "QCL-A5-BASIS-35-v1",
+  "canonical_basis_better_conditioned_eta0": true,
+  "conditional_approximation": "epsilon_universal <= 63*63*delta if both noise parameters <1 and both use this basis",
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "evidence_level": "PROVEN_MATH for exact rank/reconstruction and rational kappa upper; NUMERICAL_ESTIMATE for conditioning",
+  "exact_lexicographic_pivots_match_modular": true,
+  "kappa0_integer_upper": 63,
+  "kappa0_rational_upper": "7822560618488801431/125000000000000000",
+  "noise_invariance": "same selection and alpha(U) for eta<1 by invertible L_t tensor square; eta=1 excluded",
+  "project": "Quantum Causality Lab",
+  "rank": {
+    "proof": "Exact Q(sqrt5) inverse/reconstruction and 2 independent nonzero mod-p minors; upper bound spin0/1/2",
+    "verified": 35
+  },
+  "scope_limits": [
+    "Not an optimum kappa0, conservative upper bound only",
+    "No universal lower bound, impossibility, or QCS-01 SDP",
+    "No MATLAB reference equivalence or full QC-CC Proposition 5",
+    "No independent external review of certificate"
+  ],
+  "selection_sha256": "87b029c74932768dc4fdaff8a8ceaf6f63e9da42bac8d32691b35572a9d6cd60",
+  "source_sha256": {
+    "src/qclab/__init__.py": "c42817eb9ef67995dd9dbdc8a527149a625c3a3ee58d62609f072d87bc97686c",
+    "src/qclab/basis.py": "fdc80ad6d756eee4f3088d671b4fb39a67cb1e1183a62c9f194c7ae705fd5ea8",
+    "src/qclab/certificates.py": "f29a48b75161aad6cba88ab3cf80c91b53e5796458e9af2aeb78c7a429cab925",
+    "src/qclab/channels.py": "ae1cacf75114852b731020c822a12b3e47ef201d32821cd881e1b5723fec3540",
+    "src/qclab/distances.py": "1c5bc765c0c06b2b4be0bf2875bbeb7318d8aff37ed0f18c514e1151a526ec9b",
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "src/qclab/representations.py": "1ff121c093aecb4a1429b493718230d9de1df9c83d747633b1ffcb4cd121fa5c",
+    "src/qclab/superchannels.py": "470048af9b64ef83733067d6bb26f89705478d7e53a9c2d49bfea3efac882ec5",
+    "src/qclab/tensors.py": "7ba01349142fa8254f0bd67df72b8a39616220ce77043ff99873f3f988859b1f",
+    "src/qclab/validation.py": "bd8d35c0455de7251eb118b4f53a49b7971ef0eecce6de699e93f422fc7a6e47"
+  },
+  "sprint": 2,
+  "version": "0.2.0a1"
+}

@@ -6,6 +6,10 @@
 
 O módulo `qclab.representations` exporta `pauli_transfer_matrix(Choi)`, `density_from_bloch(r)`, `bloch_from_density(rho)`, `bloch_action(Choi,r)` e `unitary_from_axis_angle(axis,angle)`.
 
+**Convenção de eixo–ângulo (fechamento S1):** `unitary_from_axis_angle(axis, angle)` recebe `angle=θ` como **ângulo espacial de Bloch**, em radianos. Implementa `U(θ,n) = cos(θ/2) I - i sin(θ/2) n·σ`; não recebe o parâmetro de meia-rotação de SU(2). Para eixo z e θ=π/2 a matriz é `diag(exp(-iπ/4), exp(+iπ/4))`. O fixture `evidence/bloch-scene-fixture.json` inclui `angle_convention` e `su2_matrix_complex_pairs` como pares reais/imaginários.
+
+**Escopo dimensional da PTM:** `pauli_transfer_matrix` implementa **apenas qubit→qubit** e rejeita `d_in ≠ 2` ou `d_out ≠ 2`. O suporte a qutrit em `simulate_switch_with_known_channel` **não** significa suporte a qutrit nesta função. Generalizar exige uma base Hermitiana de `d²` matrizes, por exemplo geradores SU(d) devidamente reescalados para `Tr(G_i G_j)=d δ_ij`, incluindo identidade.
+
 A PTM é real e definida por
 
 \[
@@ -30,7 +34,7 @@ Para canais CPTP, o primeiro vetor-linha é `(1,0,0,0)`, e sua ação sobre Bloc
 W_{ij}=|0\rangle\langle0|\otimes B_j A_i + |1\rangle\langle1|\otimes A_i B_j.
 \]
 
-A construção requer acesso à implementação coerentemente controlável de **known**. Não é um simulador universal com duas caixas-pretas desconhecidas. Seu uso não deve ser rotulado QC-CC(2,2) para QCS-01 sem estabelecer o contrato de recursos correspondente.
+**Contrato de recursos:** uma chamada à caixa-preta `unknown` e **zero** chamadas à caixa-preta `known`, pois `known` é uma descrição conhecida com dilatação controlável. O circuito possui **duas posições de aplicação da dilatação conhecida**, antes e depois de `unknown`, controladas por ramos complementares; cada trajetória ativa uma delas. Portanto `q_unknown=1`, `q_known_oracle=0` não significa custo físico nulo das operações conhecidas. A construção requer acesso à implementação coerentemente controlável de **known**. Não é um simulador universal com duas caixas-pretas desconhecidas. Seu uso não deve ser rotulado QC-CC(2,2) para QCS-01 sem estabelecer o contrato de recursos correspondente.
 
 ## Distância diamante
 

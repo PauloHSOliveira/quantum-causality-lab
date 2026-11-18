@@ -10,6 +10,7 @@ from .channels import Choi, PAULI, apply_choi, is_cptp
 
 
 def pauli_transfer_matrix(channel: Choi) -> np.ndarray:
+    """Qubit-to-qubit only, ordered (I,X,Y,Z); not a qutrit PTM."""
     if not isinstance(channel, Choi) or channel.d_in != 2 or channel.d_out != 2:
         raise ValueError('Pauli transfer requires a labeled qubit-to-qubit Choi operator')
     result = np.array([[np.trace(Pi @ apply_choi(channel, Pj)) / 2
@@ -49,7 +50,11 @@ def bloch_action(channel: Choi, vector: np.ndarray) -> np.ndarray:
 
 
 def unitary_from_axis_angle(axis: np.ndarray, angle: float) -> np.ndarray:
-    """SU(2) lift of Bloch rotation by angle about a normalized real axis."""
+    """SU(2) lift U=cos(theta/2) I - i sin(theta/2) n·sigma.
+
+    `angle`/theta is the physical SO(3) Bloch rotation angle in radians,
+    NOT the half-angle parameter of SU(2). Global phases do not change PTMs.
+    """
     axis = np.asarray(axis, dtype=float)
     if axis.shape != (3,) or not np.all(np.isfinite(axis)) or not np.isfinite(angle):
         raise ValueError('Finite axis and angle required')

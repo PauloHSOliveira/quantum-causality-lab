@@ -31,6 +31,7 @@ def main():
     angle=np.pi / 2
     state=[1.0,0.0,0.0]
     u=unitary_from_axis_angle(axis,angle)
+    su2_matrix_pairs=[[[round(float(z.real),15), round(float(z.imag),15)] for z in row] for row in u]
     for eta in (0.0,0.5,1.0):
         channel=noisy_unitary(u,eta, name='A')
         output=bloch_action(channel,state)
@@ -53,10 +54,15 @@ def main():
             'version':'0.1.0a1','conventions_id':'QCL-MATH-001/v0.2.1',
             'stage':'SCIENCE_CORE_TESTED; NO_QC_CC_RESULT',
             'source_sha256':source_hashes(),
-            'bloch_scene':{'axis':axis,'angle_radians':float(angle),'input':state,'snapshots':fixtures},
+            'bloch_scene':{'axis':axis,'angle_radians':float(angle),
+                           'angle_convention':'physical Bloch SO(3) rotation angle; SU(2) U=exp(-i theta n.sigma/2)',
+                           'su2_matrix_complex_pairs':su2_matrix_pairs,
+                           'input':state,'snapshots':fixtures},
             'switch_known_channel_oracle':{
                 'a_eta':.5,'b_eta':.45,'same_choi_dimension':16,
                 'frobenius_distance':gap,'method':'known Stinespring dilation with one unknown use',
+                'black_box_query_budget':{'unknown':1,'known':0},
+                'controlled_known_dilation_gates':2,
                 'scope':'known B only; does not simulate two unknown boxes'},
             'analytic_reference':{'half_diamond_unitary_vs_depolarizing_qubit':
                                   half_diamond_unitary_vs_depolarizing(2)},
