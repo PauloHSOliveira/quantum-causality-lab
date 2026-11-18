@@ -113,7 +113,13 @@ def link_product_partial_transpose(first: Choi,second: Choi,*,output_label='Z.ou
 
 
 def unitary(U: np.ndarray, *, name='U') -> Choi:
-    return choi_from_kraus([U],f'{name}.in',f'{name}.out')
+    """Construct a unitary channel, rejecting arbitrary non-unitary matrices."""
+    U = np.asarray(U, dtype=np.complex128)
+    if (U.ndim != 2 or U.shape[0] != U.shape[1] or
+            not np.all(np.isfinite(U)) or
+            not np.allclose(U.conj().T @ U, np.eye(U.shape[0]), atol=1e-10, rtol=0)):
+        raise ValueError('U must be a finite square unitary matrix')
+    return choi_from_kraus([U], f'{name}.in', f'{name}.out')
 
 
 def depolarizing(d=2, *, name='D') -> Choi:
@@ -123,12 +129,17 @@ def depolarizing(d=2, *, name='D') -> Choi:
 def noisy_unitary(U: np.ndarray, eta: float, *, name='A') -> Choi:
     if not 0<=eta<=1: raise ValueError('eta must be within [0, 1]')
     u=unitary(U,name=name)
-    dep=depolarizing(U.shape[0],name=name)
+    dep=depolarizing(u.d_in,name=name)
     return Choi((1-eta)*u.data+eta*dep.data,u.input_label,u.output_label,u.d_in,u.d_out)
 
 
 def switch_kraus(kraus_A: Sequence[np.ndarray],kraus_B: Sequence[np.ndarray]):
     """Control first, target second. |0>: A then B, |1>: B then A."""
+    if not kraus_A or not kraus_B:
+        raise ValueError('Both channels require nonempty Kraus representations')
+    d = np.asarray(kraus_A[0]).shape[0]
+    if any(np.asarray(k).shape != (d,d) for k in (*kraus_A, *kraus_B)):
+        raise ValueError('Switch requires equal-dimension square Kraus operators')
     p0=np.array([[1,0],[0,0]],dtype=complex)
     p1=np.array([[0,0],[0,1]],dtype=complex)
     return [np.kron(p0,b@a)+np.kron(p1,a@b) for a in kraus_A for b in kraus_B]
@@ -176,3 +187,20 @@ def sequential_chois(chois: Sequence[Choi]) -> Choi:
     for i,nxt in enumerate(chois[1:],start=2):
         cur=link_product(cur,nxt.relabel(cur.output_label,f'stage{i}'),output_label=f'stage{i}')
     return cur.relabel('T.in','T.out')
+
+
+def channel_to_choi(kraus: Sequence[np.ndarray], *, input_label='X.in', output_label='Y.out') -> Choi:
+    """Explicit interface alias: a channel is represented here by Kraus operators."""
+    return choi_from_kraus(kraus, input_label, output_label)
+
+
+def choi_to_channel(j: Choi, *, tol: float = 1e-10) -> list[np.ndarray]:
+    """Recover one Kraus representation; it is not unique."""
+    if not is_cptp(j, tol=max(1e-9, tol)):
+        raise ValueError('A CPTP Choi operator is required')
+    return kraus_from_choi(j, tol=tol)
+
+
+def compose_channels(first: Choi, second: Choi, *, output_label='Z.out') -> Choi:
+    """Compose channels with explicit physical linked-port labels."""
+    return link_product(first, second, output_label=output_label)

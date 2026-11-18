@@ -1,0 +1,20 @@
+{
+  "status": "EXACT_DENOMINATOR_COPRIMALITY_CHECK",
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "eta": "1/2",
+  "n_rotations": 60,
+  "n_coordinates_per_rotation": 100,
+  "denominators": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "denominators_coprime_to_p": {
+    "F_11": true,
+    "F_101": true
+  },
+  "method": "Full enumeration of rational component denominators in 100 PTM two-copy coordinates for all 60 rotations; direct gcd check"
+}

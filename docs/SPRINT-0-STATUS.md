@@ -23,7 +23,7 @@
 | S0-P0-01 | **PASS protótipo** | `tests/test_channels.py`: identidade, X, Y, Z, H, D, CPTP, aplicação a estados, Choi |
 | S0-P0-02 | **PARCIAL** | ligação direta = fórmula transposição parcial = composição por Kraus nos testes; comparação executada com MATLAB externo pendente |
 | S0-P0-03 | **PARCIAL** | rótulos são checados pelo módulo `Choi`; quatro slots independentes e diagonal repetida testados; manifesto operacional definitivo ainda não existe |
-| S0-P0-04 | **PASS protótipo; escopo limitado** | FO e um circuito adaptativo específico testados; não se provou multilinearidade de todos os históricos QC-CC por seu formalismo SDP completo |
+| S0-P0-04 | **PARCIAL — protótipo testado** | FO e um circuito adaptativo específico testados; não se provou multilinearidade de todos os históricos QC-CC por seu formalismo SDP completo |
 | S0-P0-05 | **BLOQUEADO** | transcrição da Proposição 5 de Wechs para quatro slots e fixtures oficiais N=2,3 ainda pendentes |
 | S0-P0-06 | **PARCIAL** | inventário denso hipotético em `scripts/estimate_sdp_memory.py`; dimensões reais do QC-CC após transcrição continuam pendentes |
 | S0-P0-07 | **PARCIAL** | validador dual testado em fixture PSD de Farkas; adjunto e multiplicadores QC-CC ausentes |
@@ -63,6 +63,12 @@ Isso **não** demonstra crescimento do fator algébrico `κ_η`: para a **mesma 
 3. Mapear as interfaces do *link product* ao arquivo acadêmico `linkFAST.m` em execução independente (se ambiente MATLAB/Octave disponível).
 4. Fixar a política de precisão e de fallback numérico, a partir de resíduos/certificados reproduzíveis.
 5. Revisão cruzada dos resultados e dos artefatos antes de dar a Sprint 0 como concluída.
+
+## 5.1 Adendo do início da Sprint 1 — auditoria formal ainda pendente
+
+- S0-P0-04 reclassificado para **PARCIAL**: a multilinearidade é testada em fixtures adaptativas específicas, não em todos os blocos do modelo QC-CC da Proposição 5.
+- S0-P0-11: as coordenadas de duas cópias em PTM, na instância de teste `eta=1/2`, possuem denominadores em `{1,2,4,8,16,32}`. Todos são invertíveis em `F_11` e `F_101`. Ver `tests/test_sprint1_audit_hardening.py` e `evidence/sprint0-denominator-check.json`.
+- Demais bloqueios P0 não foram promovidos a `VERIFIED`. A Sprint 1 desenvolve o núcleo em paralelo, sem encerrar prematuramente a Sprint 0.
 
 ## 6. Como reproduzir
 

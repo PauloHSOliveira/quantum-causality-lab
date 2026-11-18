@@ -255,10 +255,14 @@
     "source_code_license": "independent implementation; no GPL code copied"
   },
   "input_code_sha256": {
-    "src/qclab/__init__.py": "2cb8a037995ac098eaffd1b4eeb032473e1f0dc45b5d47d82fb5ac1cda8f19a8",
+    "src/qclab/__init__.py": "c42817eb9ef67995dd9dbdc8a527149a625c3a3ee58d62609f072d87bc97686c",
     "src/qclab/certificates.py": "f29a48b75161aad6cba88ab3cf80c91b53e5796458e9af2aeb78c7a429cab925",
-    "src/qclab/channels.py": "cf8878f3cc2594867678b8084597043f8a2bd530f3e4bd6c74a549637209242d",
+    "src/qclab/channels.py": "ae1cacf75114852b731020c822a12b3e47ef201d32821cd881e1b5723fec3540",
+    "src/qclab/distances.py": "1c5bc765c0c06b2b4be0bf2875bbeb7318d8aff37ed0f18c514e1151a526ec9b",
     "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "src/qclab/representations.py": "6e068b1e5a1e0109d9e7c99e220a35a65e7b0d674d4c0b4b376ba37a1275fccc",
+    "src/qclab/superchannels.py": "3572f1b314bf593fffb9e47a18ba480c5fba472a05caf03cb4f72067774bc7b8",
+    "src/qclab/tensors.py": "7ba01349142fa8254f0bd67df72b8a39616220ce77043ff99873f3f988859b1f",
     "src/qclab/validation.py": "bd8d35c0455de7251eb118b4f53a49b7971ef0eecce6de699e93f422fc7a6e47"
   },
   "validation_limits": [

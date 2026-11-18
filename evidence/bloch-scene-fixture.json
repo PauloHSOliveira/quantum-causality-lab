@@ -1,0 +1,144 @@
+{
+  "angle_radians": 1.5707963267948966,
+  "axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "evidence_level": "MODEL_EXACT",
+  "input": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "model": "Bloch",
+  "snapshots": [
+    {
+      "channel_is_cptp": true,
+      "eta": 0.0,
+      "evidence_level": "MODEL_EXACT",
+      "explanation": "Analytic Bloch model, numerically validated fixture",
+      "input_bloch": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "output_bloch": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "ptm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "channel_is_cptp": true,
+      "eta": 0.5,
+      "evidence_level": "MODEL_EXACT",
+      "explanation": "Analytic Bloch model, numerically validated fixture",
+      "input_bloch": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "output_bloch": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "ptm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "channel_is_cptp": true,
+      "eta": 1.0,
+      "evidence_level": "MODEL_EXACT",
+      "explanation": "Analytic Bloch model, numerically validated fixture",
+      "input_bloch": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "output_bloch": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ptm": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ]
+}
