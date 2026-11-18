@@ -1,0 +1,78 @@
+# Quantum Causality Lab — Sprint 4: primeiro marco FO (v0.4.0a1)
+
+**Status: PARCIAL / BLOQUEADO PARA SDP COMPLETO.** Nenhum SDP FO/ABAB foi resolvido, nenhum certificado dual FO foi produzido, nenhum resultado de inviabilidade QCS-01 foi obtido. O runtime disponível não possui CVXPY/Clarabel nem MATLAB/Octave, e a instalação de dependências falhou por falta de acesso à rede. GitHub Actions não foi utilizado.
+
+**Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
+
+## S4-01 — Cross-check independente com a fórmula MATLAB
+
+- Lemos o arquivo acadêmico no commit fixado. A função `linkFAST.m` calcula somente **estado A ligado a canal B**, e utiliza `PermuteSystems(...)`, dependência externa QETLAB que não está contida na rotina.
+- Implementamos duas derivações próprias: `Tr_in[(Aᵀ⊗I)J_B]` com índices explícitos, e uma reexpressão da linha de vetorização `kron(conj(A(:)'),I)` em ordem coluna-major.
+- Testamos **24 exemplos complexos não diagonais**: 8 cada para 2→2, 3→3 e 2→3, comparando com aplicação de Kraus e `apply_choi` local. O caso não Hermitiano é rejeitado pelo validador da reexpressão, pois A representa estado/operador Hermitiano no teste.
+- **PENDENTE:** executar o código MATLAB original (não o reescrever em Python). `scripts/run_linkfast_octave.py` recebe caminhos de `linkFAST.m` e QETLAB, verifica o hash do blob antes de executar e exporta comparação, mas aqui retorna `NOT_RUN: OCTAVE_EXECUTABLE_MISSING`. **Não declarar S0-P0-09 concluído.**
+- O código acadêmico é GPL-3.0; **nenhuma cópia de fonte GPL** é incluída no novo repositório.
+
+## S4-02 — Portão de capacidade de um comb FO, quatro slots
+
+`src/qclab/fo_capacity.py` contabiliza o modelo com PSDs explícitas `W₁,W₂,W₃,W₄,W_F`, fatores `P,I₁,O₁,I₂,O₂,I₃,O₃,I₄,O₄,F` e dimensões externas `P=F=4`, slot `I=O=2`.
+
+| Variável | Resultado |
+|---|---:|
+| Blocos PSD por ordem | 5 |
+| Dimensões dos blocos | 8, 32, 128, 512, 4096 |
+| Parâmetros reais Hermitianos | 17.056.832 |
+| Equações de recursão causal + normalização (entradas Hermitianas brutas) | 1.118.480 |
+| Equações brutas extras em 1.225 pares para Choi 16×16 | 313.600 |
+| Equações brutas totais, caso 1.225 pares com igualdade exata | 1.432.080 |
+| Memória de armazenamento simples dos cinco PSDs complex128 | ≈260,27 MiB |
+| RAM de canonicalização real | **desconhecida** |
+| RAM do solver real | **desconhecida** |
+
+**Atenção:** contagens para o **modelo FO declarado de igualdade de Choi**, não para a variante aproximada com norma diamante. Não estimam igualdade linearmente independente, dados `A`, slack, adjuntos, implementação CVXPY, duplicações de cones ou RAM efetiva; contagens para MIX/QC-CC são diferentes. Não confundir `260 MiB` com custo total do solver. O *gate* falha intencionalmente quando a canonicalização ou o solver não foram medidos, ou quando o teto de parâmetros é ultrapassado. S0-P0-06 **não** está encerrado.
+
+## S4-03 — Núcleo causal FO e alvo quantum switch verdadeiro
+
+- `src/qclab/fo_comb.py`: seis ordens de tipos AABB, etiquetas físicas distintas `A1/A2/B1/B2`, recursão de comb FO com PSDs e igualdades de traço parcial.
+- Instâncias positivas sem memória para 1 e 2 slots, comparando inserção via `einsum` (W process tensor) com composição de canais por Kraus/Choi. Há ainda um **smoke test com 4 slots de qubit, mas dimensões externas P=F=1** para permitir materializar W=256×256. Esse smoke test **não é QCS-01**.
+- `src/qclab/fo_problem.py` gera quatro pares icosaédricos em `η=λ=1/2` com alvo **quantum switch coerente CT→CT**. A candidata FO real é ABAB sem memória, descartando o controle inicial e preparando `|0⟩` no final. Isto é estratégia admissível porém muito restrita, **não o conjunto FO inteiro**.
+- As distâncias Frobenius dos operadores de Choi são **diagnóstico numérico**, não erro diamante e não otimizadas. `half_diamond_error=null`, `solver.status=NOT_RUN`, `qcs01_viability=UNKNOWN` no JSON.
+- **PENDENTE:** modelar a inserção do comb 4-slot com dimensões CT completas no backend de otimização; solver, extração primal-dual, verificador e SDP de viabilidade de verdade. **Não afirmar SDP resolvido.**
+
+## S4-04 — Verificador numérico de combs
+
+- `src/qclab/fo_validation.py`: verifica independentemente rótulos, positividade via `eigvalsh`, Hermiticidade e igualdades de traço causal para blocos externos numéricos. Testes incluem perturbações de normalização e não-Hermitianos.
+- A aceitação é `valid_numeric` e **nunca** `VERIFIED_CERTIFICATE`; `certified_exact_psd=false`. Falta verificar primal e dual de um solver, com margens e intervalos.
+
+## Estado final e dependências
+
+| Etapa | Status | Próxima ação |
+|---|---|---|
+| S4-01 | PARCIAL | Executar a função acadêmica real via Octave/MATLAB + QETLAB |
+| S4-02 | PARCIAL / GATE BLOQUEADO | Instanciar piloto reduzido, medir RAM de canonicalização/solver; redimensionar 4-slot |
+| S4-03 | PARCIAL | Compilar FO/ABAB como SDP com target switch e subset de base em backend apropriado |
+| S4-04 | PARCIAL | Verificar witness do solver e adjunto, com certificado independente |
+| QC-CC | FORA DO ESCOPO | Proposição 5 de Wechs continua P0, Sprint 5 |
+
+### Reproduzir offline
+
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+PYTHONPATH=src python scripts/run_sprint4.py
+PYTHONPATH=src python scripts/verify_sprint4_audit.py
+PYTHONPATH=src python scripts/run_linkfast_octave.py
+```
+
+### Reproduzir comparação MATLAB quando houver dependências
+
+Obter separadamente o código acadêmico `mtcq/switch_simulation` no commit indicado e QETLAB compatível. Não distribuir/colar o código GPL no repositório do QCL. No ambiente com Octave:
+
+```bash
+PYTHONPATH=src python scripts/run_linkfast_octave.py \
+  --baseline-dir /path/to/switch_simulation/SDP \
+  --qetlab-dir /path/to/QETLAB
+```
+
+Uma execução bem-sucedida precisa retornar `VERIFIED_NUMERIC_AGAINST_EXECUTED_MATLAB` e o erro numérico. Ela **não** fornece por si só um certificado FO/QC-CC.
+
+Arquivos: `evidence/sprint4-pilot-audit.json`, `evidence/fo-abab-capacity.json`, `evidence/sprint4-pytest.xml`.

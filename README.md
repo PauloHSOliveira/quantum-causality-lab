@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.3.0a1` — **Sprint 3 (certificados exatos de SDPs sintéticos e propagação de κ), testes locais**.
+**Versão:** `0.4.0a1` — **Sprint 4 (piloto FO/ABAB; sem SDP completo), testes locais**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** Sprint 0 ainda possui P0 pendentes; não há SDP QC-CC nem conclusão de QCS-01.
+**Estado:** Sprint 4 em andamento (FO piloto; nenhum SDP FO otimizado); Sprint 0 ainda possui P0 pendentes; não há SDP QC-CC nem conclusão de QCS-01.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -91,3 +91,18 @@ A versão fixa a base `QCL-A5-BASIS-35-v1` (35 das 60 rotações), com SHA-256 d
 - [Referência acadêmica e GPL](docs/BASELINE-AND-LICENSE.md)
 
 **Distinção importante:** a simulação do switch quando uma caixa-preta é **conhecida** permite controlar sua dilatação. Isso **não** resolve o problema QCS-01 de duas caixas-pretas desconhecidas. Nenhum SDP universal QC-CC foi executado ou declarado como certificado.
+
+
+## Sprint 4 — FO/ABAB (piloto parcial)
+
+- Fonte acadêmica `linkFAST.m` fixada por commit, comparações **independentes em Python** sobre sua fórmula. MATLAB/Octave original **não executado** neste ambiente.
+- Recursão causal FO para 1–4 slots, com fixtures positivas, negativas e verificador numérico independente.
+- Primeiro alvo de **quantum switch coerente** para quatro pares icosaédricos, confrontado com uma candidata FO/ABAB sem memória. Diagnóstico Frobenius **não** é erro diamante.
+- Inventário explícito do modelo FO de quatro slots e *capacity gate* `BLOCKED`; `expected_solver_ram` e `estimated_canonicalization_ram` permanecem `null` até medição.
+- Nenhum SDP FO real otimizado ou certificado dual FO; a Sprint 4 **não está concluída**.
+
+Ver `docs/SPRINT-4-STATUS.md`, `docs/SPRINT-4-FO-FORMULATION.md` e `evidence/sprint4-pilot-audit.json`.
+
+Execução offline: `PYTHONPATH=src python scripts/run_sprint4.py` e `PYTHONPATH=src python scripts/verify_sprint4_audit.py`.
+
+Para limitar oversubscription de bibliotecas BLAS durante os testes do comb: `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest`.

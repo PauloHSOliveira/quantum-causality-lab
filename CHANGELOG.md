@@ -1,3 +1,11 @@
+## 0.4.0a1 — Sprint 4, primeiro marco FO (2026-11-18)
+
+- Estudado upstream `linkFAST.m` (commit/blob fixos); 24 fixtures independentes da fórmula de ligação. Execução MATLAB/Octave original PENDENTE por falta de runtime/QETLAB.
+- Recursão FO com normalização por traço, seis ordens de tipos, validador numérico separado e testes de corrupção.
+- Modelo de capacidade para ABAB com 5 cones PSD; `n_psd_blocks`, `n_real_scalar_variables`, `n_equalities` preenchidos para o modelo de igualdade; RAM solver/canonicalização `null`, execução fail-closed.
+- Quatro pares da base icosaédrica comparando a candidata FO/ABAB com o quantum switch real em Choi 16×16. Apenas diagnóstico, sem otimização ou prova QCS-01.
+- Testes locais expandidos; GitHub Actions não utilizado.
+
 ## 0.3.0a1 — Sprint 3 (2026-11-18)
 
 - Instância SDP de distância diamante com certificados primal/dual exatos e coincidência de objetivos (`3/40000`).

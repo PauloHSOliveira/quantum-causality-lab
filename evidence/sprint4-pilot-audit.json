@@ -1,0 +1,369 @@
+{
+  "baseline_source": {
+    "blob": "ed0887674f01882b6c83f8532e13b9f53ac50ddf",
+    "commit": "35804bc5a3a7d522d4f02becd8a9cba081078261",
+    "formula_python_crosscheck": {
+      "formula_max_abs_error": 0.0,
+      "matlab_executed": false,
+      "upstream_blob": "ed0887674f01882b6c83f8532e13b9f53ac50ddf",
+      "upstream_commit": "35804bc5a3a7d522d4f02becd8a9cba081078261",
+      "vectorization_max_abs_error": 5.5511151231257815e-18
+    },
+    "license": "GPL-3.0; code NOT redistributed",
+    "original_matlab_execution": {
+      "baseline_blob": "ed0887674f01882b6c83f8532e13b9f53ac50ddf",
+      "baseline_commit": "35804bc5a3a7d522d4f02becd8a9cba081078261",
+      "matlab_executed": false,
+      "max_abs_error": null,
+      "original_upstream_executed": false,
+      "qetlab_dependency": "PermuteSystems.m",
+      "reason": "OCTAVE_EXECUTABLE_MISSING",
+      "status": "NOT_RUN"
+    },
+    "repo": "mtcq/switch_simulation"
+  },
+  "evidence_levels": {
+    "fo_four_slot_frobenius": "DIAGNOSTIC_ONLY",
+    "fo_sdp_infeasible": "UNKNOWN",
+    "fo_small_trace_normalization": "TESTED_NUMERIC",
+    "group_rank": "PROVEN_MATH_FROM_SPRINT2",
+    "linkfast_original_matlab": "NOT_RUN",
+    "linkfast_python_formula": "INDEPENDENT_NUMERIC_FORMULA_CHECK"
+  },
+  "fo_four_slot_abab": {
+    "capacity": {
+      "canonicalization_observed": false,
+      "causal_equality_counts": [
+        16,
+        256,
+        4096,
+        65536,
+        1048576
+      ],
+      "class": "FO_ONE_FIXED_ORDER",
+      "counting_notes": "Real degrees of Hermitian cone variables; raw real scalar matrix-equality entries, not row rank or solver canonicalization. Fixed-order comb constraints only; finite comparison of switch channels is not yet an instantiated SDP.",
+      "dense_complex128_storage_bytes": 272909312,
+      "estimated_canonicalization_ram": null,
+      "expected_solver_ram": null,
+      "hilbert_factors": [
+        {
+          "dimension": 4,
+          "label": "P"
+        },
+        {
+          "dimension": 2,
+          "label": "I1"
+        },
+        {
+          "dimension": 2,
+          "label": "O1"
+        },
+        {
+          "dimension": 2,
+          "label": "I2"
+        },
+        {
+          "dimension": 2,
+          "label": "O2"
+        },
+        {
+          "dimension": 2,
+          "label": "I3"
+        },
+        {
+          "dimension": 2,
+          "label": "O3"
+        },
+        {
+          "dimension": 2,
+          "label": "I4"
+        },
+        {
+          "dimension": 2,
+          "label": "O4"
+        },
+        {
+          "dimension": 4,
+          "label": "F"
+        }
+      ],
+      "n_causal_equalities_raw": 1118480,
+      "n_equalities": 1119504,
+      "n_psd_blocks": 5,
+      "n_real_scalar_variables": 17056832,
+      "n_slots": 4,
+      "n_test_equalities_raw": 1024,
+      "n_test_pairs": 4,
+      "psd_block_shapes": [
+        [
+          8,
+          8
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "schema_version": "QCL-S4-FO-CAPACITY-1",
+      "solver_observed": false,
+      "unit": "bytes"
+    },
+    "exact_finite_basis_sha256": "87b029c74932768dc4fdaff8a8ceaf6f63e9da42bac8d32691b35572a9d6cd60",
+    "full_1225_pair_inventory": {
+      "canonicalization_observed": false,
+      "causal_equality_counts": [
+        16,
+        256,
+        4096,
+        65536,
+        1048576
+      ],
+      "class": "FO_ONE_FIXED_ORDER",
+      "counting_notes": "Real degrees of Hermitian cone variables; raw real scalar matrix-equality entries, not row rank or solver canonicalization. Fixed-order comb constraints only; finite comparison of switch channels is not yet an instantiated SDP.",
+      "dense_complex128_storage_bytes": 272909312,
+      "estimated_canonicalization_ram": null,
+      "expected_solver_ram": null,
+      "hilbert_factors": [
+        {
+          "dimension": 4,
+          "label": "P"
+        },
+        {
+          "dimension": 2,
+          "label": "I1"
+        },
+        {
+          "dimension": 2,
+          "label": "O1"
+        },
+        {
+          "dimension": 2,
+          "label": "I2"
+        },
+        {
+          "dimension": 2,
+          "label": "O2"
+        },
+        {
+          "dimension": 2,
+          "label": "I3"
+        },
+        {
+          "dimension": 2,
+          "label": "O3"
+        },
+        {
+          "dimension": 2,
+          "label": "I4"
+        },
+        {
+          "dimension": 2,
+          "label": "O4"
+        },
+        {
+          "dimension": 4,
+          "label": "F"
+        }
+      ],
+      "n_causal_equalities_raw": 1118480,
+      "n_equalities": 1432080,
+      "n_psd_blocks": 5,
+      "n_real_scalar_variables": 17056832,
+      "n_slots": 4,
+      "n_test_equalities_raw": 313600,
+      "n_test_pairs": 1225,
+      "psd_block_shapes": [
+        [
+          8,
+          8
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "schema_version": "QCL-S4-FO-CAPACITY-1",
+      "solver_observed": false,
+      "unit": "bytes"
+    },
+    "gate_8_gib": {
+      "allowed": false,
+      "decision": "BLOCKED",
+      "max_real_variables": 1000000,
+      "ram_budget_bytes": 8589934592,
+      "reasons": [
+        "REAL_VARIABLE_CAP_EXCEEDED",
+        "ESTIMATED_CANONICALIZATION_RAM_UNMEASURED",
+        "EXPECTED_SOLVER_RAM_UNMEASURED"
+      ]
+    },
+    "physical_slot_order": [
+      "A1",
+      "B1",
+      "A2",
+      "B2"
+    ],
+    "test_pairs": [
+      {
+        "A_icosahedral_index": 0,
+        "B_icosahedral_index": 1,
+        "candidate_chosen": "FO_ABAB_MEMORYLESS_CONTROL_RESET",
+        "candidate_trace_real": 4.0,
+        "comparison_not_an_sdp": true,
+        "dimension": [
+          16,
+          16
+        ],
+        "error_certified": false,
+        "frobenius_gap_diagnostic": 1.9585549519990495,
+        "half_diamond_error": null,
+        "target_chosen": "COHERENT_QUANTUM_SWITCH",
+        "target_trace_real": 3.9999999999999987
+      },
+      {
+        "A_icosahedral_index": 0,
+        "B_icosahedral_index": 2,
+        "candidate_chosen": "FO_ABAB_MEMORYLESS_CONTROL_RESET",
+        "candidate_trace_real": 4.0,
+        "comparison_not_an_sdp": true,
+        "dimension": [
+          16,
+          16
+        ],
+        "error_certified": false,
+        "frobenius_gap_diagnostic": 1.9676754848182396,
+        "half_diamond_error": null,
+        "target_chosen": "COHERENT_QUANTUM_SWITCH",
+        "target_trace_real": 3.9999999999999982
+      },
+      {
+        "A_icosahedral_index": 1,
+        "B_icosahedral_index": 1,
+        "candidate_chosen": "FO_ABAB_MEMORYLESS_CONTROL_RESET",
+        "candidate_trace_real": 4.0,
+        "comparison_not_an_sdp": true,
+        "dimension": [
+          16,
+          16
+        ],
+        "error_certified": false,
+        "frobenius_gap_diagnostic": 2.05205689492275,
+        "half_diamond_error": null,
+        "target_chosen": "COHERENT_QUANTUM_SWITCH",
+        "target_trace_real": 3.9999999999999987
+      },
+      {
+        "A_icosahedral_index": 1,
+        "B_icosahedral_index": 2,
+        "candidate_chosen": "FO_ABAB_MEMORYLESS_CONTROL_RESET",
+        "candidate_trace_real": 4.0,
+        "comparison_not_an_sdp": true,
+        "dimension": [
+          16,
+          16
+        ],
+        "error_certified": false,
+        "frobenius_gap_diagnostic": 2.0202421108484248,
+        "half_diamond_error": null,
+        "target_chosen": "COHERENT_QUANTUM_SWITCH",
+        "target_trace_real": 3.9999999999999982
+      }
+    ]
+  },
+  "fo_two_slot_fixture": {
+    "errors": [
+      0.0,
+      0.0,
+      2.220446049250313e-16
+    ],
+    "n_slots": 2,
+    "valid": true,
+    "witness_dim": 64
+  },
+  "methodology": "FO process normalized via small explicit W witnesses; symbolic four-slot cone inventory; one feasible FO memoryless candidate compared to TRUE quantum switch Choi.",
+  "qcs01_viability": "UNKNOWN",
+  "schema_version": "QCL-S4-PILOT-1",
+  "scope": "FIXED_ORDER_ABAB_PILOT; NOT_SOLVED_SDP; NOT_QC_CC",
+  "six_type_orders": [
+    [
+      "A",
+      "A",
+      "B",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "A",
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "B",
+      "A",
+      "A"
+    ]
+  ],
+  "software": {
+    "numpy": "2.3.5",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  },
+  "solver": {
+    "evidence": "UNKNOWN",
+    "name": null,
+    "status": "NOT_RUN"
+  },
+  "source_sha256": {
+    "scripts/verify_sprint4_audit.py": "3392d6c7b802bab2c96e81c5e24c7d2cf9c64c3acd754de79f23c37e7877a13f",
+    "src/qclab/baseline_compat.py": "80adad4c02dff53678ece50cb852f64aeecfaee75614e38822fa147fb1a72dd7",
+    "src/qclab/fo_capacity.py": "5cf9a248006a30a9a0078a230fb540ff5a968594b69c1ee694cae49d301d1514",
+    "src/qclab/fo_comb.py": "3a4d4f93fcab5c14f6b3548971b4b3d47dfb0fd97e28dfc6a5ef36b57f89f374",
+    "src/qclab/fo_problem.py": "0a38947ced8671b0a1e756ec08b108e262bd70edf80ed9aad21aef1be143079a",
+    "src/qclab/fo_validation.py": "c15c06edb65e90c4d97e0b2d6593237d2686c3ff921ce027cb9c3ccf19b0e834",
+    "tests/test_sprint4_foundations.py": "8cff6b5f1bdf8430c67804e081a3f92098d1ef18f6db436e654ef16fed4124e8"
+  },
+  "version": "0.4.0a1"
+}

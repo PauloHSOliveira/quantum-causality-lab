@@ -1,0 +1,89 @@
+{
+  "canonicalization_observed": false,
+  "causal_equality_counts": [
+    16,
+    256,
+    4096,
+    65536,
+    1048576
+  ],
+  "class": "FO_ONE_FIXED_ORDER",
+  "counting_notes": "Real degrees of Hermitian cone variables; raw real scalar matrix-equality entries, not row rank or solver canonicalization. Fixed-order comb constraints only; finite comparison of switch channels is not yet an instantiated SDP.",
+  "dense_complex128_storage_bytes": 272909312,
+  "estimated_canonicalization_ram": null,
+  "expected_solver_ram": null,
+  "hilbert_factors": [
+    {
+      "dimension": 4,
+      "label": "P"
+    },
+    {
+      "dimension": 2,
+      "label": "I1"
+    },
+    {
+      "dimension": 2,
+      "label": "O1"
+    },
+    {
+      "dimension": 2,
+      "label": "I2"
+    },
+    {
+      "dimension": 2,
+      "label": "O2"
+    },
+    {
+      "dimension": 2,
+      "label": "I3"
+    },
+    {
+      "dimension": 2,
+      "label": "O3"
+    },
+    {
+      "dimension": 2,
+      "label": "I4"
+    },
+    {
+      "dimension": 2,
+      "label": "O4"
+    },
+    {
+      "dimension": 4,
+      "label": "F"
+    }
+  ],
+  "n_causal_equalities_raw": 1118480,
+  "n_equalities": 1432080,
+  "n_psd_blocks": 5,
+  "n_real_scalar_variables": 17056832,
+  "n_slots": 4,
+  "n_test_equalities_raw": 313600,
+  "n_test_pairs": 1225,
+  "psd_block_shapes": [
+    [
+      8,
+      8
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      4096,
+      4096
+    ]
+  ],
+  "schema_version": "QCL-S4-FO-CAPACITY-1",
+  "solver_observed": false,
+  "unit": "bytes"
+}
