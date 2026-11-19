@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.8a1` — **QCS-01: preflight das seis ordens FO com quatro slots, base de 35×35 congelada e gate de capacidade sem solver**.
+**Versão:** `0.4.9a1` — **QCS-01: ligação de quatro slots por rede tensorial estruturada, com memória quântica e adjunto Hilbert–Schmidt preguiçoso**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight simbólico de quatro slots e seis ordens preparado com bloqueio por capacidade. **SDP QCS-01 de quatro slots não construído/canonicalizado/resolvido; FO, MIX e QC-CC permanecem UNKNOWN.**
+**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight de quatro slots e seis ordens validado externamente pelo operador (24/24 testes). Nova subfamília circuital FO4 com memória qubit, link CT e kernel adjunto sem matriz densa validada localmente (30/30 testes). **O cone FO geral, MIX, QC-CC e a simulação QCS-01 ainda não foram resolvidos.**
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -10,6 +10,23 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.9 — ligação estruturada FO4 e adjunto (0.4.9a1)
+
+Implementação de uma **subfamília física de circuitos FO com memória qubit**, preservando coerentemente o qubit de controle nos quatro slots, e um **kernel de adjunto do link linear completo** que permite consulta por entrada sem alocar o terminal 4096×4096.
+
+- [Modelo, equações do forward/adjunto, limitações e instruções de reprodução](docs/SPRINT-4-FO4-STRUCTURED-LINK.md).
+- `src/qclab/qcs01_fo4_structured_link.py`: contração tensorial Choi de quatro slots; cinco canais CPTP locais 16×16; controle CT por memória; linearidade por slot; kernel adjunto, gate de intermediários.
+- `scripts/run_qcs01_fo4_structured_link.py` e `scripts/verify_qcs01_fo4_structured_link.py`: benchmarks das seis ordens AABB/ABAB/ABBA/BAAB/BABA/BBAA, erros contra circuito unitário independente, adjunção Hilbert–Schmidt, hashes de fonte, RSS e bloqueio de falsas conclusões.
+- `tests/test_qcs01_fo4_structured_link.py`: 30 testes locais PASS (simulações de canais unitários e ruidosos, identidades complexas e testes adversariais).
+
+**Atenção à validade científica:** `FourSlotMemoryCircuit` **não parametriza o cone completo FO**, e um adjunto de acesso preguiçoso **não é um solver SDP matrix-free**. O experimento não aplica os 1.225 pares da base, não canonicaliza nenhum SDP e **não resolve QCS-01**.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_qcs01_fo4_structured_link.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_fo4_structured_link.py --output evidence/qcs01-fo4-structured-link-local.json
+.venv312/bin/python scripts/verify_qcs01_fo4_structured_link.py evidence/qcs01-fo4-structured-link-local.json
+```
 
 ## Sprint 4.8 — preflight FO do QCS-01 com quatro slots (0.4.8a1)
 

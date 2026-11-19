@@ -18,6 +18,12 @@
 
 **Preflight simbólico implementado, sem solver e sem conclusão de viabilidade.** As seis ordens AABB/ABAB/ABBA/BAAB/BABA/BBAA preservam slots físicos distintos e interfaces CT P=4/F=4. Para cada ordem a contagem é de 17.056.832 parâmetros Hermitianos reais e terminal PSD 4096×4096, com 1.225 pares de testes de igualdade contados, mas não instanciados. O gate bloqueia todas as seis execuções por capacidade e RAM de solver não medida. Verificador offline passa com zero chamadas a solver. 23 testes locais PASS, 1 teste de integração ignorado apenas no ambiente isolado. [Documentação](SPRINT-4-FO4-SIX-ORDERS-PREFLIGHT.md). **FO/MIX/QC-CC para QCS-01 continuam UNKNOWN**.
 
+## Sprint 4.9 — circuito FO4 estruturado com memória qubit (2026-11-19)
+
+**Implementado e validado em ambiente local:** contração de quatro slots com representação de circuito CPTP fatorado (cinco mapas 16×16) e adjunto de ligação Hilbert–Schmidt com acesso por entrada, preservando os quatro portos físicos e a coerência do controle em um fio de memória. Para as seis ordens, o forward concordou com uma Choi CT independente; maior erro Frobenius local ~1.27e-16, maior erro de adjunto ~1.41e-15. 30 testes locais PASS incluindo adulteração de relatórios. **Não é parametrização geral do cone FO; nenhum SDP ou 1.225 pares de base resolvidos; QCS-01 permanece UNKNOWN.** [Documentação](SPRINT-4-FO4-STRUCTURED-LINK.md).
+
+**Sprint 4.8, confirmação externa no Mac:** 24/24 testes PASS, seis gates BLOCKED e verificador simbólico PASS sem chamadas ao solver. Gate computacional não é declaração de inviabilidade matemática.
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB

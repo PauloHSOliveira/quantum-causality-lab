@@ -1,3 +1,12 @@
+## 0.4.9a1 — QCS-01 FO4: rede tensorial com memória e kernel adjunto (2026-11-19)
+
+- Cinco mapas CPTP pequenos (16×16) constroem uma subfamília física de combs de quatro slots, com memória qubit que preserva coerentemente controle e alvo externo CT.
+- Forward de ligação de quatro Chois em seis ordens físicas com até 256 elementos complexos em cada intermediário planejado; sem formar o terminal denso 4096×4096.
+- Adjunto Hilbert–Schmidt da ligação completa representado como kernel consultável por entrada, mais contração independente com combs fatorados; testes com operadores complexos e não Hermitianos.
+- 30 testes locais aprovados: canais unitários não comutativos, canais ruidosos, linearidade multilinear, controle coerente, gate de memória, verificador independente e detecção de adulteração de fontes.
+- Integração com preflight da base de 35×35 e relatório com métricas RSS/tracemalloc; **zero pares da base avaliados**, **nenhum SDP de quatro slots resolvido**.
+- QCS-01 FO/MIX/QC-CC permanece UNKNOWN.
+
 ## 0.4.8a1 — QCS-01 FO de quatro slots: seis ordens e preflight fail-closed (2026-11-19)
 
 - Inventário independente para cada uma das seis ordens fixas de quatro consultas, P=F=4 (controle e alvo).
