@@ -1,11 +1,26 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.0a1` — **Sprint 4 (piloto FO/ABAB; sem SDP completo), testes locais**.
+**Versão:** `0.4.1a1` — **Sprint 4, piloto causal de 1–2 slots com solver HiGHS, restrição PSD diagonal**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** Sprint 4 em andamento (FO piloto; nenhum SDP FO otimizado); Sprint 0 ainda possui P0 pendentes; não há SDP QC-CC nem conclusão de QCS-01.
+**Estado:** piloto clássico diagonal FO otimizado por LP e certificado exatamente; SDP quântico FO com blocos Hermitianos gerais continua pendente; não há resultado QC-CC ou QCS-01.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4 — piloto com solver HiGHS (restrição PSD diagonal)
+
+- [Derivação, números e limites do piloto](docs/SPRINT-4-REDUCED-LP-PILOT.md)
+- `src/qclab/fo_reduced_lp.py`: comb causal clássico de 1–2 slots como LP (caso especial de um SDP com matrizes diagonais).
+- `scripts/run_fo_reduced_lp.py`: executa HiGHS, extrai vetores primal e dual e serializa frações exatas.
+- `scripts/verify_fo_reduced_lp_pilot.py`: reconstitui o problema e certifica todas as igualdades/inequações com `Fraction`, **sem chamar o solver**.
+- [Certificados e medições](evidence/fo-reduced-lp-pilot.json): probabilidade ótima **3/4** (1 slot), **15/16** (2 slots adaptativos) e **7/8** (2 slots com segunda entrada fixa).
+
+```bash
+PYTHONPATH=src python scripts/run_fo_reduced_lp.py
+PYTHONPATH=src python scripts/verify_fo_reduced_lp_pilot.py
+```
+
+**O piloto não resolve um SDP quântico geral, não usa o quantum switch como alvo e não remove o bloqueio do gate de capacidade FO de quatro slots.**
 
 ## Sprint 3 — Certificação exata de problemas pequenos
 

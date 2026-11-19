@@ -21,6 +21,19 @@
 - O operador também reportou `Mesmo código de referência: true`, após `webread` da revisão Git fixa e `strcmp` com normalização CRLF→LF do código local Zenodo. A correspondência textual **não** é um hash criptográfico dos bytes locais.
 - **S4-01A + S4-01B: 32/32 testes reportados PASS.** Esse resultado valida as convenções no escopo restrito, **não** o comb FO completo nem o QCS-01. Não foi resolvido nenhum SDP do problema principal.
 
+## S4-02a — Piloto de solver executado em comb clássico de 1–2 slots (v0.4.1a1)
+
+Foi implementado um comb de ordem fixa **A→B**, restringindo os operadores PSD a matrizes **diagonais**, o que reduz o problema a um LP resolúvel por `scipy.optimize.linprog`/HiGHS. Os vetores primal e dual foram extraídos do solver, convertidos em frações e verificados **exatamente** por `scripts/verify_fo_reduced_lp_pilot.py`, que não chama solver. Os operadores diagonais também foram validados numericamente pelo verificador de recorrência causal FO.
+
+- 1 slot: **10 variáveis, 5 igualdades**, ótimo certificado `3/4`;
+- 2 slots adaptativos: **42 variáveis, 21 igualdades**, ótimo certificado `15/16`;
+- 2 slots com segunda entrada fixa (0 ou 1): **22 variáveis, 13 igualdades**, ótimo certificado `7/8`;
+- vantagem de adaptação nessa tarefa clássica: **`1/16`**.
+- **131/131 testes locais PASS** na suíte completa, conforme `evidence/fo-reduced-lp-suite-pytest.xml`.
+- Tempos e pico cumulativo de RSS do processo estão em `evidence/fo-reduced-lp-pilot.json`; não medem RAM exclusiva de um solver SDP nem predizem canonicalização de quatro slots.
+
+**Alcance limitado:** este é um **LP clássico, com cone PSD diagonal** e alvo de discriminação de canais. Não é um SDP FO quântico geral, não tem quantum switch como alvo e não prova nada sobre QCS-01. **S0-P0-06 e o gate de capacidade FO de quatro slots permanecem BLOQUEADOS**. Detalhes: `docs/SPRINT-4-REDUCED-LP-PILOT.md`.
+
 ## S4-02 — Portão de capacidade de um comb FO, quatro slots
 
 `src/qclab/fo_capacity.py` contabiliza o modelo com PSDs explícitas `W₁,W₂,W₃,W₄,W_F`, fatores `P,I₁,O₁,I₂,O₂,I₃,O₃,I₄,O₄,F` e dimensões externas `P=F=4`, slot `I=O=2`.

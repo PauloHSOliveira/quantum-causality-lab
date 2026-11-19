@@ -1,3 +1,12 @@
+## 0.4.1a1 — Sprint 4, LP executável para restrição PSD diagonal (2026-11-19)
+
+- Piloto causal de 1–2 slots com `scipy.optimize.linprog`/HiGHS e matrizes PSD restritas à diagonal.
+- Testemunhas primal/dual extraídas do solver, racionalizadas e validadas exatamente; enumeração independente de políticas determinísticas.
+- Ótimos certificados: 1 slot = `3/4`; 2 slots adaptativos = `15/16`; sem adaptação = `7/8` (ganho `1/16`).
+- Medições reais de tempo/RSS do LP, sem extrapolação para SDP quântico de 4 slots.
+- Testes de corrupção dos certificados e de integração com o validador numérico de combs existentes.
+- FO/ABAB quantum switch, SDP quântico completo e QC-CC continuam pendentes.
+
 ## 0.4.0a1 — Sprint 4, primeiro marco FO (2026-11-18)
 
 - Estudado upstream `linkFAST.m` (commit/blob fixos); 24 fixtures independentes da fórmula de ligação. Execução MATLAB/Octave original PENDENTE por falta de runtime/QETLAB.

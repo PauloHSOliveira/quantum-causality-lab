@@ -1,0 +1,400 @@
+{
+  "evidence": "SOLVER_EXECUTED_PLUS_EXACT_RATIONAL_WITNESSES",
+  "fixed_second_input_benchmark": {
+    "best_deterministic_policy": {
+      "guess_after_outcomes": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "i1": 0,
+      "i2_given_o1": [
+        0,
+        0
+      ]
+    },
+    "exact_optimum": "7/8",
+    "strategies_enumerated": 64
+  },
+  "fixed_second_input_solver_certificates": [
+    {
+      "algorithm": "scipy.optimize.linprog / HiGHS",
+      "dual": [
+        "7/8",
+        "15/32",
+        "13/32",
+        "15/32",
+        "13/32",
+        "3/32",
+        "3/8",
+        "9/32",
+        "1/8",
+        "3/32",
+        "3/8",
+        "9/32",
+        "1/8"
+      ],
+      "exact_check": {
+        "dual_objective": "7/8",
+        "exact_duality_gap": "0",
+        "exact_optimum": "7/8",
+        "meaning": "exact rational global optimum within the diagonal-PSD fixed-order comb restriction",
+        "minimum_dual_slack": "0",
+        "minimum_primal_diagonal": "0",
+        "n_equalities": 13,
+        "n_variables": 22,
+        "primal_objective": "7/8",
+        "valid_exact": true
+      },
+      "fixed_second_input": 0,
+      "n_equalities": 13,
+      "n_equality_nonzeros": 34,
+      "n_variables": 22,
+      "primal": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "schema_version": "QCL-FO-DIAGONAL-LP-1",
+      "scope": "CLASSICAL_DIAGONAL_FIXED_ORDER_COMB_NOT_QUANTUM_SWITCH",
+      "slots": 2,
+      "solver": {
+        "elapsed_seconds": 0.0011888819999512634,
+        "float_objective": 0.875,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "peak_rss_mib_after": 121.02734375,
+        "peak_rss_mib_before": 121.02734375,
+        "reported_equality_residual": 0.0,
+        "rss_peak_is_cumulative_process": true,
+        "status": 0,
+        "success": true
+      }
+    },
+    {
+      "algorithm": "scipy.optimize.linprog / HiGHS",
+      "dual": [
+        "7/8",
+        "13/32",
+        "15/32",
+        "13/32",
+        "15/32",
+        "1/8",
+        "9/32",
+        "3/8",
+        "3/32",
+        "1/8",
+        "9/32",
+        "3/8",
+        "3/32"
+      ],
+      "exact_check": {
+        "dual_objective": "7/8",
+        "exact_duality_gap": "0",
+        "exact_optimum": "7/8",
+        "meaning": "exact rational global optimum within the diagonal-PSD fixed-order comb restriction",
+        "minimum_dual_slack": "0",
+        "minimum_primal_diagonal": "0",
+        "n_equalities": 13,
+        "n_variables": 22,
+        "primal_objective": "7/8",
+        "valid_exact": true
+      },
+      "fixed_second_input": 1,
+      "n_equalities": 13,
+      "n_equality_nonzeros": 34,
+      "n_variables": 22,
+      "primal": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "schema_version": "QCL-FO-DIAGONAL-LP-1",
+      "scope": "CLASSICAL_DIAGONAL_FIXED_ORDER_COMB_NOT_QUANTUM_SWITCH",
+      "slots": 2,
+      "solver": {
+        "elapsed_seconds": 0.0010796279998430691,
+        "float_objective": 0.875,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "peak_rss_mib_after": 121.02734375,
+        "peak_rss_mib_before": 121.02734375,
+        "reported_equality_residual": 0.0,
+        "rss_peak_is_cumulative_process": true,
+        "status": 0,
+        "success": true
+      }
+    }
+  ],
+  "full_fo_4slot_status": "BLOCKED_CAPACITY_GATE; no extrapolation from diagonal LP",
+  "models": [
+    {
+      "algorithm": "scipy.optimize.linprog / HiGHS",
+      "dual": [
+        "3/4",
+        "3/8",
+        "3/8",
+        "3/8",
+        "3/8"
+      ],
+      "exact_check": {
+        "dual_objective": "3/4",
+        "exact_duality_gap": "0",
+        "exact_optimum": "3/4",
+        "meaning": "exact rational global optimum within the diagonal-PSD fixed-order comb restriction",
+        "minimum_dual_slack": "0",
+        "minimum_primal_diagonal": "0",
+        "n_equalities": 5,
+        "n_variables": 10,
+        "primal_objective": "3/4",
+        "valid_exact": true
+      },
+      "fixed_second_input": null,
+      "independent_policy_enumeration": {
+        "best_deterministic_policy": {
+          "guess_after_outcomes": [
+            0,
+            1
+          ],
+          "i1": 0,
+          "i2_given_o1": null
+        },
+        "exact_optimum": "3/4",
+        "strategies_enumerated": 8
+      },
+      "n_equalities": 5,
+      "n_equality_nonzeros": 14,
+      "n_variables": 10,
+      "primal": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "quantum_diagonal_embedding_numeric_check": {
+        "causal_residuals": [
+          0.0,
+          0.0
+        ],
+        "certified_exact_psd": false,
+        "max_causal_residual": 0.0,
+        "max_hermiticity_residual": 0.0,
+        "min_psd_eigenvalue": 0.0,
+        "psd_blocks": [
+          2,
+          8
+        ],
+        "scope": "NUMERICAL_FO_COMB_CONSTRAINTS_ONLY",
+        "tolerance": 1e-09,
+        "valid_numeric": true
+      },
+      "schema_version": "QCL-FO-DIAGONAL-LP-1",
+      "scope": "CLASSICAL_DIAGONAL_FIXED_ORDER_COMB_NOT_QUANTUM_SWITCH",
+      "slots": 1,
+      "solver": {
+        "elapsed_seconds": 0.003061327000068559,
+        "float_objective": 0.75,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "peak_rss_mib_after": 120.65234375,
+        "peak_rss_mib_before": 119.27734375,
+        "reported_equality_residual": 0.0,
+        "rss_peak_is_cumulative_process": true,
+        "status": 0,
+        "success": true
+      }
+    },
+    {
+      "algorithm": "scipy.optimize.linprog / HiGHS",
+      "dual": [
+        "15/16",
+        "15/32",
+        "15/32",
+        "15/32",
+        "15/32",
+        "3/32",
+        "3/8",
+        "1/8",
+        "9/32",
+        "9/32",
+        "1/8",
+        "3/8",
+        "3/32",
+        "3/32",
+        "3/8",
+        "1/8",
+        "9/32",
+        "9/32",
+        "1/8",
+        "3/8",
+        "3/32"
+      ],
+      "exact_check": {
+        "dual_objective": "15/16",
+        "exact_duality_gap": "0",
+        "exact_optimum": "15/16",
+        "meaning": "exact rational global optimum within the diagonal-PSD fixed-order comb restriction",
+        "minimum_dual_slack": "0",
+        "minimum_primal_diagonal": "0",
+        "n_equalities": 21,
+        "n_variables": 42,
+        "primal_objective": "15/16",
+        "valid_exact": true
+      },
+      "fixed_second_input": null,
+      "independent_policy_enumeration": {
+        "best_deterministic_policy": {
+          "guess_after_outcomes": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "i1": 0,
+          "i2_given_o1": [
+            0,
+            1
+          ]
+        },
+        "exact_optimum": "15/16",
+        "strategies_enumerated": 128
+      },
+      "n_equalities": 21,
+      "n_equality_nonzeros": 62,
+      "n_variables": 42,
+      "primal": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "quantum_diagonal_embedding_numeric_check": {
+        "causal_residuals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "certified_exact_psd": false,
+        "max_causal_residual": 0.0,
+        "max_hermiticity_residual": 0.0,
+        "min_psd_eigenvalue": 0.0,
+        "psd_blocks": [
+          2,
+          8,
+          32
+        ],
+        "scope": "NUMERICAL_FO_COMB_CONSTRAINTS_ONLY",
+        "tolerance": 1e-09,
+        "valid_numeric": true
+      },
+      "schema_version": "QCL-FO-DIAGONAL-LP-1",
+      "scope": "CLASSICAL_DIAGONAL_FIXED_ORDER_COMB_NOT_QUANTUM_SWITCH",
+      "slots": 2,
+      "solver": {
+        "elapsed_seconds": 0.0015657809999538586,
+        "float_objective": 0.9375,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "peak_rss_mib_after": 121.02734375,
+        "peak_rss_mib_before": 120.90234375,
+        "reported_equality_residual": 0.0,
+        "rss_peak_is_cumulative_process": true,
+        "status": 0,
+        "success": true
+      }
+    }
+  ],
+  "schema_version": "QCL-S4-FO-REDUCED-PILOT-1",
+  "scope": "DIAGONAL_PSD_CLASSICAL_FO; NOT_GENERAL_QUANTUM_SDP; NOT_QUANTUM_SWITCH; NOT_QCS01",
+  "solver_environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  },
+  "source": "local SciPy HiGHS on this machine",
+  "source_sha256": {
+    "scripts/run_fo_reduced_lp.py": "a30cba374935c59d0a39a26de8fc3e775880b0d05ffa886529a01112890aafc4",
+    "src/qclab/fo_reduced_lp.py": "db1e9a15bb14c59f10d4d5be023645084df60d1e6a54ca232019b7a11b894b91"
+  },
+  "version": "0.4.1a1"
+}
