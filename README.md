@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.7a1` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
+**Versão:** `0.4.8a1` — **QCS-01: preflight das seis ordens FO com quatro slots, base de 35×35 congelada e gate de capacidade sem solver**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a instância não comutativa da Sprint 4.5 foi executada externamente com Clarabel e verificada numericamente; a nova instância unitária da Sprint 4.6 ainda exige execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
+**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight simbólico de quatro slots e seis ordens preparado com bloqueio por capacidade. **SDP QCS-01 de quatro slots não construído/canonicalizado/resolvido; FO, MIX e QC-CC permanecem UNKNOWN.**
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -10,6 +10,26 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.8 — preflight FO do QCS-01 com quatro slots (0.4.8a1)
+
+O escopo volta ao **quantum switch com controle e alvo preservados**, quatro consultas físicas com tipos **AABB, ABAB, ABBA, BAAB, BABA e BBAA**, e base exata de **35×35 pares congelados**.
+
+- [Formulação, dimensões, limites e próximos portões](docs/SPRINT-4-FO4-SIX-ORDERS-PREFLIGHT.md).
+- `src/qclab/qcs01_fo4_preflight.py`: inventário simbólico independente, rótulos físicos e ligação de quatro Chois de qubit para testes de multilinearidade; nenhuma alocação do comb CT terminal denso.
+- `scripts/run_qcs01_fo4_preflight.py` / `scripts/verify_qcs01_fo4_preflight.py`: relatório reproduzível com hashes SHA-256, capacidade e revisão fail-closed, sem CVXPY.
+- `tests/test_qcs01_fo4_preflight.py`: 23 testes locais aprovados, 1 integração com o módulo antigo `fo_capacity` ignorada no ambiente isolado; a integração deverá rodar no checkout completo.
+- [Transcrição do resultado externo da Sprint 4.7](evidence/fo-two-slot-noisy-separation-console-user-run.json), **somente console**, sem os bytes da testemunha completa.
+
+**Por ordem FO:** cinco blocos PSD de dimensões `[8,32,128,512,4096]`, **17.056.832 parâmetros Hermitianos reais**, **1.118.480 igualdades causais brutas** e **313.600 entradas de igualdade para 1.225 pares**. Os valores brutos dos cinco blocos ocupariam cerca de **260,27 MiB**, mas canonicalização e solver não foram medidos nessa escala. **Gate BLOCKED nas seis ordens**. Bloqueio de execução é **diferente de inviabilidade matemática**.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_qcs01_fo4_preflight.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_fo4_preflight.py --ram-budget-gib 8 --output evidence/qcs01-fo4-six-orders-preflight-local.json
+.venv312/bin/python scripts/verify_qcs01_fo4_preflight.py evidence/qcs01-fo4-six-orders-preflight-local.json
+```
+
+**FO = união das seis ordens, MIX = envoltório convexo, QC-CC = modelo histórico distinto. Nenhuma dessas classes foi resolvida para QCS-01.**
 
 ## Sprint 4.7 — separação causal sequencial vs paralelo (0.4.7a1)
 

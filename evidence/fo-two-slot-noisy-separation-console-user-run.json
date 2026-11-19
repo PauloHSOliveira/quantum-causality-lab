@@ -1,0 +1,57 @@
+{
+  "schema_version": "QCL-S4-7-OPERATOR-CONSOLE-REPORT-1",
+  "scope": "TWO_SLOT_NOISY_SEQUENTIAL_VS_PARALLEL; CONSOLE_USER_REPORTED; NOT_QCS01",
+  "evidence_level": "USER_PASTED_CONSOLE_SUMMARY_ONLY; ORIGINAL_WITNESS_BYTES_NOT_UPLOADED_OR_HASHED",
+  "date_reported": "2026-11-19",
+  "solver": {
+    "backend": "cvxpy/CLARABEL",
+    "sequential_primal_status": "optimal",
+    "sequential_dual_status": "optimal",
+    "parallel_primal_status": "optimal",
+    "parallel_dual_status": "optimal",
+    "solve_seconds": {
+      "sequential_primal": 0.987551583,
+      "sequential_dual": 0.251183876,
+      "parallel_primal": 0.960141417,
+      "parallel_dual": 0.235323502
+    },
+    "canonicalization_seconds_all_four": 0.2744584579995717,
+    "canonical_A_shapes": {
+      "sequential_primal": [2772, 1092],
+      "sequential_dual": [2226, 273],
+      "parallel_primal": [2629, 1040],
+      "parallel_dual": [2116, 257]
+    },
+    "peak_process_rss_mib_after_solver": 768.9375,
+    "rss_is_cumulative": true
+  },
+  "reported_validation": {
+    "sequential": {
+      "valid_numeric": true,
+      "primal": 0.8003814579446891,
+      "dual": 0.8003814815566656,
+      "duality_gap": 2.3611976485149455e-08,
+      "max_causal_frobenius_residual": 2.2204535906829963e-16,
+      "min_eigenvalue_across_primal_and_dual_slacks": -1.7492974052873126e-11
+    },
+    "parallel": {
+      "valid_numeric": true,
+      "primal": 0.7810025161060806,
+      "dual": 0.7810025214047428,
+      "duality_gap": 5.298662175690083e-09,
+      "max_causal_frobenius_residual": 2.9373803504813587e-16,
+      "min_eigenvalue_across_primal_and_dual_slacks": -2.355846860854676e-11
+    },
+    "observed_gap": 0.019378941838608443,
+    "provable_positive_gap": "1/256",
+    "verifier_solver_calls": 0,
+    "qcs01_status": "UNKNOWN"
+  },
+  "frozen_exact_certificate_reference": "evidence/fo-two-slot-noisy-separation-exact-certificate.json",
+  "not_claimed": [
+    "INDEPENDENT_REHASH_OF_MAC_WITNESS_JSON",
+    "FO_4_SLOT_FEASIBILITY",
+    "QUANTUM_SWITCH_SIMULATION",
+    "QC_CC_CERTIFICATION"
+  ]
+}

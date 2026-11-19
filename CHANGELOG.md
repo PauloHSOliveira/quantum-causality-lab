@@ -1,3 +1,13 @@
+## 0.4.8a1 — QCS-01 FO de quatro slots: seis ordens e preflight fail-closed (2026-11-19)
+
+- Inventário independente para cada uma das seis ordens fixas de quatro consultas, P=F=4 (controle e alvo).
+- Contagem simbólica do comb Hermitiano completo: cinco blocos PSD [8,32,128,512,4096]; 17.056.832 variáveis reais; 1.432.080 entradas brutas de causalidade+igualdade em base 35×35.
+- Rótulos físicos A1/A2/B1/B2 preservados; a repetição das caixas acontece somente na ligação Choi; testes de multilinearidade em cada slot.
+- Manifesto de 35 rotações pinado por índices completos e hashes declarados; verificador solver-free reconstitui e valida relatório e hashes de fonte.
+- Capacidade bloqueada nas seis ordens por teto de variáveis e memória não medida; nenhuma canonicalização CVXPY nem conclusão de viabilidade QCS-01.
+- Registro explícito da execução externa da Sprint 4.7 como resumo de **console reportado**, não arquivo de witness original.
+- 23 testes locais de preflight aprovados, 1 integração com módulo anterior ignorada no ambiente isolado (a repetir no Mac).
+
 ## 0.4.7a1 — Sprint 4.7: vantagem sequencial robusta sobre todos os protocolos paralelos (2026-11-19)
 
 - Instância sintética de dois canais qubit ruidosos, dependentes da entrada e não comutativos, com mesma caixa consultada duas vezes.
