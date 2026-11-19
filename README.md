@@ -1,6 +1,6 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.6a2` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
+**Versão:** `0.4.7a1` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a instância não comutativa da Sprint 4.5 foi executada externamente com Clarabel e verificada numericamente; a nova instância unitária da Sprint 4.6 ainda exige execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
@@ -10,6 +10,26 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.7 — separação causal sequencial vs paralelo (0.4.7a1)
+
+Para **duas consultas à mesma caixa qubit ruidosa**, foi construída uma instância CPTP **dependente da entrada, com coerência e não comutatividade operacional**, na qual uma estratégia sequencial adaptativa é rigorosamente superior à **melhor** estratégia paralela quântica (incluindo emaranhamento e POVMs conjuntas).
+
+- [Prova e comandos](docs/SPRINT-4-FO-TWO-SLOT-NOISY-SEPARATION.md)
+- [Certificado exato](evidence/fo-two-slot-noisy-separation-exact-certificate.json)
+- `src/qclab/fo_two_slot_noisy_separation.py`: benchmark racional, certificado dual paralelo **no cone Hermitiano completo**, continuidade em norma diamante e SDPs primal/dual sequencial e paralelo.
+- `scripts/run_fo_two_slot_noisy_separation.py` / `scripts/verify_fo_two_slot_noisy_separation.py`: quatro problemas conic reais, verificador de resultados e hashes de fonte.
+- `tests/test_fo_two_slot_noisy_separation.py`: 23 testes novos. Integrado aos benchmarks prévios: **87 testes locais aprovados** neste ambiente sem CVXPY. No Mac, teste conic explícito no runner e não na suíte de testes, salvo `QCL_RUN_CONIC_IN_TESTS=1`.
+
+**Intervalo certificado, independente do solver:**
+
+```text
+p_seq(known policy on noisy channels) = 13428173 / 16777216 ≈ 0.80038148
+p_parallel^*(same noisy channels) <= 101 / 128 = 0.78906250
+p_sequential^* - p_parallel^* >= 189901 / 16777216 ≈ 0.01131898
+```
+
+**Essa separação já é provada para a tarefa declarada**, mas as **quatro execuções CVXPY/Clarabel** permanecem pendentes no Mac. O ganho provado decorre de adaptação clássica robusta, não de vantagem de ordem indefinida nem da necessidade de coerência quântica. **QCS-01 continua em aberto.**
 
 ## Sprint 4.6 — canais unitários não substitutivos (0.4.6a1)
 

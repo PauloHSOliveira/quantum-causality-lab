@@ -10,6 +10,10 @@
 
 **Novo marco implementado, solver externo pendente.** Canais unitários qubit Id/Rz(pi/3) consultados duas vezes; ótimo analítico de discriminação = `(2+sqrt(3))/4`, alcançado por comb sequencial e paralelo Bell. Causalidade e Choi complexa testadas localmente; 25 testes novos, 61 testes nos benchmarks de dois slots aprovados. Matriz dual cônica exata não registrada. Nenhuma conclusão sobre QC-CC/QCS-01.
 
+## Sprint 4.7 — separação sequencial/paralelo com canais ruidosos (2026-11-19)
+
+**Certificado racional exato novo no laboratório:** para canais qubit construídos como mistura (1-eps) de canais clássicos por medição/preparação e eps identidade (eps=1/256), uma política sequencial de duas consultas supera qualquer protocolo paralelo quântico com duas consultas por pelo menos 189901/16777216 (~0.01132). Limite paralelo vem de uma testemunha dual Hermitiana completa para o modelo-base e continuidade em norma diamante. Quatro SDPs implementados, testes locais 87/87 PASS. **Solver para nova instância ainda pendente no Mac.** A diferença é robustez de vantagem adaptativa clássica, não simulação do switch; QCS-01 permanece UNKNOWN.
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB

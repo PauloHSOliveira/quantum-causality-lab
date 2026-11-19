@@ -1,3 +1,13 @@
+## 0.4.7a1 — Sprint 4.7: vantagem sequencial robusta sobre todos os protocolos paralelos (2026-11-19)
+
+- Instância sintética de dois canais qubit ruidosos, dependentes da entrada e não comutativos, com mesma caixa consultada duas vezes.
+- Ótimo global do tester paralelo **para canais clássicos-base** certificado com dual PSD racional Hermitiano completo: 25/32.
+- Política sequencial explícita no canal clássico-base: 205/256; após mistura quântica eps=1/256: 13428173/16777216.
+- Argumento de continuidade da norma diamante prova diferença positiva entre a melhor estratégia sequencial e a melhor paralela na **mesma instância quântica**: pelo menos 189901/16777216 (~1,13 ponto percentual).
+- Quatro SDPs CVXPY opcionais (sequencial/parallel primal e dual); validação de testemunhas, tempo/RSS, gate de canonicalização.
+- 23 testes novos e 87 testes locais integrados passaram sem solver. Execução Clarabel no Mac pendente.
+- Sem alegação de originalidade de fenômeno ou prova de QCS-01.
+
 ## 0.4.6a2 — Corrigir status numérico do dual Clarabel (2026-11-19)
 
 - Aceitar `optimal_inaccurate` **apenas** quando houver testemunhas primal/dual reconstruídas e validação independente de PSD, causalidade, gap e ótimo analítico; tolerância `2e-6` mantida.

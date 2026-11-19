@@ -1,0 +1,93 @@
+{
+  "exact_certificate": {
+    "adaptive_policy": "i1=1, i2=o1, f=o2",
+    "base_probabilities": [
+      [
+        "1/16",
+        "5/16"
+      ],
+      [
+        "7/16",
+        "13/16"
+      ]
+    ],
+    "checks": {
+      "adaptive_score_for_each_deterministic_policy": true,
+      "classical_adaptive_optimum": true,
+      "classical_parallel_optimum": true,
+      "full_quantum_parallel_dual_final_psd_exact": true,
+      "full_quantum_parallel_dual_normalization_psd_exact": true,
+      "full_quantum_parallel_primal_achievability_exact": true,
+      "global_quantum_parallel_bound_by_dephasing": true,
+      "parallel_score_for_each_pair": true,
+      "physical_policy_improves_certified_bound": true,
+      "policy_achieves_classical_adaptive": true,
+      "quantum_channel_mixture_weight_positive": true,
+      "robust_bound_positive": true
+    },
+    "classical_adaptive_all_policy_scores": {
+      "000": "25/32",
+      "001": "25/32",
+      "010": "197/256",
+      "011": "197/256",
+      "100": "197/256",
+      "101": "205/256",
+      "110": "3/4",
+      "111": "25/32"
+    },
+    "classical_adaptive_optimum": "205/256",
+    "classical_gap": "5/256",
+    "classical_parallel_input_pair_scores": {
+      "00": "25/32",
+      "01": "197/256",
+      "10": "197/256",
+      "11": "25/32"
+    },
+    "classical_parallel_optimum": "25/32",
+    "derivation": "C_h pinches input/output in Z; any parallel protocol with ancilla reduces to a classical input-pair experiment. For both h, ||Phi_h-C_h||diamond<=2eps. The trace norm change after two calls is <=4eps by telescoping, so any hypothesis-test success changes by <=2eps. Classical adaptive lower minus quantum parallel upper stays positive.",
+    "evidence": "EXACT_RATIONAL_ADAPTIVE_VS_ALL_QUANTUM_PARALLEL_UPPER",
+    "exact_unrestricted_quantum_parallel_dual_X_diagonal": [
+      "225/512",
+      "63/512",
+      "63/512",
+      "49/512",
+      "165/512",
+      "117/512",
+      "21/512",
+      "91/512",
+      "165/512",
+      "21/512",
+      "117/512",
+      "91/512",
+      "121/512",
+      "55/512",
+      "55/512",
+      "169/512"
+    ],
+    "exact_unrestricted_quantum_parallel_dual_Z": "25/32",
+    "exact_unrestricted_quantum_parallel_dual_input_slacks": [
+      "0",
+      "3/256",
+      "3/256",
+      "0"
+    ],
+    "identity_mixture_weight": "1/256",
+    "per_strategy_continuity_bound": "1/128",
+    "physical_parallel_upper": "101/128",
+    "physical_separation_lower": "189901/16777216",
+    "physical_sequential_policy_success": "13428173/16777216",
+    "robust_adaptive_lower": "203/256",
+    "robust_parallel_upper": "101/128",
+    "robust_separation_lower": "1/256",
+    "schema_version": "QCL-S4-FO-TWO-SLOT-NOISY-SEPARATION-1",
+    "scope": "TWO_USES_SAME_NOISY_QUBIT_CHANNEL_SEQUENTIAL_VS_ARBITRARY_PARALLEL; NOT_QCS01",
+    "status": "PROVEN_EXACT_FOR_SPECIFIED_NOISY_QUANTUM_CHANNELS; NOT_QCS01"
+  },
+  "quantum_channel_diagnostics": {
+    "coherence_output_h0": 0.001953125,
+    "coherence_output_h1": 0.001953125,
+    "commutator_frobenius": 0.0024074279869422672,
+    "input_dependence_h0": 0.3576965943892887,
+    "map_composition_commutator_frobenius": 0.4056086260142909
+  }
+}
