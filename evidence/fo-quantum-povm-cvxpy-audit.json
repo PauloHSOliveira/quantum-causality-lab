@@ -1,0 +1,84 @@
+{
+  "schema_version": "QCL-S4-CONIC-CVXPY-EXTERNAL-AUDIT-1",
+  "provenance": {
+    "kind": "USER_SUPPLIED_REPORT_RECONSTRUCTED_FROM_MESSAGE",
+    "subject": "CVXPY + CLARABEL conic SDP runs",
+    "report_path": "evidence/fo-quantum-povm-cvxpy-local.json",
+    "report_git_blob_sha": "871d0febba00f174c8423b868cbf90011c64af3c",
+    "reported_environment": "macOS; Python 3.12 virtual environment .venv312",
+    "reproduction_independent": "Independent verifier re-executed against reconstructed report in assistant container; no solver calls",
+    "source_sha256_matched_published_v042a1_package": true,
+    "source_files_checked": 6
+  },
+  "scientific_scope": "RESTRICTED_FIXED_ORDER_TESTER; NOT_FULL_FO_4SLOTS; NOT_QCS01",
+  "backend": "CVXPY/CLARABEL",
+  "conic_solver_executed_as_reported": true,
+  "local_verifier_reexecuted": true,
+  "local_verifier_solver_calls": 0,
+  "exact_one_slot_certificate": {
+    "objective": "3/4",
+    "dual_gap": "0",
+    "evidence": "VERIFIED_EXACT_RATIONAL_1SLOT"
+  },
+  "runs": [
+    {
+      "queries": 1,
+      "status": "optimal",
+      "primal": 0.749999997724779,
+      "dual": 0.7500000001160527,
+      "independent_optimum": 0.75,
+      "numeric_gap": 2.391273734581034e-9,
+      "max_negative_dual_psd_eigenvalue": -4.629650295128782e-10,
+      "canonical_primal_A_shape": [
+        20,
+        4
+      ],
+      "canonical_dual_A_shape": [
+        20,
+        4
+      ],
+      "canonicalization_seconds_both": 0.03823520900004951,
+      "primal_solve_seconds": 0.001891791,
+      "dual_solve_seconds": 0.000137125,
+      "python_canonicalization_tracemalloc_peak_bytes": 1123010,
+      "cumulative_process_rss_mib_before": 104.984375,
+      "cumulative_process_rss_mib_after": 108.265625,
+      "valid_numeric": true
+    },
+    {
+      "queries": 2,
+      "status": "optimal",
+      "primal": 0.8069414018031347,
+      "dual": 0.8069414021805947,
+      "independent_optimum": 0.8069414026930973,
+      "numeric_gap": 3.7746006320560355e-10,
+      "max_negative_dual_psd_eigenvalue": -3.072778253229229e-10,
+      "canonical_primal_A_shape": [
+        72,
+        16
+      ],
+      "canonical_dual_A_shape": [
+        72,
+        16
+      ],
+      "canonicalization_seconds_both": 0.03250520900110132,
+      "primal_solve_seconds": 0.009103708,
+      "dual_solve_seconds": 0.000812249,
+      "python_canonicalization_tracemalloc_peak_bytes": 689016,
+      "cumulative_process_rss_mib_before": 108.28125,
+      "cumulative_process_rss_mib_after": 108.6875,
+      "valid_numeric": true
+    }
+  ],
+  "qualifications": [
+    "Dual witnesses have negative minimum slack eigenvalues on the order of 1e-10; this is solver tolerance, not rigorous dual feasibility.",
+    "Unrepaired numerical dual objective is not a mathematically certified upper bound.",
+    "ru_maxrss is cumulative process high-water mark; measured differences cannot be treated as isolated SDP memory costs.",
+    "tracemalloc omits native allocations; cannot extrapolate memory to four slots.",
+    "Report limitations contain a generic HiGHS paragraph inherited from comparison template; actual reported backend for these runs is CVXPY/CLARABEL.",
+    "POVM witness matrices are real-valued in these runs, although optimizer supports full complex Hermitian effects.",
+    "No FO comb process matrices or causal equality constraints were optimized; these pilot results do not bear directly on QCS-01 viability.",
+    "Assistant rechecked reported witnesses only; did not run CVXPY/CLARABEL within assistant container."
+  ],
+  "verdict": "PASS_NUMERIC_REPRODUCED_REPORT; QCS01_UNKNOWN"
+}

@@ -1,6 +1,6 @@
 # Quantum Causality Lab — Sprint 4: primeiro marco FO (v0.4.0a1)
 
-**Status: PARCIAL / BLOQUEADO PARA SDP COMPLETO.** Nenhum SDP FO/ABAB foi resolvido, nenhum certificado dual FO foi produzido, nenhum resultado de inviabilidade QCS-01 foi obtido. O runtime disponível não possui CVXPY/Clarabel nem MATLAB/Octave, e a instalação de dependências falhou por falta de acesso à rede. GitHub Actions não foi utilizado.
+**Status: PARCIAL / BLOQUEADO PARA SDP COMPLETO.** Nenhum SDP FO/ABAB foi resolvido, nenhum certificado dual FO foi produzido, nenhum resultado de inviabilidade QCS-01 foi obtido. O runtime de desenvolvimento inicial não possuía CVXPY/Clarabel nem MATLAB/Octave; execuções externas posteriores do MATLAB Online e CVXPY/Clarabel em macOS estão documentadas abaixo. O SDP FO/ABAB de quatro slots não foi resolvido. GitHub Actions não foi utilizado.
 
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
@@ -60,6 +60,16 @@ Foi implementado um comb de ordem fixa **A→B**, restringindo os operadores PSD
 - As distâncias Frobenius dos operadores de Choi são **diagnóstico numérico**, não erro diamante e não otimizadas. `half_diamond_error=null`, `solver.status=NOT_RUN`, `qcs01_viability=UNKNOWN` no JSON.
 - **PENDENTE:** modelar a inserção do comb 4-slot com dimensões CT completas no backend de otimização; solver, extração primal-dual, verificador e SDP de viabilidade de verdade. **Não afirmar SDP resolvido.**
 
+## S4-05 — Backend cônico real em instância POVM (executado externamente)
+
+Em uma máquina macOS com Python 3.12, o operador executou `CVXPY/CLARABEL` para os problemas POVM quânticos de uma e duas consultas. O JSON reportado registra status primal/dual `optimal`, gaps numéricos `2,3913e-9` e `3,7746e-10`, e canonicalização `20×4` e `72×16`, respectivamente. O verificador reproduziu os resultados sem executar solver e todos os seis hashes de fonte foram conferidos contra o pacote v0.4.2a1.
+
+- Fonte: `evidence/fo-quantum-povm-cvxpy-local.json`
+- Auditoria: `evidence/fo-quantum-povm-cvxpy-audit.json`
+- Status: **PASS NUMÉRICO / CONE SDP REAL** para a otimização de POVM.
+- Ressalva: menores autovalores dos slacks duais aproximadamente `-4,63e-10` e `-3,07e-10`; **não são testemunhas duais rigorosamente factíveis**. A RAM é pico acumulado do processo; nenhuma conclusão de capacidade de quatro slots.
+- **Escopo:** POVM de discriminação de canais de substituição, não um comb FO geral nem o QCS-01.
+
 ## S4-04 — Verificador numérico de combs
 
 - `src/qclab/fo_validation.py`: verifica independentemente rótulos, positividade via `eigvalsh`, Hermiticidade e igualdades de traço causal para blocos externos numéricos. Testes incluem perturbações de normalização e não-Hermitianos.
@@ -72,7 +82,8 @@ Foi implementado um comb de ordem fixa **A→B**, restringindo os operadores PSD
 | S4-01 | **EXECUTADO / 32 DE 32 PASS (relatos externos)** | Identidade textual da versão Zenodo confirmada; FO/QC-CC completo não validado |
 | S4-02 | PARCIAL / GATE BLOQUEADO | Instanciar piloto reduzido, medir RAM de canonicalização/solver; redimensionar 4-slot |
 | S4-03 | PARCIAL | Compilar FO/ABAB como SDP com target switch e subset de base em backend apropriado |
-| S4-04 | PARCIAL | Verificar witness do solver e adjunto, com certificado independente |
+| S4-04 | PARCIAL | Verificar witness do **SDP comb FO** e adjunto, com certificado independente |
+| S4-05 POVM cônico | **NUMERIC_VALIDATED_EXTERNALLY** | Implementar comb FO de um slot com restrições causais explícitas |
 | QC-CC | FORA DO ESCOPO | Proposição 5 de Wechs continua P0, Sprint 5 |
 
 ### Evidência externa (MATLAB Online)

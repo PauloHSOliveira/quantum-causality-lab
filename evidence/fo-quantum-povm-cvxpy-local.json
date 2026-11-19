@@ -1,0 +1,349 @@
+{
+  "conic_sdp_solver_executed": true,
+  "cvxpy_conic_backend_attempted": true,
+  "exact_one_slot": {
+    "checks": {
+      "i_minus_m_psd": true,
+      "m_psd": true,
+      "y_minus_rho0_half_psd": true,
+      "y_minus_rho1_half_psd": true
+    },
+    "dual_objective": "3/4",
+    "dual_y": [
+      [
+        "9/20",
+        "1/10"
+      ],
+      [
+        "1/10",
+        "3/10"
+      ]
+    ],
+    "duality_gap": "0",
+    "evidence_level": "VERIFIED_EXACT_RATIONAL_1SLOT",
+    "primal_m": [
+      [
+        "4/5",
+        "-2/5"
+      ],
+      [
+        "-2/5",
+        "1/5"
+      ]
+    ],
+    "primal_objective": "3/4",
+    "restricted_diagonal_optimum": "13/20",
+    "rho0": [
+      [
+        "4/5",
+        "0"
+      ],
+      [
+        "0",
+        "1/5"
+      ]
+    ],
+    "rho1": [
+      [
+        "1/2",
+        "2/5"
+      ],
+      [
+        "2/5",
+        "1/2"
+      ]
+    ],
+    "scope": "REPLACEMENT_CHANNEL_FIXED_ORDER_POVM; NOT_FULL_FO_COMB; NOT_QUANTUM_SWITCH; NOT_QCS01",
+    "strict_coherence_advantage": "1/10"
+  },
+  "limitations": [
+    "No full quantum comb causal variables optimized",
+    "The POVM optimization is a genuine PSD problem but only a restricted tester",
+    "HiGHS solves outer-approximation LPs, not native conic canonicalization",
+    "Numerical PSD residuals are not rigorous certificates",
+    "No solution or impossibility for QCS-01"
+  ],
+  "runs": [
+    {
+      "d_output": 2,
+      "n_equality_constraints": 0,
+      "n_psd_blocks": 4,
+      "n_real_scalar_variables": 8,
+      "problem": "Equal-prior discrimination of two replacement channels with fixed input and joint final POVM",
+      "psd_block_dimensions": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference": {
+        "coherence_advantage": 0.09999999999999998,
+        "computational_diagonal_povm_optimum": 0.65,
+        "helstrom_success_numeric": 0.75,
+        "method": "Eigenvalue trace norm; independent of optimization result"
+      },
+      "schema_version": "QCL-S4-QUANTUM-TESTER-1",
+      "scope": "REPLACEMENT_CHANNEL_FIXED_ORDER_POVM; NOT_FULL_FO_COMB; NOT_QUANTUM_SWITCH; NOT_QCS01",
+      "slots": 1,
+      "solver": {
+        "backend": "cvxpy/CLARABEL",
+        "canonical_dual_A_shape": [
+          20,
+          4
+        ],
+        "canonical_primal_A_shape": [
+          20,
+          4
+        ],
+        "canonicalization_python_tracemalloc_peak_bytes": 1123010,
+        "canonicalization_seconds_both": 0.03823520900004951,
+        "dual_solve_seconds": 0.000137125,
+        "dual_status": "optimal",
+        "is_actual_conic_sdp_solver": true,
+        "memory_warning": "tracemalloc misses native allocations; ru_maxrss process cumulative",
+        "peak_process_rss_mib_after": 108.265625,
+        "peak_process_rss_mib_before": 104.984375,
+        "primal_solve_seconds": 0.001891791,
+        "primal_status": "optimal",
+        "solver_family": "CONIC_SDP"
+      },
+      "status": "NUMERIC_NOT_CERTIFIED",
+      "verification": {
+        "dual_upper": 0.7500000001160527,
+        "duality_gap": 2.391273734581034e-9,
+        "max_hermiticity_error": 0,
+        "min_psd_eigenvalues": {
+          "dual_y_minus_rho0_half": -4.629650295128782e-10,
+          "dual_y_minus_rho1_half": 2.2234715001761578e-10,
+          "povm_i_minus_m": 4.666526368385989e-9,
+          "povm_m": 3.5088220660151527e-9
+        },
+        "numeric_not_a_certificate": true,
+        "primal_success": 0.749999997724779,
+        "tolerance": 0.000002,
+        "valid_numeric": true
+      },
+      "witnesses": {
+        "dual_y_imag": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "dual_y_real": [
+          [
+            0.4500053415413839,
+            0.10000400654083827
+          ],
+          [
+            0.10000400654083827,
+            0.2999946585746688
+          ]
+        ],
+        "povm_m_imag": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "povm_m_real": [
+          [
+            0.8000172063213123,
+            -0.3999870891368241
+          ],
+          [
+            -0.3999870891368241,
+            0.19998279252098333
+          ]
+        ]
+      }
+    },
+    {
+      "d_output": 4,
+      "n_equality_constraints": 0,
+      "n_psd_blocks": 4,
+      "n_real_scalar_variables": 32,
+      "problem": "Equal-prior discrimination of two replacement channels with fixed input and joint final POVM",
+      "psd_block_dimensions": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "reference": {
+        "coherence_advantage": 0.11194140269309727,
+        "computational_diagonal_povm_optimum": 0.6950000000000001,
+        "helstrom_success_numeric": 0.8069414026930973,
+        "method": "Eigenvalue trace norm; independent of optimization result"
+      },
+      "schema_version": "QCL-S4-QUANTUM-TESTER-1",
+      "scope": "REPLACEMENT_CHANNEL_FIXED_ORDER_POVM; NOT_FULL_FO_COMB; NOT_QUANTUM_SWITCH; NOT_QCS01",
+      "slots": 2,
+      "solver": {
+        "backend": "cvxpy/CLARABEL",
+        "canonical_dual_A_shape": [
+          72,
+          16
+        ],
+        "canonical_primal_A_shape": [
+          72,
+          16
+        ],
+        "canonicalization_python_tracemalloc_peak_bytes": 689016,
+        "canonicalization_seconds_both": 0.03250520900110132,
+        "dual_solve_seconds": 0.000812249,
+        "dual_status": "optimal",
+        "is_actual_conic_sdp_solver": true,
+        "memory_warning": "tracemalloc misses native allocations; ru_maxrss process cumulative",
+        "peak_process_rss_mib_after": 108.6875,
+        "peak_process_rss_mib_before": 108.28125,
+        "primal_solve_seconds": 0.009103708,
+        "primal_status": "optimal",
+        "solver_family": "CONIC_SDP"
+      },
+      "status": "NUMERIC_NOT_CERTIFIED",
+      "verification": {
+        "dual_upper": 0.8069414021805947,
+        "duality_gap": 3.7746006320560355e-10,
+        "max_hermiticity_error": 0,
+        "min_psd_eigenvalues": {
+          "dual_y_minus_rho0_half": -2.468785347947556e-10,
+          "dual_y_minus_rho1_half": -3.072778253229229e-10,
+          "povm_i_minus_m": 1.0649907567437557e-9,
+          "povm_m": 1.188452336542221e-9
+        },
+        "numeric_not_a_certificate": true,
+        "primal_success": 0.8069414018031347,
+        "tolerance": 0.000002,
+        "valid_numeric": true
+      },
+      "witnesses": {
+        "dual_y_imag": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "dual_y_real": [
+          [
+            0.34807578701063346,
+            0.04728205874476188,
+            0.04728205874476199,
+            0.057949853585809286
+          ],
+          [
+            0.04728205874476188,
+            0.15962708420001864,
+            0.07962708420385148,
+            0.09759257521975796
+          ],
+          [
+            0.04728205874476199,
+            0.07962708420385148,
+            0.15962708420002122,
+            0.09759257521976387
+          ],
+          [
+            0.057949853585809286,
+            0.09759257521975796,
+            0.09759257521976387,
+            0.1396114467699214
+          ]
+        ],
+        "povm_m_imag": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "povm_m_real": [
+          [
+            0.9085304644290039,
+            -0.1540426228254293,
+            -0.15404262282542938,
+            -0.18879777319139854
+          ],
+          [
+            -0.1540426228254293,
+            0.7405788713268645,
+            -0.2594211250081858,
+            -0.3179518101530683
+          ],
+          [
+            -0.15404262282542938,
+            -0.2594211250081858,
+            0.7405788713268667,
+            -0.31795181015306856
+          ],
+          [
+            -0.18879777319139854,
+            -0.3179518101530683,
+            -0.31795181015306856,
+            0.6103117832803416
+          ]
+        ]
+      }
+    }
+  ],
+  "scenario": "one/two uses of either of two noncommuting qubit replacement channels; final coherent two-outcome measurement",
+  "schema_version": "QCL-S4-QUANTUM-TESTER-REPORT-1",
+  "scope": "RESTRICTED_FIXED_ORDER_TESTER; NOT_FULL_FO_4SLOTS; NOT_QCS01",
+  "solver_executed": true,
+  "source_sha256": {
+    "scripts/run_quantum_tester_sdp.py": "b435bdaf352d7392801fbfea0ea0ec84b71709afa0cea16f47823edfd22d2a2c",
+    "scripts/verify_quantum_tester_sdp.py": "53f59a51a47e7508a41c31e719751e30bbef008651a76434cab3d85a086a1909",
+    "src/qclab/certification.py": "60f162b1273a4ced73ed6767c384d06adbd7e61ff0146eb3c2667e58caaff227",
+    "src/qclab/quantum_cutting_plane.py": "7dd57cfe3abb617c64a2e5da7855155f61354029b2b70225bb16434e7daa2147",
+    "src/qclab/quantum_tester_sdp.py": "1c801c3a83821750387942f601d8a433b87fc06546c30ff783f40cf6a0340562",
+    "tests/test_quantum_tester_sdp.py": "078f4b41f5a5829944924867f0fe72ea3bb4bfdb5ff41a4f22933b4024f00e26"
+  },
+  "version": "0.4.2a1"
+}
