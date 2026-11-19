@@ -12,7 +12,9 @@
     "actual_executed_matlab_path": "/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m",
     "actual_executed_blob_match_verified": false,
     "qetlab_permute_path": "/MATLAB Drive/QETLAB-1.0/PermuteSystems.m",
-    "qetlab_opt_args_path": "/MATLAB Drive/QETLAB-1.0/QETLAB-1.0/helpers/opt_args.m"
+    "qetlab_opt_args_path": "/MATLAB Drive/QETLAB-1.0/QETLAB-1.0/helpers/opt_args.m",
+    "actual_executed_text_equal_reference_after_line_ending_normalization": true,
+    "text_comparison_evidence": "Reported by operator in MATLAB Online 2026-11-19: Mesmo código de referência: true"
   },
   "test_script": "scripts/qcl_verify_linkfast.m",
   "test_method": "Original academic linkFAST compared against independently constructed Kraus action",
@@ -41,8 +43,9 @@
   "global_max_frobenius_error": 1.241e-16,
   "raw_console_output": "/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m\n/MATLAB Drive/QETLAB-1.0/PermuteSystems.m\n/MATLAB Drive/QETLAB-1.0/QETLAB-1.0/helpers/opt_args.m\n=== QCL Sprint 4: original MATLAB linkFAST cross-check ===\nlinkFAST path: /MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m\nPermuteSystems path: /MATLAB Drive/QETLAB-1.0/PermuteSystems.m\nPASS 2 -> 2 | 8 states | max Frobenius error = 1.241e-16\nPASS 3 -> 3 | 8 states | max Frobenius error = 7.852e-17\nPASS 2 -> 3 | 8 states | max Frobenius error = 1.144e-16\n=== PASS: 24/24 tests, global max error = 1.241e-16 ===\nS4-01 executed original linkFAST.m; this checks the state-to-channel scope.",
   "caveats": [
-    "Run output supplied by operator, not captured automatically by QCL tooling",
     "Cannot infer multi-slot link-product equivalence",
-    "Cannot infer FO/QC-CC SDP correctness"
+    "Cannot infer FO/QC-CC SDP correctness",
+    "Run output supplied by operator, not captured automatically by QCL tooling",
+    "Text comparison confirmed after line-ending normalization; byte-identical blob SHA not independently calculated"
   ]
 }

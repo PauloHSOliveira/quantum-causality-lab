@@ -1,0 +1,87 @@
+{
+  "schema_version": "QCL-S4-RESTRICTED-SWITCH-EXTERNAL-1",
+  "collection": "USER_SUPPLIED_MATLAB_ONLINE_JSON_AND_REFERENCE_COMPARISON",
+  "execution_timestamp_local_unzoned": "2026-11-19 14:35:37",
+  "matlab_version": "26.2.0.3468271 (R2026b) Update 2",
+  "status": "PASS_REPORTED_8_OF_8",
+  "scope": "RESTRICTED_SWITCH_FIXED_TARGET_AND_DISCARDED_TARGET_OUTPUT",
+  "test_script": "scripts/qcl_verify_switch_restricted.m",
+  "method": "Original linkFAST.m linked to restricted switch process from QETLAB; independent controlled Kraus simulation with explicit target partial trace",
+  "tolerance": 1e-10,
+  "test_count": 8,
+  "max_frobenius_error": 1.1274368112207335e-16,
+  "complex_interference_cases": 4,
+  "linkfast_path": "/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m",
+  "reference_comparison": {
+    "user_reported_output": "Mesmo código de referência: true",
+    "method": "Text of local linkFAST.m compared to pinned GitHub reference via webread/fileread after CRLF-to-LF normalization",
+    "equivalent_text_after_newline_normalization": true,
+    "pinned_reference_commit": "35804bc5a3a7d522d4f02becd8a9cba081078261",
+    "pinned_reference_blob_sha1": "ed0887674f01882b6c83f8532e13b9f53ac50ddf",
+    "cryptographic_comparison_of_local_file": false
+  },
+  "cases": [
+    {
+      "a": "AD(0.27)",
+      "b": "R*H",
+      "frobenius_error": 9.72064493212764e-17,
+      "control_coherence_re": 0.4636000936329381,
+      "control_coherence_im": 0
+    },
+    {
+      "a": "R*H",
+      "b": "S",
+      "frobenius_error": 1.0569008315563939e-16,
+      "control_coherence_re": 0.2499999999999999,
+      "control_coherence_im": 0.2499999999999999
+    },
+    {
+      "a": "AD(0.27)",
+      "b": "D",
+      "frobenius_error": 0,
+      "control_coherence_re": 0.4636000936329382,
+      "control_coherence_im": 0
+    },
+    {
+      "a": "D",
+      "b": "AD(0.27)",
+      "frobenius_error": 0,
+      "control_coherence_re": 0.4636000936329382,
+      "control_coherence_im": 0
+    },
+    {
+      "a": "H",
+      "b": "S",
+      "frobenius_error": 9.614813431917819e-17,
+      "control_coherence_re": 0.2499999999999999,
+      "control_coherence_im": 0.2499999999999999
+    },
+    {
+      "a": "Z",
+      "b": "R*H",
+      "frobenius_error": 8.326672684688674e-17,
+      "control_coherence_re": 0,
+      "control_coherence_im": 0
+    },
+    {
+      "a": "H*R",
+      "b": "H",
+      "frobenius_error": 1.1274368112207335e-16,
+      "control_coherence_re": 0.4830818364015083,
+      "control_coherence_im": -0.09040385799124044
+    },
+    {
+      "a": "S",
+      "b": "H*R",
+      "frobenius_error": 9.614813431917819e-17,
+      "control_coherence_re": 0.2499999999999999,
+      "control_coherence_im": -0.2499999999999999
+    }
+  ],
+  "caveats": [
+    "Output reported by operator from MATLAB Online, not executed by QCL within this tool environment",
+    "Validation covers fixed target |0>, control |+>, and discarded target output, not retained control and target for arbitrary inputs",
+    "No FO/ABAB SDP was constructed or solved by these tests",
+    "Text comparison normalizes line endings and is not a byte-level SHA comparison"
+  ]
+}

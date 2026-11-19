@@ -13,6 +13,14 @@
 - **Ressalva de proveniência:** o arquivo executado veio do pacote `switch_simulation-Zenodo`, e não foi confirmado bit a bit contra o blob Git `ed0887674f01882b6c83f8532e13b9f53ac50ddf`. O resultado prova compatibilidade numérica **no caso estado→canal**, não equivalência multi-slot nem validação de FO/QC-CC. O runner `scripts/run_linkfast_octave.py` ainda não foi executado neste ambiente. **S0-P0-09 continua parcial em seu escopo amplo.**
 - O código acadêmico é GPL-3.0; **nenhuma cópia de fonte GPL** é incluída no novo repositório.
 
+### S4-01B — Quantum switch restrito executado no MATLAB Online
+
+- O operador executou `scripts/qcl_verify_switch_restricted.m` no MATLAB Online **R2026b Update 2**, usando a função `linkFAST.m` acadêmica e QETLAB.
+- **8/8 PASS**, erro máximo de Frobenius **1.1274368112207335e-16** (tolerância `1e-10`), incluindo **4 casos com interferência imaginária não nula** na matriz reduzida do controle.
+- Comparação: tensor de processo do *quantum switch* com entrada-alvo `|0⟩`, controle `|+⟩` e saída do alvo descartada, versus simulação por Kraus e traço parcial independente. Evidência estruturada em `evidence/switch-restricted-matlab-online-user-run.json`.
+- O operador também reportou `Mesmo código de referência: true`, após `webread` da revisão Git fixa e `strcmp` com normalização CRLF→LF do código local Zenodo. A correspondência textual **não** é um hash criptográfico dos bytes locais.
+- **S4-01A + S4-01B: 32/32 testes reportados PASS.** Esse resultado valida as convenções no escopo restrito, **não** o comb FO completo nem o QCS-01. Não foi resolvido nenhum SDP do problema principal.
+
 ## S4-02 — Portão de capacidade de um comb FO, quatro slots
 
 `src/qclab/fo_capacity.py` contabiliza o modelo com PSDs explícitas `W₁,W₂,W₃,W₄,W_F`, fatores `P,I₁,O₁,I₂,O₂,I₃,O₃,I₄,O₄,F` e dimensões externas `P=F=4`, slot `I=O=2`.
@@ -48,7 +56,7 @@
 
 | Etapa | Status | Próxima ação |
 |---|---|---|
-| S4-01 | **EXECUTADO / 24 DE 24 PASS (relato externo)** | Fixar SHA da versão Zenodo; comparação geral multi-slot ainda pendente |
+| S4-01 | **EXECUTADO / 32 DE 32 PASS (relatos externos)** | Identidade textual da versão Zenodo confirmada; FO/QC-CC completo não validado |
 | S4-02 | PARCIAL / GATE BLOQUEADO | Instanciar piloto reduzido, medir RAM de canonicalização/solver; redimensionar 4-slot |
 | S4-03 | PARCIAL | Compilar FO/ABAB como SDP com target switch e subset de base em backend apropriado |
 | S4-04 | PARCIAL | Verificar witness do solver e adjunto, com certificado independente |
@@ -56,7 +64,7 @@
 
 ### Evidência externa (MATLAB Online)
 
-O operador enviou o log completo da execução com os caminhos reais de `linkFAST.m`, `PermuteSystems.m` e `opt_args.m`. O resultado foi 24/24 PASS (Frobenius máximo `1.241e-16`), preservado em `evidence/linkfast-matlab-online-user-run.json`. Não existe captura automatizada de arquivo ou hash da cópia Zenodo neste ambiente.
+O operador enviou o log completo da execução estado→canal (24/24 PASS, erro máximo `1.241e-16`) e o JSON de execução do switch restrito (8/8 PASS, erro máximo `1.1274368112207335e-16`), preservados nos dois arquivos `evidence/*matlab-online-user-run.json` e `evidence/switch-restricted-matlab-online-user-run.json`. A comparação textual do `linkFAST.m` com a versão Git fixada retornou `true` após normalização das quebras de linha. Não houve conferência criptográfica dos bytes locais, nem execução de SDP.
 
 ### Reproduzir offline
 
