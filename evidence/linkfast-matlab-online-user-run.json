@@ -1,0 +1,48 @@
+{
+  "schema_version": "QCL-S4-LINKFAST-EXTERNAL-1",
+  "collection": "USER_REPORTED_MATLAB_ONLINE_COMMAND_WINDOW",
+  "observed_date": "2026-11-19",
+  "status": "PASS_REPORTED_24_OF_24",
+  "scientific_scope": "state_to_channel_linkFAST_only",
+  "no_general_multislot_validation": true,
+  "source_provenance": {
+    "academic_repository": "https://github.com/mtcq/switch_simulation",
+    "github_reference_commit": "35804bc5a3a7d522d4f02becd8a9cba081078261",
+    "github_reference_blob_sha1": "ed0887674f01882b6c83f8532e13b9f53ac50ddf",
+    "actual_executed_matlab_path": "/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m",
+    "actual_executed_blob_match_verified": false,
+    "qetlab_permute_path": "/MATLAB Drive/QETLAB-1.0/PermuteSystems.m",
+    "qetlab_opt_args_path": "/MATLAB Drive/QETLAB-1.0/QETLAB-1.0/helpers/opt_args.m"
+  },
+  "test_script": "scripts/qcl_verify_linkfast.m",
+  "test_method": "Original academic linkFAST compared against independently constructed Kraus action",
+  "tolerance": 1e-10,
+  "cases": [
+    {
+      "dimension_in": 2,
+      "dimension_out": 2,
+      "n": 8,
+      "max_frobenius_error": 1.241e-16
+    },
+    {
+      "dimension_in": 3,
+      "dimension_out": 3,
+      "n": 8,
+      "max_frobenius_error": 7.852e-17
+    },
+    {
+      "dimension_in": 2,
+      "dimension_out": 3,
+      "n": 8,
+      "max_frobenius_error": 1.144e-16
+    }
+  ],
+  "total_cases": 24,
+  "global_max_frobenius_error": 1.241e-16,
+  "raw_console_output": "/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m\n/MATLAB Drive/QETLAB-1.0/PermuteSystems.m\n/MATLAB Drive/QETLAB-1.0/QETLAB-1.0/helpers/opt_args.m\n=== QCL Sprint 4: original MATLAB linkFAST cross-check ===\nlinkFAST path: /MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m\nPermuteSystems path: /MATLAB Drive/QETLAB-1.0/PermuteSystems.m\nPASS 2 -> 2 | 8 states | max Frobenius error = 1.241e-16\nPASS 3 -> 3 | 8 states | max Frobenius error = 7.852e-17\nPASS 2 -> 3 | 8 states | max Frobenius error = 1.144e-16\n=== PASS: 24/24 tests, global max error = 1.241e-16 ===\nS4-01 executed original linkFAST.m; this checks the state-to-channel scope.",
+  "caveats": [
+    "Run output supplied by operator, not captured automatically by QCL tooling",
+    "Cannot infer multi-slot link-product equivalence",
+    "Cannot infer FO/QC-CC SDP correctness"
+  ]
+}

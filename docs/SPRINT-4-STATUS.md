@@ -9,7 +9,8 @@
 - Lemos o arquivo acadêmico no commit fixado. A função `linkFAST.m` calcula somente **estado A ligado a canal B**, e utiliza `PermuteSystems(...)`, dependência externa QETLAB que não está contida na rotina.
 - Implementamos duas derivações próprias: `Tr_in[(Aᵀ⊗I)J_B]` com índices explícitos, e uma reexpressão da linha de vetorização `kron(conj(A(:)'),I)` em ordem coluna-major.
 - Testamos **24 exemplos complexos não diagonais**: 8 cada para 2→2, 3→3 e 2→3, comparando com aplicação de Kraus e `apply_choi` local. O caso não Hermitiano é rejeitado pelo validador da reexpressão, pois A representa estado/operador Hermitiano no teste.
-- **PENDENTE:** executar o código MATLAB original (não o reescrever em Python). `scripts/run_linkfast_octave.py` recebe caminhos de `linkFAST.m` e QETLAB, verifica o hash do blob antes de executar e exporta comparação, mas aqui retorna `NOT_RUN: OCTAVE_EXECUTABLE_MISSING`. **Não declarar S0-P0-09 concluído.**
+- **EXECUTADO externamente (relato do operador, MATLAB Online):** `qcl_verify_linkfast.m` chamou o `linkFAST.m` original localizado em `/MATLAB Drive/switch_simulation-Zenodo/SDP/linkFAST.m`, com `QETLAB-1.0`. Resultado informado: **24/24 PASS** (8 casos complexos por dimensão 2→2, 3→3, 2→3); maior erro de Frobenius **1.241e-16**, comparado à regra independente de Kraus; tolerância **1e-10**. Evidência textual: `evidence/linkfast-matlab-online-user-run.json`. O script de teste independente está em `scripts/qcl_verify_linkfast.m`.
+- **Ressalva de proveniência:** o arquivo executado veio do pacote `switch_simulation-Zenodo`, e não foi confirmado bit a bit contra o blob Git `ed0887674f01882b6c83f8532e13b9f53ac50ddf`. O resultado prova compatibilidade numérica **no caso estado→canal**, não equivalência multi-slot nem validação de FO/QC-CC. O runner `scripts/run_linkfast_octave.py` ainda não foi executado neste ambiente. **S0-P0-09 continua parcial em seu escopo amplo.**
 - O código acadêmico é GPL-3.0; **nenhuma cópia de fonte GPL** é incluída no novo repositório.
 
 ## S4-02 — Portão de capacidade de um comb FO, quatro slots
@@ -47,11 +48,15 @@
 
 | Etapa | Status | Próxima ação |
 |---|---|---|
-| S4-01 | PARCIAL | Executar a função acadêmica real via Octave/MATLAB + QETLAB |
+| S4-01 | **EXECUTADO / 24 DE 24 PASS (relato externo)** | Fixar SHA da versão Zenodo; comparação geral multi-slot ainda pendente |
 | S4-02 | PARCIAL / GATE BLOQUEADO | Instanciar piloto reduzido, medir RAM de canonicalização/solver; redimensionar 4-slot |
 | S4-03 | PARCIAL | Compilar FO/ABAB como SDP com target switch e subset de base em backend apropriado |
 | S4-04 | PARCIAL | Verificar witness do solver e adjunto, com certificado independente |
 | QC-CC | FORA DO ESCOPO | Proposição 5 de Wechs continua P0, Sprint 5 |
+
+### Evidência externa (MATLAB Online)
+
+O operador enviou o log completo da execução com os caminhos reais de `linkFAST.m`, `PermuteSystems.m` e `opt_args.m`. O resultado foi 24/24 PASS (Frobenius máximo `1.241e-16`), preservado em `evidence/linkfast-matlab-online-user-run.json`. Não existe captura automatizada de arquivo ou hash da cópia Zenodo neste ambiente.
 
 ### Reproduzir offline
 
