@@ -1,11 +1,25 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.2a1` — **Sprint 4, piloto de discriminação quântica com POVMs Hermitianos completos e certificado exato de 1 slot**.
+**Versão:** `0.4.3a1` — **Sprint 4, primeiro comb quântico causal de um slot com primal/dual explícitos e certificado racional exato**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** discriminação quântica restrita com cones PSD de POVM implementada; certificado racional primal/dual de 1 slot; SDP de comb FO quântico geral continua pendente; não há resultado QC-CC ou QCS-01.
+**Estado:** comb FO quântico de um slot implementado com causalidade explícita, dual e certificado composicional exato; execução CVXPY/Clarabel do novo comb pendente em Mac externo. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4 — primeiro comb quântico causal (0.4.3a1)
+
+- [Formulação primal/dual, certificado racional e passos para execução externa](docs/SPRINT-4-ONE-SLOT-CAUSAL-SDP.md)
+- `src/qclab/fo_one_slot_sdp.py`: comb FO de um slot, matrizes PSD 16×16 e 4×4, duas igualdades causais, dual explícito, benchmark racional exato = `3/4`.
+- `scripts/run_fo_one_slot_sdp.py` e `scripts/verify_fo_one_slot_sdp.py`: solver conic CVXPY/Clarabel e verificador independente sem chamadas ao solver.
+- `tests/test_fo_one_slot_sdp.py`: validação cruzada por ligação de Choi, certificado primal/dual racional, corrupção de PSD/causalidade/objetivos, falha fechada.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python scripts/run_fo_one_slot_sdp.py --solver CLARABEL
+python scripts/verify_fo_one_slot_sdp.py evidence/fo-one-slot-clarabel-local.json
+```
+
+**A execução Clarabel deste novo comb ainda precisa ser feita no Mac.** Os testes locais validaram analiticamente o ponto ótimo e a interface sem instalar solver. Os resultados do SDP POVM anterior já foram obtidos e auditados externamente, sem confundi-los com este novo problema.
 
 ## Sprint 4 — piloto de POVM quântico (0.4.2a1)
 
@@ -23,7 +37,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/verify_quantum_tester_sd
 python scripts/run_quantum_tester_sdp.py --backend cvxpy --solver CLARABEL
 ```
 
-O SDP de POVM **não é um comb FO completo** e **não é o quantum switch**. O backend CVXPY ainda **não foi executado** neste ambiente. A comparação original `linkFAST.m`/switch restrito já foi reportada em MATLAB Online com 32/32 testes aprovados (documentação Sprint 4).
+O SDP de POVM **não é um comb FO completo** e **não é o quantum switch**. O backend CVXPY/Clarabel foi executado posteriormente no Mac do operador e auditado; ver evidência `evidence/fo-quantum-povm-cvxpy-local.json` publicada no GitHub. A execução do novo comb permanece pendente. A comparação original `linkFAST.m`/switch restrito já foi reportada em MATLAB Online com 32/32 testes aprovados (documentação Sprint 4).
 
 ## Sprint 4 — piloto com solver HiGHS (restrição PSD diagonal)
 

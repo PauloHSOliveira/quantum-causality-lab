@@ -1,3 +1,10 @@
+## 0.4.3a1 — Sprint 4: primeiro comb quântico causal de um slot
+
+- SDP primal e dual genuínos com PSD Hermitiano completo e normalização causal explícita para 1 slot (16×16, 4×4); teste em canais de substituição.
+- Certificado primal/dual racional **exato** para ótimo 3/4, com prova PSD composicional (sem afirmar verificações de menores de 16×16).
+- Scripts CVXPY/Clarabel e verificação numérica independente sem solver; coleta de canonicalização e pico acumulado de RSS. Execução externa ainda pendente.
+- Testes de adulteração e validação cruzada via contração independente de Choi. QCS-01 permanece UNKNOWN.
+
 ## 0.4.2a1 — Sprint 4, teste quântico PSD restrito (2026-11-19)
 
 - Construído SDP primal/dual de discriminação de canais de substituição por POVMs Hermitianos completos, 1 e 2 consultas, sem simulação do switch.
