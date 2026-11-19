@@ -1,3 +1,13 @@
+## 0.4.11a1 — Sprint 4.11: redução de viabilidade FO exata universal por covariância SU(2) (2026-11-19)
+
+- Teorema de twirling de SU(2) para família contínua de canais qubit unitários com ruído despolarizante fixo e alvo switch CT, preservando a classe de combs de cada ordem FO.
+- Representação física no terminal: 10 spins qubit e dois controles não rotacionados; pseudo-realidade SU(2), Schur–Weyl e multiplicidades exatas [42,90,75,35,9,1].
+- PSD covariante em seis blocos [168,360,300,140,36,4]; 268.736 parâmetros em vez de 16.777.216 (98,3982%). Nenhuma redução por truncamento.
+- Testes de covariância do canal, switch, ligação Choi e causalidade FO, com referências CG em 2/4/6 spins; 42 testes locais aprovados.
+- Verificador sem solver, hashes de arquivos, rejeição de resultados falsos e gate contra alocação CT densa.
+- A seleção particular de 35 rotações não foi declarada invariante, e a redução não se estende automaticamente ao minimax aproximado sobre malha finita.
+- **Sem implementação das restrições causais/de ligação no novo cone, sem SDP resolvido e sem conclusão sobre FO/MIX/QC-CC/QCS-01.**
+
 ## 0.4.10a1 — QCS-01 FO4: eliminação exata de prefixos por traços parciais (2026-11-19)
 
 - Redução algebricamente exata do comb FO de quatro slots para uma única variável terminal PSD, recuperando cada prefixo por traços parciais normalizados; prova bidirecional e positividade derivada.

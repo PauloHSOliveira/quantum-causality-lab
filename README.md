@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.10a1` — **QCS-01: eliminação algébrica exata dos quatro prefixos PSD de combs FO e adjunto causal completo em instâncias pequenas**.
+**Versão:** `0.4.11a1` — **QCS-01: redução exata da viabilidade FO universal por covariância SU(2), decomposição Schur–Weyl e seis blocos PSD menores**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight de quatro slots e seis ordens validado externamente pelo operador (24/24 testes). Subfamília circuital FO4 de memória qubit validada no Mac para seis ordens (erros ~1e-15, sem SDP). Nova eliminação **exatamente equivalente** dos quatro prefixos do cone FO determinístico demonstrada algebricamente; 38 testes locais PASS, 1 integração omitida no ambiente isolado. **A maior matriz PSD continua 4096×4096, portanto FO, MIX, QC-CC e QCS-01 permanecem UNKNOWN.**
+**Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Ainda não implementados os operadores causais/de ligação no espaço reduzido; SDP QCS-01 não resolvido; FO, MIX e QC-CC permanecem UNKNOWN.**
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -10,6 +10,24 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.11 — redução por simetria SU(2) de FO universal exato (0.4.11a1)
+
+A família contínua de canais qubit `(1−eta) Ad_U + eta D` (ruído despolarizante **fixo** por caixa) e o alvo de switch CT são covariantes sob conjugação simultânea de `U,V` por `G∈SU(2)`. O comb FO transformado preserva causalidade e PSD; a integral de Haar permite restringir a um processo **invariante** sem alterar a resposta de **viabilidade exata universal** de cada ordem FO.
+
+- [Prova, fórmulas de covariância, multiplicidades e limites](docs/SPRINT-4-FO4-SU2-COVARIANCE.md).
+- `src/qclab/qcs01_su2_covariance.py`: Choi/Kraus, quantum switch covariante, SU(2) e pseudo-realidade de qubit, multiplicidades de spin, referência Clebsch–Gordan pequena.
+- `scripts/run_qcs01_su2_covariance.py` e `scripts/verify_qcs01_su2_covariance.py`: ensaios determinísticos, SHA-256 de fontes, relatório de erros e verificação sem solver.
+- `tests/test_qcs01_su2_covariance.py`: 42 testes locais aprovados.
+- [Inventário simbólico de setores](evidence/qcs01-su2-covariance-symbolic-reference.json).
+
+**Redução exata de parâmetros de processo covariantes:** `4096×4096 → [168,360,300,140,36,4]`; `16.777.216 → 268.736` parâmetros Hermitianos reais (**98,3982%**). O cone reduzido **ainda não foi conectado às igualdades causais nem aos 1.225 testes**. A base congelada de 35 rotações não é assumida invariante: para igualdade exata, é necessária a extensão à família contínua via certificado de base; para **minimax aproximado somente na malha finita**, a simetria não está justificada. **QCS-01 permanece UNKNOWN**.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_qcs01_su2_covariance.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_su2_covariance.py --output evidence/qcs01-su2-covariance-local.json
+.venv312/bin/python scripts/verify_qcs01_su2_covariance.py evidence/qcs01-su2-covariance-local.json
+```
 
 ## Sprint 4.10 — eliminação exata de prefixos FO4 e adjunto de causalidade (0.4.10a1)
 

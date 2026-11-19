@@ -1,0 +1,50 @@
+{
+  "schema_version": "QCL-S4-FO4-SU2-COVARIANCE-1",
+  "scope": "EXACT_UNIVERSAL_FO_SU2_TWIRL_SYMMETRY_AND_SYMBOLIC_COMMUTANT; NO_FOUR_SLOT_SDP; NOT_QCS01_SOLVED",
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "model": "QCS01 continuous fixed-noise depolarized unitary qubit channels, coherent CT switch; fixed FO type order",
+  "physical_slot_types": [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "BAAB",
+    "BABA",
+    "BBAA"
+  ],
+  "spin_multiplicities": [
+    42,
+    90,
+    75,
+    35,
+    9,
+    1
+  ],
+  "spin_irrep_dimensions": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "invariant_psd_block_dimensions": [
+    168,
+    360,
+    300,
+    140,
+    36,
+    4
+  ],
+  "original_terminal_real_variables": 16777216,
+  "invariant_commutant_real_variables": 268736,
+  "reduction_percent": 98.39820861816406,
+  "original_largest_psd_dimension": 4096,
+  "invariant_largest_psd_dimension": 360,
+  "exact_reduction_conditional_on": "UNIVERSAL_CONTINUOUS_EXACT_EQUALITY_AND_SU2_COVARIANCE",
+  "finite_basis35_group_invariance": "NOT_PROVEN",
+  "finite_basis35_approximation_objective_preserved": "NOT_ESTABLISHED",
+  "full_schur_change_of_basis_constructed": false,
+  "reduced_constraint_operator_constructed": false,
+  "full_sdp_run": false,
+  "qcs01_status": "UNKNOWN"
+}

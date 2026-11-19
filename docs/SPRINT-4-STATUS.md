@@ -30,6 +30,10 @@
 
 **Sprint 4.9, confirmação externa reportada no Mac:** seis ordens AABB/ABAB/ABBA/BAAB/BABA/BBAA, máximo erro forward 1.2655029631150122e-16, máximo erro adjunto 1.9860273225978185e-15, tempo 0.042810667 s, pico RSS cumulativo 33.90625 MiB, verificador solver-free PASS. O operador enviou a saída do runner/verificador, **não enviou nesta mensagem o resultado de pytest nem o arquivo binário/JSON integral**. A representação testada ainda é uma subfamília de circuitos FO.
 
+## Sprint 4.11 — simetria SU(2) na viabilidade exata universal FO4 (2026-11-19)
+
+**Redução estrutural por teorema de simetrização:** para o problema exato universal com canais unitários qubit ruidosos por despolarização fixa e switch CT preservado, cada ordem FO admite um representante covariante sempre que admite um simulador. A representação de 10 spins qubit e dois controles triviais reduz o bloco PSD 4096×4096 a seis blocos 168/360/300/140/36/4, eliminando 98,3982% dos parâmetros Hermitianos reais da matriz terminal. Referências Clebsch–Gordan pequenas e covariância de canais, switch, link e causalidade validadas localmente; **42 testes PASS e verificador sem solver PASS.** Documento: [SPRINT-4-FO4-SU2-COVARIANCE.md](SPRINT-4-FO4-SU2-COVARIANCE.md). **O SDP reduzido, as igualdades da base 35² e as restrições causais reduzidas não foram construídos; minimax aproximado na malha finita não está coberto pela simetria; QCS-01 FO/MIX/QC-CC continuam UNKNOWN.**
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB
