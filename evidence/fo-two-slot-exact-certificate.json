@@ -1,0 +1,104 @@
+{
+  "adaptation_advantage": "1/16",
+  "checks": {
+    "adaptive_advantage_over_fixed_input": true,
+    "causal_final": true,
+    "causal_first": true,
+    "causal_second": true,
+    "dual_final_psd": true,
+    "dual_first_psd": true,
+    "dual_second_psd": true,
+    "exact_strong_duality": true,
+    "primal_psd_w": true,
+    "primal_psd_w1": true,
+    "primal_psd_w2": true
+  },
+  "chosen_second_input_by_first_output": [
+    0,
+    1
+  ],
+  "diagonal_witnesses": {
+    "dual_x1": [
+      "15/32",
+      "15/32",
+      "15/32",
+      "15/32"
+    ],
+    "dual_x2": [
+      "3/32",
+      "3/8",
+      "1/8",
+      "9/32",
+      "9/32",
+      "1/8",
+      "3/8",
+      "3/32",
+      "3/32",
+      "3/8",
+      "1/8",
+      "9/32",
+      "9/32",
+      "1/8",
+      "3/8",
+      "3/32"
+    ],
+    "dual_z": [
+      "15/16"
+    ],
+    "w": [
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "w1": [
+      "1",
+      "0"
+    ],
+    "w2": [
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "evidence": "EXACT_RATIONAL_DIAGONAL_WITNESSES_FULL_HERMITIAN_CONE",
+  "gap": "0",
+  "nonadaptive_fixed_B_input_optimum": "7/8",
+  "objective_dual": "15/16",
+  "objective_primal": "15/16",
+  "schema_version": "QCL-S4-FO-TWO-SLOT-1",
+  "scope": "TWO_SLOT_GENERAL_HERMITIAN_FO_COMB_CLASSICAL_CHANNEL_DISCRIMINATION; NOT_QCS01"
+}

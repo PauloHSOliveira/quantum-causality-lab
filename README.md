@@ -1,11 +1,30 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.3a1` — **Sprint 4, primeiro comb quântico causal de um slot com primal/dual explícitos e certificado racional exato**.
+**Versão:** `0.4.4a1` — **Sprint 4, comb quântico causal de dois slots com primal/dual explícitos e certificado racional exato**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** comb FO quântico de um slot implementado com causalidade explícita, dual e certificado composicional exato; execução CVXPY/Clarabel do novo comb pendente em Mac externo. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
+**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. A execução cônica do comb de dois slots segue pendente. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4 — comb causal de dois slots (0.4.4a1)
+
+- [Formulação primal/dual, certificado de 15/16 e instruções de capacidade](docs/SPRINT-4-FO-TWO-SLOT-CAUSAL-SDP.md).
+- `src/qclab/fo_two_slot_sdp.py`: três blocos PSD Hermitianos de 32×32, 8×8 e 2×2, três igualdades causais e dual completo.
+- `scripts/run_fo_two_slot_sdp.py`: canonicalização `--dry-run` e execução real CVXPY/Clarabel no Mac.
+- `scripts/verify_fo_two_slot_sdp.py`: reconstrução e verificação independente sem solver.
+- `tests/test_fo_two_slot_sdp.py`: 16 testes locais aprovados.
+- [Certificado racional exato](evidence/fo-two-slot-exact-certificate.json): `primal = dual = 15/16`, `gap=0`, benchmark de segunda entrada fixa `7/8`.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_sdp.py \
+  --solver CLARABEL --dry-run --output evidence/fo-two-slot-capacity-local.json
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_sdp.py \
+  --solver CLARABEL --output evidence/fo-two-slot-clarabel-local.json
+.venv312/bin/python scripts/verify_fo_two_slot_sdp.py evidence/fo-two-slot-clarabel-local.json
+```
+
+**Escopo:** discriminação de dois canais clássicos com comb quântico geral e ordem A→B, não quantum switch nem QCS-01. A execução cônica de dois slots ainda precisa ser validada externamente.
 
 ## Sprint 4 — primeiro comb quântico causal (0.4.3a1)
 
@@ -19,7 +38,7 @@ OPENBLAS_NUM_THREADS=1 python scripts/run_fo_one_slot_sdp.py --solver CLARABEL
 python scripts/verify_fo_one_slot_sdp.py evidence/fo-one-slot-clarabel-local.json
 ```
 
-**A execução Clarabel deste novo comb ainda precisa ser feita no Mac.** Os testes locais validaram analiticamente o ponto ótimo e a interface sem instalar solver. Os resultados do SDP POVM anterior já foram obtidos e auditados externamente, sem confundi-los com este novo problema.
+**A execução Clarabel do comb de um slot já foi reportada no Mac; consulte `docs/SPRINT-4-ONE-SLOT-CAUSAL-SDP.md`.** Os testes locais validaram analiticamente o ponto ótimo e a interface sem instalar solver. Os resultados do SDP POVM anterior já foram obtidos e auditados externamente, sem confundi-los com este novo problema.
 
 ## Sprint 4 — piloto de POVM quântico (0.4.2a1)
 

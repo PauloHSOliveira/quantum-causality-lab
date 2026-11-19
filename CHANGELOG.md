@@ -1,3 +1,11 @@
+## 0.4.4a1 — Sprint 4: SDP causal completo de dois slots (2026-11-19)
+
+- Processo FO com ordem A→B, três variáveis PSD Hermitianas e três equações de normalização causal.
+- Testemunhas primal e dual racionais exatas com ótimo 15/16 e gap zero; ganho clássico de adaptação 1/16 sobre segunda entrada fixa.
+- Runner CVXPY/Clarabel com modo de apenas canonicalização, registro de memória e verificador independente.
+- 16 testes locais aprovados. Execução conic SDP de dois slots no Mac ainda pendente.
+- Não é QC-CC, nem simulação do quantum switch, nem solução de QCS-01.
+
 ## 0.4.3a1 — Sprint 4: primeiro comb quântico causal de um slot
 
 - SDP primal e dual genuínos com PSD Hermitiano completo e normalização causal explícita para 1 slot (16×16, 4×4); teste em canais de substituição.
