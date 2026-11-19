@@ -1,3 +1,11 @@
+## 0.4.6a1 — Sprint 4.6: dois usos de canal unitário não substitutivo (2026-11-19)
+
+- Implementado SDP causal de dois slots, primal e dual Hermitianos completos, para canal desconhecido Id ou Rz(pi/3).
+- Referência analítica rigorosa da tarefa: `p*=(2+sqrt(3))/4`; construção explícita de comb sequencial que atinge o limite.
+- Estratégia paralela com entrada Bell também ótima, sem vantagem adaptativa demonstrada; estratégia paralela produto específica subótima.
+- 25 testes novos; 61 testes locais de dois slots aprovados.
+- Execução CVXPY/Clarabel externa para esta nova instância pendente. Não é QCS-01.
+
 ## 0.4.5a1 — Sprint 4.5: canais não comutativos no comb causal de dois slots (2026-11-19)
 
 - Discriminação de dois canais qubit de substituição não comutativos, duas consultas à mesma caixa.

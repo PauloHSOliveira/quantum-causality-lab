@@ -1,11 +1,31 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.5a1` — **Sprint 4.5, comb causal Hermitiano de dois slots com dois canais de substituição não comutativos e limite de Helstrom**.
+**Versão:** `0.4.6a1` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a nova instância não comutativa da Sprint 4.5 ainda precisa de execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
+**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a instância não comutativa da Sprint 4.5 foi executada externamente com Clarabel e verificada numericamente; a nova instância unitária da Sprint 4.6 ainda exige execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4.6 — canais unitários não substitutivos (0.4.6a1)
+
+Esta etapa verifica que o comb de dois slots pode **preservar e reutilizar coerentemente o estado de entrada**, ao contrário dos canais de substituição. As hipóteses são `Id` e `Rz(pi/3)` e **ambos os usos consultam o mesmo canal desconhecido**.
+
+- [Documentação matemática e comandos](docs/SPRINT-4-FO-TWO-SLOT-UNITARY-SDP.md).
+- [Referência analítica e causal, sem execução cônica](evidence/fo-two-slot-unitary-analytic-reference.json).
+- `src/qclab/fo_two_slot_unitary_sdp.py`: construção física do comb causal, objetivo de ligação Choi complexo, primal/dual Hermitianos e limite geométrico Bures.
+- `scripts/run_fo_two_slot_unitary_sdp.py` / `scripts/verify_fo_two_slot_unitary_sdp.py`: canonicalização e verificação solver-free de PSD, causalidade e gaps.
+- `tests/test_fo_two_slot_unitary_sdp.py`: 25 testes novos. Três suítes de dois slots: 61 testes locais aprovados.
+
+**Ótimo exato da tarefa**: `(2+sqrt(3))/4 ≈ 0.933012701892`; uma consulta = `0.75`; duas consultas paralelas com entrada Bell também atingem o ótimo. Portanto **não foi encontrada vantagem adaptativa sobre todo protocolo paralelo**. A identidade comuta com a rotação: o par **não** contém dois canais não comutativos. QCS-01 continua `UNKNOWN`.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_unitary_sdp.py --solver CLARABEL --dry-run --output evidence/fo-two-slot-unitary-capacity-local.json
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_unitary_sdp.py --solver CLARABEL --output evidence/fo-two-slot-unitary-clarabel-local.json
+.venv312/bin/python scripts/verify_fo_two_slot_unitary_sdp.py evidence/fo-two-slot-unitary-clarabel-local.json
+```
+
+**Execução conic SDP real ainda pendente em Mac externo**; o resultado ótimo analítico é independente do solver.
 
 ## Sprint 4.5 — comb de dois slots não comutativos (0.4.5a1)
 

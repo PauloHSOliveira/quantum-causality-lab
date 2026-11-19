@@ -6,6 +6,10 @@
 
 **Marco preparado, solver externo pendente.** Duas consultas ao mesmo canal de substituição não comutativo; benchmark Helstrom 0.806941402693; comb W 32×32, W2 8×8, W1 2×2 e dual completo. Construção analítica primal/dual passa verificações numéricas sem solver, com 20 testes novos aprovados. Espera-se execução CVXPY/Clarabel e verificação do JSON no Mac. Estes resultados não implicam simulabilidade ou impossibilidade do QCS-01.
 
+## Sprint 4.6 — benchmark unitário input-dependent (2026-11-19)
+
+**Novo marco implementado, solver externo pendente.** Canais unitários qubit Id/Rz(pi/3) consultados duas vezes; ótimo analítico de discriminação = `(2+sqrt(3))/4`, alcançado por comb sequencial e paralelo Bell. Causalidade e Choi complexa testadas localmente; 25 testes novos, 61 testes nos benchmarks de dois slots aprovados. Matriz dual cônica exata não registrada. Nenhuma conclusão sobre QC-CC/QCS-01.
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB

@@ -1,0 +1,26 @@
+{
+  "causal_frobenius_residuals": {
+    "final": 0.0,
+    "first": 2.220446049250313e-16,
+    "second": 0.0
+  },
+  "dual_certificate": "GEOMETRIC_ANALYTIC_BOUND; NO_EXACT_SDP_DUAL_MATRIX",
+  "min_sequential_comb_eigenvalue": -3.868592353362563e-16,
+  "reference": {
+    "hypotheses": [
+      "identity",
+      "Rz(pi/3)"
+    ],
+    "no_adaptive_advantage_claim": true,
+    "parallel_entangled_bell_success": 0.9330127018922193,
+    "parallel_product_plus_probe_success": 0.8307189138830737,
+    "reference_formula": "(2+sqrt(3))/4",
+    "relative_eigenphase_spread_radians": 1.0471975511965976,
+    "sequential_two_query_success": 0.9330127018922192,
+    "single_query_optimum": 0.75,
+    "two_query_adaptive_upper_bound": 0.9330127018922193,
+    "upper_bound_method": "Bures angle/triangle inequality/data processing"
+  },
+  "sequential_comb_primal": 0.933012701892219,
+  "valid_analytic_calibration": true
+}
