@@ -1,11 +1,15 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.6a1` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
+**Versão:** `0.4.6a2` — **Sprint 4.6, comb causal de dois slots para dois canais unitários não substitutivos, com ótimo analítico**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a instância não comutativa da Sprint 4.5 foi executada externamente com Clarabel e verificada numericamente; a nova instância unitária da Sprint 4.6 ainda exige execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+### Hotfix 0.4.6a2 — status do solver Clarabel
+
+O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
 
 ## Sprint 4.6 — canais unitários não substitutivos (0.4.6a1)
 

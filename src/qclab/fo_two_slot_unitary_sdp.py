@@ -171,6 +171,23 @@ def _rss_mib():
 def _ser(a):return {'real':a.real.tolist(),'imag':a.imag.tolist()}
 
 
+def _validated_solver_status(primal_status, dual_status, verification):
+    """Treat solver accuracy labels as provenance, not proofs of optimality.
+
+    'optimal_inaccurate' is acceptable only if the independently reconstructed
+    primal/dual matrices pass all existing PSD, causal and objective checks.
+    This never upgrades an approximate dual witness to a rigorous certificate.
+    """
+    allowed={'optimal','optimal_inaccurate'}
+    if primal_status not in allowed or dual_status not in allowed:
+        raise RuntimeError(f'Unexpected conic solver statuses {primal_status}/{dual_status}')
+    if verification.get('valid_numeric') is not True:
+        raise RuntimeError('Independent numerical primal/dual/causality check failed: ' +
+                           str(verification))
+    inaccurate='optimal_inaccurate' in (primal_status,dual_status)
+    return ('NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01'
+            if inaccurate else 'NUMERIC_VALIDATED_CVXPY_CONIC; NOT_QCS01')
+
 def run_sdp(*,solver='CLARABEL',dry_run=False):
     if importlib.util.find_spec('cvxpy') is None:
         raise RuntimeError('CVXPY missing. Install pip install -e ".[sdp]"')
@@ -215,16 +232,16 @@ def run_sdp(*,solver='CLARABEL',dry_run=False):
                    primal_solve_seconds=primal.solver_stats.solve_time,
                    dual_solve_seconds=dual.solver_stats.solve_time,
                    peak_process_rss_mib_after=_rss_mib())
-    if primal.status!='optimal' or dual.status!='optimal':
+    if primal.status not in ('optimal','optimal_inaccurate') or dual.status not in ('optimal','optimal_inaccurate'):
         raise RuntimeError(f'Unexpected conic solver statuses {primal.status}/{dual.status}')
     variables={'w':w,'w2':w2,'w1':w1,'dual_x2':x2,'dual_x1':x1,'dual_z':z}
     if any(v.value is None for v in variables.values()):raise RuntimeError('Missing witnesses')
     mats={k:v.value for k,v in variables.items()}
     verify=check_numeric(*[mats[k] for k in DIMS])
-    if not verify['valid_numeric']:
-        raise RuntimeError('Independent numerical primal/dual/causality check failed')
+    scientific_status=_validated_solver_status(primal.status,dual.status,verify)
+    metrics['solver_status_inaccurate']='optimal_inaccurate' in (primal.status,dual.status)
     return {**report,'solver_executed':True,
-            'scientific_status':'NUMERIC_VALIDATED_CVXPY_CONIC; NOT_QCS01',
+            'scientific_status':scientific_status,
             'verification':verify,
             'witnesses':{k:_ser(v) for k,v in mats.items()}}
 
@@ -261,6 +278,13 @@ def verify_serialized(doc):
         matrices.append(a)
     result=check_numeric(*matrices)
     if not result['valid_numeric']:raise ValueError('Invalid numerical comb witness')
+    statuses=doc['solver'].get('primal_status'),doc['solver'].get('dual_status')
+    try:
+        expected_status=_validated_solver_status(*statuses,result)
+    except RuntimeError as exc:
+        raise ValueError('Invalid solver status: '+str(exc)) from exc
+    if doc.get('scientific_status')!=expected_status:
+        raise ValueError('Scientific status does not match solver accuracy provenance')
     for key in ('primal','dual','duality_gap'):
         val=float(doc.get('verification',{})[key])
         if not math.isfinite(val) or abs(val-result[key])>1e-10:

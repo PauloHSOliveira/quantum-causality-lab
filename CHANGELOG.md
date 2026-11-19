@@ -1,3 +1,10 @@
+## 0.4.6a2 — Corrigir status numérico do dual Clarabel (2026-11-19)
+
+- Aceitar `optimal_inaccurate` **apenas** quando houver testemunhas primal/dual reconstruídas e validação independente de PSD, causalidade, gap e ótimo analítico; tolerância `2e-6` mantida.
+- Preservar status primal/dual e sinalizar resultado com precisão reduzida no JSON; rejeitar status `infeasible`, `unbounded`, witnesses ausentes ou resíduos fora da tolerância.
+- Verificador JSON agora confere coerência entre classificação científica e status do solver. Três testes de regressão novos; 64/64 testes locais nos três benchmarks de dois slots.
+- CVXPY/Clarabel não disponível para execução neste ambiente; aguarda repetição no Mac do operador.
+
 ## 0.4.6a1 — Sprint 4.6: dois usos de canal unitário não substitutivo (2026-11-19)
 
 - Implementado SDP causal de dois slots, primal e dual Hermitianos completos, para canal desconhecido Id ou Rz(pi/3).

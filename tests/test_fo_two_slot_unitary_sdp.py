@@ -7,7 +7,7 @@ import pytest
 from qclab.fo_two_slot_unitary_sdp import (
     SCHEMA,SCOPE,DIMS,THETA,unitary_boxes,choi_unitary,objective,
     _pt_last,reference,sequential_comb,analytic_check,check_numeric,
-    verify_serialized,run_sdp)
+    verify_serialized,run_sdp,_validated_solver_status)
 
 
 def report_fixture():
@@ -153,3 +153,21 @@ def test_optional_conic_solver():
         report=run_sdp()
         assert report['verification']['valid_numeric']
         assert verify_serialized(report)['valid_numeric']
+
+def test_optimal_inaccurate_is_accepted_only_after_independent_validation():
+    passed={'valid_numeric':True}
+    assert _validated_solver_status('optimal','optimal',passed)=='NUMERIC_VALIDATED_CVXPY_CONIC; NOT_QCS01'
+    assert _validated_solver_status('optimal','optimal_inaccurate',passed)=='NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01'
+    assert _validated_solver_status('optimal_inaccurate','optimal',passed)=='NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01'
+
+
+def test_inaccurate_solver_status_cannot_bypass_numeric_checks():
+    with pytest.raises(RuntimeError, match='Independent numerical'):
+        _validated_solver_status('optimal','optimal_inaccurate',{'valid_numeric':False})
+    with pytest.raises(RuntimeError, match='Unexpected conic solver statuses'):
+        _validated_solver_status('optimal','infeasible',{'valid_numeric':True})
+
+
+def test_unknown_solver_status_is_rejected_even_when_numeric_claim_is_pass():
+    with pytest.raises(RuntimeError, match='Unexpected conic solver statuses'):
+        _validated_solver_status('optimal','unbounded',{'valid_numeric':True})

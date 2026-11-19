@@ -62,6 +62,14 @@ Uma estratégia **paralela emaranhada**, preparando o par de Bell `(|00⟩+|11�
 
 O ganho sobre o produto paralelo escolhido não é vantagem sobre toda estratégia paralela. **O limite analítico está provado para a tarefa binária especificada; não foi obtida matriz dual exata do SDP**. Soluções Clarabel futuras serão numéricas.
 
+## Hotfix 0.4.6a2: `optimal_inaccurate` do Clarabel
+
+Na primeira execução no Mac, o teste conic retornou `primal=optimal`, `dual=optimal_inaccurate` e a versão 0.4.6a1 interrompeu **antes** de verificar autovalores e resíduos, por comparar os dois status estritamente com `optimal`. Essa é uma restrição excessiva de software, **não evidência de que o problema matemático seja inviável**.
+
+A 0.4.6a2 permite `optimal_inaccurate` no primal e/ou dual **somente se** a reconstrução das matrizes passar a checagem `check_numeric`, incluindo os seis slacks/blocos PSD, três igualdades causais, Hermiticidade, gap, objetivo primal e dual próximos ao ótimo analítico com tolerância inalterada `2e-6`. A classificação é `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01` e o relatório preserva `primal_status`, `dual_status` e `solver_status_inaccurate`. Um witness que falhe continua levando a erro com os resíduos para diagnóstico, sem validação falsa.
+
+O warning de CVXPY sobre `Constant` e nested list na canonicalização é não bloqueante nesta etapa e **não** foi silenciado. A execução externa com o patch ainda deve ser realizada e auditada.
+
 ## Executar no Mac
 
 ```bash
