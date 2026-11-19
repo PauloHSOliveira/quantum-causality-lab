@@ -1,11 +1,30 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.4a1` — **Sprint 4, comb quântico causal de dois slots com primal/dual explícitos e certificado racional exato**.
+**Versão:** `0.4.5a1` — **Sprint 4.5, comb causal Hermitiano de dois slots com dois canais de substituição não comutativos e limite de Helstrom**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. A execução cônica do comb de dois slots segue pendente. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
+**Estado:** comb FO de um slot executado externamente em CVXPY/Clarabel e verificado numericamente; comb FO de dois slots implementado, com certificado racional exato e testes locais aprovados. O comb clássico de dois slots foi executado externamente com Clarabel e validado numericamente; a nova instância não comutativa da Sprint 4.5 ainda precisa de execução no Mac. FO de quatro slots / QC-CC / QCS-01 continuam sem resultado.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4.5 — comb de dois slots não comutativos (0.4.5a1)
+
+O solver CVXPY/Clarabel mantém **três restrições causais**, um processo final 32×32 Hermitiano geral e o dual completo. As duas consultas usam o **mesmo canal de substituição desconhecido**, com estados de saída não comutativos.
+
+- [Derivação completa, prova de ótimo de Helstrom e execução no Mac](docs/SPRINT-4-FO-TWO-SLOT-NONCOMMUTING-SDP.md)
+- [Referência numérica analítica independente do solver](evidence/fo-two-slot-noncommuting-analytic-reference.json)
+- `src/qclab/fo_two_slot_noncommuting_sdp.py`: problema Choi, estratégia causal de memória quântica e testemunhas primal/dual analíticas, inclusive transposição correta para matrizes complexas.
+- `tests/test_fo_two_slot_noncommuting_sdp.py`: 20 testes locais aprovados, incluindo testes adversariais.
+- `scripts/run_fo_two_slot_noncommuting_sdp.py` e `scripts/verify_fo_two_slot_noncommuting_sdp.py`: canonicalização `--dry-run`, execução conic real e verificação independente sem solver.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_fo_two_slot_noncommuting_sdp.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_noncommuting_sdp.py --solver CLARABEL --dry-run --output evidence/fo-two-slot-noncommuting-capacity-local.json
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_two_slot_noncommuting_sdp.py --solver CLARABEL --output evidence/fo-two-slot-noncommuting-clarabel-local.json
+.venv312/bin/python scripts/verify_fo_two_slot_noncommuting_sdp.py evidence/fo-two-slot-noncommuting-clarabel-local.json
+```
+
+**Teorema analítico da tarefa restrita:** ótimo com duas consultas = `1/2 + ||ρ0⊗ρ0−ρ1⊗ρ1||_1/4 ≈ 0.806941402693`; POVM diagonal na base computacional = `0.695`. A diferença **não é vantagem de ordem indefinida**. A execução CVXPY/Clarabel desta nova instância **ainda não foi realizada**.
 
 ## Sprint 4 — comb causal de dois slots (0.4.4a1)
 

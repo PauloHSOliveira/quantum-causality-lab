@@ -1,3 +1,11 @@
+## 0.4.5a1 — Sprint 4.5: canais não comutativos no comb causal de dois slots (2026-11-19)
+
+- Discriminação de dois canais qubit de substituição não comutativos, duas consultas à mesma caixa.
+- Solver CVXPY/Clarabel com W=32x32 Hermitiano geral, causalidade de dois slots e dual explícito; ainda aguardando execução no Mac.
+- Construção primal/dual baseada em Helstrom: ótimo analítico ≈0.806941402693; referência diagonal na base computacional 0.695.
+- Validado numericamente sem solver: causalidade zero, gap zero dentro da precisão numérica, seis blocos/slacks PSD; suporte a testemunhas complexas.
+- 20 testes da Sprint 4.5 + 16 testes da Sprint 4.4 passaram localmente. Não é quantum switch nem QCS-01.
+
 ## 0.4.4a1 — Sprint 4: SDP causal completo de dois slots (2026-11-19)
 
 - Processo FO com ordem A→B, três variáveis PSD Hermitianas e três equações de normalização causal.

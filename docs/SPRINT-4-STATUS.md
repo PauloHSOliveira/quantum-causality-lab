@@ -2,6 +2,10 @@
 
 **Status: PARCIAL / BLOQUEADO PARA SDP COMPLETO.** Nenhum SDP FO/ABAB foi resolvido, nenhum certificado dual FO foi produzido, nenhum resultado de inviabilidade QCS-01 foi obtido. O runtime de desenvolvimento inicial não possuía CVXPY/Clarabel nem MATLAB/Octave; execuções externas posteriores do MATLAB Online e CVXPY/Clarabel em macOS estão documentadas abaixo. O SDP FO/ABAB de quatro slots não foi resolvido. GitHub Actions não foi utilizado.
 
+## Sprint 4.5 — comb Hermitiano com canais não comutativos
+
+**Marco preparado, solver externo pendente.** Duas consultas ao mesmo canal de substituição não comutativo; benchmark Helstrom 0.806941402693; comb W 32×32, W2 8×8, W1 2×2 e dual completo. Construção analítica primal/dual passa verificações numéricas sem solver, com 20 testes novos aprovados. Espera-se execução CVXPY/Clarabel e verificação do JSON no Mac. Estes resultados não implicam simulabilidade ou impossibilidade do QCS-01.
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB

@@ -1,0 +1,35 @@
+{
+  "reference": {
+    "basis_diagonal_advantage": 0.11194140269309727,
+    "commutator_norm": 0.3394112549695429,
+    "diagonal_only_optimum": 0.6950000000000001,
+    "optimum": 0.8069414026930973
+  },
+  "scope": "TWO_SLOT_GENERAL_HERMITIAN_CAUSAL_COMB_NONCOMMUTING_REPLACEMENT_DISCRIMINATION; NOT_QCS01",
+  "status": "ANALYTIC_HELSTROM_BOUND_AND_NUMERICAL_CAUSAL_WITNESS; NOT_EXACT_RATIONAL_CERTIFICATE",
+  "witness_verification": {
+    "advantage_over_diagonal_only": 0.11194140269309727,
+    "analytic_helstrom_optimum": 0.8069414026930973,
+    "causal_frobenius_residuals": {
+      "final": 0.0,
+      "first": 0.0,
+      "second": 0.0
+    },
+    "diagonal_only_optimum": 0.6950000000000001,
+    "dual": 0.8069414026930972,
+    "duality_gap": 0.0,
+    "max_hermiticity_error": 4.3885418357208765e-17,
+    "min_psd_eigenvalues": {
+      "dual_final": -1.189420234766879e-16,
+      "dual_first": 0.0,
+      "dual_second": 0.0,
+      "w": -1.3217289274540036e-16,
+      "w1": 0.0,
+      "w2": 0.0
+    },
+    "numerical_not_rigorous": true,
+    "primal": 0.8069414026930972,
+    "tolerance": 1e-09,
+    "valid_numeric": true
+  }
+}
