@@ -70,6 +70,15 @@ Em uma máquina macOS com Python 3.12, o operador executou `CVXPY/CLARABEL` para
 - Ressalva: menores autovalores dos slacks duais aproximadamente `-4,63e-10` e `-3,07e-10`; **não são testemunhas duais rigorosamente factíveis**. A RAM é pico acumulado do processo; nenhuma conclusão de capacidade de quatro slots.
 - **Escopo:** POVM de discriminação de canais de substituição, não um comb FO geral nem o QCS-01.
 
+## S4-06 — SDP causal de um slot com Clarabel (relato externo)
+
+- O operador executou com CVXPY/Clarabel o comb causal de um slot (`P,I,O,F` qubits), restrições explícitas `Tr_F W = W1 ⊗ I_O` e `Tr_I W1 = I_P`. Primal e dual `optimal`, `valid_numeric=true`.
+- Primal `0.749999999785532`, dual `0.7499999999308107`, gap numérico `1.452786779765347e-10`; resíduos de causalidade `4.44e-16` e `1.17e-15`.
+- Duas margens duais levemente negativas (`-4.22e-11` e `-3.86e-11`) impedem afirmar factibilidade dual **exata** a partir das matrizes numéricas. O ótimo `3/4` já possui certificado racional independente.
+- Conificação observada: primal `700×272`, dual `564×68`; RSS cumulativo após `133.078125 MiB`, não estimativa isolada do custo do solver.
+- Evidência: `evidence/fo-one-slot-clarabel-console-user-run.json`. **Somente saídas do terminal foram fornecidas, não o JSON completo contendo testemunhas e hashes.**
+- **Não é QCS-01.** Próxima tarefa: comb causal de dois slots com verificação independente e gate de capacidade.
+
 ## S4-04 — Verificador numérico de combs
 
 - `src/qclab/fo_validation.py`: verifica independentemente rótulos, positividade via `eigvalsh`, Hermiticidade e igualdades de traço causal para blocos externos numéricos. Testes incluem perturbações de normalização e não-Hermitianos.
@@ -84,6 +93,7 @@ Em uma máquina macOS com Python 3.12, o operador executou `CVXPY/CLARABEL` para
 | S4-03 | PARCIAL | Compilar FO/ABAB como SDP com target switch e subset de base em backend apropriado |
 | S4-04 | PARCIAL | Verificar witness do **SDP comb FO** e adjunto, com certificado independente |
 | S4-05 POVM cônico | **NUMERIC_VALIDATED_EXTERNALLY** | Implementar comb FO de um slot com restrições causais explícitas |
+| S4-06 comb causal de 1 slot | **NUMERIC_PASS_EXTERNALLY** | Obter arquivo JSON integral e formular 2 slots |
 | QC-CC | FORA DO ESCOPO | Proposição 5 de Wechs continua P0, Sprint 5 |
 
 ### Evidência externa (MATLAB Online)

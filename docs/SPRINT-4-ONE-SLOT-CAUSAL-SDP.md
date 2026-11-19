@@ -1,6 +1,6 @@
 # Sprint 4 — SDP causal de um slot, com testemunhas primal/dual e prova exata
 
-**Versão:** 0.4.3a1. **Status:** formulação e testes locais implementados; **execução do solver CVXPY/Clarabel ainda pendente no Mac do operador**. Não interpretar as testemunhas analíticas como resultados de execução do solver.
+**Versão:** 0.4.3a1. **Status:** formulação e testes locais implementados; **execução do solver CVXPY/Clarabel reportada posteriormente pelo operador** (ver resultados abaixo). Não interpretar as testemunhas analíticas como resultados de execução do solver.
 
 ## Contexto científico
 
@@ -90,9 +90,34 @@ OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_fo_one_slot_sdp.py \
 
 **O primeiro script executa o SDP cônico real**, imprime o status, erro de causalidade, autovalores mínimos, gap, tempo e picos reportados de memória. O segundo reconstrói as testemunhas do JSON, verifica as duas restrições causais, quatro slacks PSD, objetivos, gap, certificado analítico e hashes de cinco fontes **sem chamar solver**.
 
-Expectativa (não resultado já observado): `primal ≈ 0.75`, `dual ≈ 0.75`, diferenças < `2e-6`, `verifier_solver_calls = 0`. O controle de erros é numérico. A parte exata é comprovada separadamente pelo certificado racional independente.
+Expectativa original, posteriormente confirmada numericamente em logs externos: `primal ≈ 0.75`, `dual ≈ 0.75`, diferenças < `2e-6`, `verifier_solver_calls = 0`. O controle de erros é numérico. A parte exata é comprovada separadamente pelo certificado racional independente.
 
 Os resultados `optimal` sozinhos não serão suficientes; os slacks duais podem registrar pequenos autovalores negativos dentro das tolerâncias, o que não equivale a factibilidade rigorosa.
+
+## Execução real com Clarabel no Mac — observada via logs do operador
+
+**Execução externa informada em 2026-11-19, posterior à criação desta versão:** o operador executou `scripts/run_fo_one_slot_sdp.py` e `scripts/verify_fo_one_slot_sdp.py` em seu Mac. Ambos reportaram `valid_numeric=true`; o solver CVXPY/Clarabel retornou `optimal` para primal e dual. O resultado foi preservado em [`evidence/fo-one-slot-clarabel-console-user-run.json`](../evidence/fo-one-slot-clarabel-console-user-run.json).
+
+| Métrica reportada | Valor |
+|---|---:|
+| Primal | 0,749999999785532 |
+| Dual | 0,7499999999308107 |
+| Gap numérico | 1,452786779765347e-10 |
+| Erros causais (Frobenius, primeiro e final) | 4,441e-16 ; 1,174e-15 |
+| Mínimo PSD `W` | +2,145e-10 |
+| Mínimo PSD `W1` | +0,499999998875 |
+| Mínimo PSD `dual_x` | -4,222e-11 |
+| Mínimo PSD `dual_y` | -3,856e-11 |
+| Matriz conificada primal | 700 × 272 |
+| Matriz conificada dual | 564 × 68 |
+| Tempo de canonicalização (ambos) | 0,059135 s |
+| Tempo de resolução primal + dual | 0,058814 s |
+| Pico cumulativo de RSS do processo antes → depois | 103,80 → 133,08 MiB |
+| Verificador: chamadas ao solver | 0 |
+
+**Proveniência:** foi fornecida a **saída do terminal**, mas ainda não o arquivo JSON completo com as testemunhas e hashes de código. Os números acima são evidência externa reportada, **não** verificação independente dos bytes de um arquivo completo neste runtime. O certificado racional exato de (3/4) já existia e é distinto desses resultados numéricos.
+
+**Atenção:** os menores autovalores duais negativos são tolerados numericamente mas não demonstram factibilidade dual rigorosa; `ru_maxrss` é marca d'água cumulativa, não incremento de memória exclusivo do SDP. Este benchmark é um comb causal geral de **um** slot com objetivo de discriminação de **canais de substituição** — não um comb de quatro slots nem o problema QCS-01.
 
 ## Próxima decisão
 
