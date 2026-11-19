@@ -1,3 +1,13 @@
+## 0.4.10a1 — QCS-01 FO4: eliminação exata de prefixos por traços parciais (2026-11-19)
+
+- Redução algebricamente exata do comb FO de quatro slots para uma única variável terminal PSD, recuperando cada prefixo por traços parciais normalizados; prova bidirecional e positividade derivada.
+- Operador causal linear `A(W)`, restrições afins e adjunto complexo Hilbert–Schmidt `A*(Y)` com multipliers de todos os cinco níveis.
+- Economia por ordem FO: 279.616 parâmetros reais (1,6393%), mantendo obrigatoriamente o PSD 4096×4096 e o gate computacional BLOCKED.
+- Cinco benchmarks densos pequenos (até dimensão 256), incluindo P=F=4 para dois slots e P=F=1 para quatro slots; fontes SHA-256 e verificador sem solver.
+- 38 testes locais aprovados, 1 integração ignorada no ambiente isolado; nenhum solver FO4 CT ou 1.225 pares de base executado.
+- Registro de execução externa da Sprint 4.9 (seis ordens e adjunto numérico validados com erros ~1e-15), sem confundir a subfamília física com o cone FO geral.
+- FO, MIX, QC-CC e QCS-01 seguem UNKNOWN.
+
 ## 0.4.9a1 — QCS-01 FO4: rede tensorial com memória e kernel adjunto (2026-11-19)
 
 - Cinco mapas CPTP pequenos (16×16) constroem uma subfamília física de combs de quatro slots, com memória qubit que preserva coerentemente controle e alvo externo CT.

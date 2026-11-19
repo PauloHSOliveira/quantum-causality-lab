@@ -1,0 +1,80 @@
+{
+  "conventions_id": "QCL-MATH-001/v0.2.1",
+  "fo_class": "UNION_SIX_FIXED_ORDERS",
+  "fo_feasibility": "UNKNOWN",
+  "large_ct_terminal_materialized": false,
+  "mix_class": "CONVEX_HULL_NOT_IMPLEMENTED",
+  "per_fixed_order_inventory": {
+    "algebraic_equivalence": "EXACT_DETERMINISTIC_FO_SINGLE_FIXED_ORDER",
+    "canonicalization_observed": false,
+    "exactly_eliminated_real_prefix_variables": 279616,
+    "full_complex128_bytes": 272909312,
+    "full_psd_block_dims": [
+      8,
+      32,
+      128,
+      512,
+      4096
+    ],
+    "full_real_hermitian_variables": 17056832,
+    "largest_psd_dimension_reduced": false,
+    "memory_estimate_available": false,
+    "n_slots": 4,
+    "normalized_terminal_trace": 64,
+    "prefix_dims": [
+      8,
+      32,
+      128,
+      512
+    ],
+    "raw_equality_entries_unchanged": 1118480,
+    "removed_percentage": 1.6393196579528952,
+    "schema": "QCL-S4-FO4-TERMINAL-ELIMINATION-1",
+    "solver_observed": false,
+    "terminal_dim": 4096,
+    "terminal_dimensions": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "terminal_labels": [
+      "P",
+      "I1",
+      "O1",
+      "I2",
+      "O2",
+      "I3",
+      "O3",
+      "I4",
+      "O4",
+      "F"
+    ],
+    "terminal_only_complex128_bytes": 268435456,
+    "terminal_only_psd_block_dims": [
+      4096
+    ],
+    "terminal_only_real_hermitian_variables": 16777216
+  },
+  "proof_approach": "trace identities and positivity of partial trace; see docs/SPRINT-4-FO4-TERMINAL-ELIMINATION.md",
+  "qc_cc_class": "HISTORIES_NOT_IMPLEMENTED",
+  "qcs01_status": "UNKNOWN",
+  "schema_version": "QCL-S4-FO4-TERMINAL-ELIMINATION-1",
+  "scope": "EXACT_FO_PREFIX_ELIMINATION_AND_ADJOINT_SMALL_NUMERICAL_FIXTURES; NOT_QCS01_SDP",
+  "six_type_orders": [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "BAAB",
+    "BABA",
+    "BBAA"
+  ],
+  "solver_executed": false,
+  "status": "EXACT_SYMBOLIC_VARIABLE_ELIMINATION_IDENTITY; NO_NUMERICAL_SDP"
+}

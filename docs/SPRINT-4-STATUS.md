@@ -24,6 +24,12 @@
 
 **Sprint 4.8, confirmação externa no Mac:** 24/24 testes PASS, seis gates BLOCKED e verificador simbólico PASS sem chamadas ao solver. Gate computacional não é declaração de inviabilidade matemática.
 
+## Sprint 4.10 — eliminação exata dos prefixos FO4 (2026-11-19)
+
+**Teorema estrutural documentado:** um comb FO determinístico de quatro slots é exatamente equivalente a uma variável terminal W PSD cujos quatro prefixos são suas marginais normalizadas via traços parciais. As restrições de causalidade afins e seu adjunto complexo foram implementados e verificados em cinco problemas pequenos. Elimina 279.616 parâmetros Hermitianos reais por ordem, mas mantém o bloco terminal 4096×4096, equivalências de entrada/saída CT e bloqueio computacional. **38 testes locais PASS, 1 integração do código original ignorada no ambiente isolado.** Não foi executado SDP FO4 completo e FO/MIX/QC-CC/QCS-01 permanecem UNKNOWN. [Prova detalhada](SPRINT-4-FO4-TERMINAL-ELIMINATION.md).
+
+**Sprint 4.9, confirmação externa reportada no Mac:** seis ordens AABB/ABAB/ABBA/BAAB/BABA/BBAA, máximo erro forward 1.2655029631150122e-16, máximo erro adjunto 1.9860273225978185e-15, tempo 0.042810667 s, pico RSS cumulativo 33.90625 MiB, verificador solver-free PASS. O operador enviou a saída do runner/verificador, **não enviou nesta mensagem o resultado de pytest nem o arquivo binário/JSON integral**. A representação testada ainda é uma subfamília de circuitos FO.
+
 **Contrato:** QCL-MATH-001/v0.2.1. Referência primária do baseline `mtcq/switch_simulation`, commit [`35804bc5a3a7d522d4f02becd8a9cba081078261`](https://github.com/mtcq/switch_simulation/tree/35804bc5a3a7d522d4f02becd8a9cba081078261), arquivo `SDP/linkFAST.m`, Git blob SHA-1 `ed0887674f01882b6c83f8532e13b9f53ac50ddf`.
 
 ## S4-01 — Cross-check independente com a fórmula MATLAB

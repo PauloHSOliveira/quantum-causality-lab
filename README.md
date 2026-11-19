@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.9a1` — **QCS-01: ligação de quatro slots por rede tensorial estruturada, com memória quântica e adjunto Hilbert–Schmidt preguiçoso**.
+**Versão:** `0.4.10a1` — **QCS-01: eliminação algébrica exata dos quatro prefixos PSD de combs FO e adjunto causal completo em instâncias pequenas**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight de quatro slots e seis ordens validado externamente pelo operador (24/24 testes). Nova subfamília circuital FO4 com memória qubit, link CT e kernel adjunto sem matriz densa validada localmente (30/30 testes). **O cone FO geral, MIX, QC-CC e a simulação QCS-01 ainda não foram resolvidos.**
+**Estado:** benchmarks de um e dois slots (incluindo as Sprints 4.5–4.7) executados externamente com Clarabel e verificação numérica reportada pelo operador; certificado racional de separação sequencial/paralelo na Sprint 4.7. Preflight de quatro slots e seis ordens validado externamente pelo operador (24/24 testes). Subfamília circuital FO4 de memória qubit validada no Mac para seis ordens (erros ~1e-15, sem SDP). Nova eliminação **exatamente equivalente** dos quatro prefixos do cone FO determinístico demonstrada algebricamente; 38 testes locais PASS, 1 integração omitida no ambiente isolado. **A maior matriz PSD continua 4096×4096, portanto FO, MIX, QC-CC e QCS-01 permanecem UNKNOWN.**
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -10,6 +10,24 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.10 — eliminação exata de prefixos FO4 e adjunto de causalidade (0.4.10a1)
+
+Demonstramos por identidades de traço parcial que uma **única matriz terminal PSD** W, com quatro prefixos recuperados por traços parciais normalizados, é **exatamente equivalente** às cinco variáveis do comb determinístico FO completo, **sem restringir memória quântica**.
+
+- [Prova de equivalência, mapa causal A, adjunto A*, limites e reprodução](docs/SPRINT-4-FO4-TERMINAL-ELIMINATION.md).
+- `src/qclab/qcs01_fo4_terminal_elimination.py`: operador linear de causalidade (em instâncias densas pequenas), reconstrução exata dos prefixos, adjunto complexo e gate de tamanho do terminal.
+- `scripts/run_qcs01_fo4_terminal_elimination.py` / `scripts/verify_qcs01_fo4_terminal_elimination.py`: cinco instâncias pequenas, verificação solver-free de identidade de adjunção, testes de causalidade e rejeição de evidência adulterada, SHA-256 de código.
+- `tests/test_qcs01_fo4_terminal_elimination.py`: **38 testes locais PASS, 1 teste de integração com o código de capacidade antigo ignorado apenas no ambiente isolado**.
+- [Referência simbólica congelada](evidence/qcs01-fo4-terminal-elimination-symbolic-reference.json).
+
+**Redução real, por ordem FO CT de quatro slots:** `17.056.832 → 16.777.216` variáveis Hermitianas reais (−279.616; **−1,6393%**). O bloco PSD dominante continua **4096×4096**; as 1.118.480 entradas brutas de causalidade continuam necessárias. **Gate BLOCKED**. Nenhum SDP/canonicalização do QCS-01 foi executado, e nem MIX nem QC-CC foram implementados.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_qcs01_fo4_terminal_elimination.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_fo4_terminal_elimination.py --max-hilbert-dim 256 --ram-budget-gib 8 --output evidence/qcs01-fo4-terminal-elimination-local.json
+.venv312/bin/python scripts/verify_qcs01_fo4_terminal_elimination.py evidence/qcs01-fo4-terminal-elimination-local.json
+```
 
 ## Sprint 4.9 — ligação estruturada FO4 e adjunto (0.4.9a1)
 
