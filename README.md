@@ -1,11 +1,29 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.1a1` — **Sprint 4, piloto causal de 1–2 slots com solver HiGHS, restrição PSD diagonal**.
+**Versão:** `0.4.2a1` — **Sprint 4, piloto de discriminação quântica com POVMs Hermitianos completos e certificado exato de 1 slot**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** piloto clássico diagonal FO otimizado por LP e certificado exatamente; SDP quântico FO com blocos Hermitianos gerais continua pendente; não há resultado QC-CC ou QCS-01.
+**Estado:** discriminação quântica restrita com cones PSD de POVM implementada; certificado racional primal/dual de 1 slot; SDP de comb FO quântico geral continua pendente; não há resultado QC-CC ou QCS-01.
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
+
+## Sprint 4 — piloto de POVM quântico (0.4.2a1)
+
+- [Demonstração, testemunhas e limites](docs/SPRINT-4-QUANTUM-PSD-PILOT.md).
+- `src/qclab/quantum_tester_sdp.py`: SDP primal/dual de discriminação de canais de substituição, com medições Hermitianas 2×2 e 4×4.
+- `src/qclab/quantum_cutting_plane.py`: otimização numérica por cortes PSD + LPs HiGHS (não é solver cônico nem certificado rigoroso).
+- `scripts/run_quantum_tester_sdp.py`: gera evidência, mede tempo/RSS e guarda testemunhas.
+- `scripts/verify_quantum_tester_sdp.py`: refaz PSD e gap do JSON sem chamar solver.
+- [Evidência numérica e certificado exato](evidence/fo-quantum-povm-pilot.json).
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_quantum_tester_sdp.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/verify_quantum_tester_sdp.py
+# Backend cônico real, quando estiver instalado:
+python scripts/run_quantum_tester_sdp.py --backend cvxpy --solver CLARABEL
+```
+
+O SDP de POVM **não é um comb FO completo** e **não é o quantum switch**. O backend CVXPY ainda **não foi executado** neste ambiente. A comparação original `linkFAST.m`/switch restrito já foi reportada em MATLAB Online com 32/32 testes aprovados (documentação Sprint 4).
 
 ## Sprint 4 — piloto com solver HiGHS (restrição PSD diagonal)
 

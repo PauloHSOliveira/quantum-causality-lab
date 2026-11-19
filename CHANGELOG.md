@@ -1,3 +1,11 @@
+## 0.4.2a1 — Sprint 4, teste quântico PSD restrito (2026-11-19)
+
+- Construído SDP primal/dual de discriminação de canais de substituição por POVMs Hermitianos completos, 1 e 2 consultas, sem simulação do switch.
+- Implementado backend numérico por cortes espectrais PSD com LPs HiGHS, além de opção CVXPY/Clarabel/SCS não executada neste ambiente.
+- Certificado racional primal e dual exatos da medição coerente de 1 slot (`3/4`) contra POVM diagonal (`13/20`), vantagem exata `1/10`.
+- 2 consultas: ótimo numérico de Helstrom `0.8069414027` e melhor diagonal `0.695`; testemunhas numéricas verificadas, sem prova intervalar.
+- Auditoria de cones PSD, gaps, tempos de execução e memória cumulativa; guardas contra adulteração. O gate 4-slot segue bloqueado.
+
 ## 0.4.1a1 — Sprint 4, LP executável para restrição PSD diagonal (2026-11-19)
 
 - Piloto causal de 1–2 slots com `scipy.optimize.linprog`/HiGHS e matrizes PSD restritas à diagonal.
