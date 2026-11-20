@@ -1,3 +1,19 @@
+## 0.4.15a1 — Guarded FO4 Clarabel calibration runner (2026-11-20)
+
+- Two-flag opt-in process-isolated FO4 solver; default is capacity-only, no worker.
+- Sampling watchdog for RSS and wall time, exclusive lock, thread caps, progress checkpoints and structured termination status.
+- Expected Clarabel canonical A shape 581192×268736 and 864272 nonzeros checked before any solve.
+- SHA-256-bound NPZ physical witness plus no-solver verification of the six spin blocks, causal/PSD residuals and objective, without claiming rigorous dual optimality.
+- 34 solver-free tests passed locally (including mock worker timeout and forged-evidence rejection). **No FO4 solver has run in this sprint. QCS-01 UNKNOWN.**
+
+## 0.4.14a1 — FO4 nonconstant objective and guarded canonicalization (2026-11-20)
+
+- FO2 Clarabel optimal ~16; Colab FO4 canonicalization succeeded without solving (100 s, sampled RSS ~505 MiB).
+
+## 0.4.13a1 — Sparse SU(2) FO4 causal operator and FO2 calibration (2026-11-20)
+
+- Full FO4 reduced causal/adjoint maps, sparse CSR inventory, FO2 Clarabel numerical validation.
+
 ## 0.4.12a1 — Schur 10-spin, ligação/adjunto FO4 reduzidos e SDP sintético de um slot (2026-11-20)
 
 - Base completa de Clebsch–Gordan dos dez spins fundamentais/antifundamentais com dois controles triviais, mantendo seis blocos PSD de 168, 360, 300, 140, 36 e 4 e 268.736 parâmetros.

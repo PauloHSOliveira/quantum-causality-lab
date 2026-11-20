@@ -1,8 +1,22 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.12a1` — **QCS-01: construção explícita da base de dez spins, ligação/adjunto reduzidos e primeiro SDP de calibração para um slot**.
+**Versão:** `0.4.15a1` — FO4 SU(2) guarded Clarabel calibration runner, processo isolado, verificador sem solver.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **Ainda não há operador causal reduzido de 4 slots, SDP QCS-01 ou conclusão FO/MIX/QC-CC.**
+
+## Status mais recente — Sprint 4.15
+
+A Sprint 4.13 implementou o mapa causal SU(2) de quatro slots; a 4.14 validou um objetivo não constante com ótimo analítico 16 e a canonicalização FO4 no Colab, **sem executar o solver**.
+
+A Sprint 4.15 adicionou um runner de **solução FO4 isolada e explicitamente autorizada**. O padrão não inicia solver; os dois argumentos `--allow-fo4-solve --acknowledge-high-memory-risk` são obrigatórios. A execução possui watchdog de RSS/tempo, checkpoints, testemunhas NPZ com hash SHA-256 e verificação independente de causalidade/PSD/objetivo. **34 testes solver-free PASS; nenhum solver FO4 executado nesta sprint.**
+
+Veja [procedimento, limites de recursos e reprodução](docs/SPRINT-4-FO4-GUARDED-CLARABEL-SOLVE.md). **FO/MIX/QC-CC/QCS-01 permanecem UNKNOWN.**
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m pytest tests/test_qcs01_fo4_guarded_solver.py -q
+OPENBLAS_NUM_THREADS=1 python scripts/run_qcs01_fo4_guarded_solver.py --output evidence/colab-fo4-guarded-preflight.json
+OPENBLAS_NUM_THREADS=1 python scripts/verify_qcs01_fo4_guarded_solver.py evidence/colab-fo4-guarded-preflight.json
+```
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 

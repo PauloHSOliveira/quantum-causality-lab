@@ -1,5 +1,8 @@
 # Quantum Causality Lab — Sprint 4: primeiro marco FO (v0.4.0a1)
 
+## Sprint 4.15 — guarded Clarabel FO4 calibration implemented (2026-11-20)
+
+Status: process-isolated solution runner and independent no-solver witness verifier prepared and tested locally (34 PASS). **Clarabel FO4 has NOT been executed.** Default is no solve; optional opt-in requires available RAM, sampled RSS/time watchdog and separate Colab runtime execution. Canonical FO4 was previously built in Colab without solve (100.34 seconds, sampled RSS 504.69 MiB). Numeric witnesses, if found, are calibration-only: no 35×35 switch constraints, no rigorous dual certificate, and QCS-01 remains UNKNOWN. Details: [Sprint 4.15](SPRINT-4-FO4-GUARDED-CLARABEL-SOLVE.md).
 **Status: PARCIAL / BLOQUEADO PARA SDP COMPLETO.** Nenhum SDP FO/ABAB foi resolvido, nenhum certificado dual FO foi produzido, nenhum resultado de inviabilidade QCS-01 foi obtido. O runtime de desenvolvimento inicial não possuía CVXPY/Clarabel nem MATLAB/Octave; execuções externas posteriores do MATLAB Online e CVXPY/Clarabel em macOS estão documentadas abaixo. O SDP FO/ABAB de quatro slots não foi resolvido. GitHub Actions não foi utilizado.
 
 ## Sprint 4.5 — comb Hermitiano com canais não comutativos
