@@ -1,8 +1,8 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.11a1` — **QCS-01: redução exata da viabilidade FO universal por covariância SU(2), decomposição Schur–Weyl e seis blocos PSD menores**.
+**Versão:** `0.4.12a1` — **QCS-01: construção explícita da base de dez spins, ligação/adjunto reduzidos e primeiro SDP de calibração para um slot**.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Ainda não implementados os operadores causais/de ligação no espaço reduzido; SDP QCS-01 não resolvido; FO, MIX e QC-CC permanecem UNKNOWN.**
+**Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **Ainda não há operador causal reduzido de 4 slots, SDP QCS-01 ou conclusão FO/MIX/QC-CC.**
 
 O Quantum Causality Lab investiga recursos necessários para simular processos quânticos com controle da ordem causal. Nesta versão, o escopo é um núcleo de canais executável e verificável; não é uma implementação de QC-CC geral nem uma prova sobre tempo ou causalidade fundamental.
 
@@ -10,6 +10,30 @@ O Quantum Causality Lab investiga recursos necessários para simular processos q
 ### Hotfix 0.4.6a2 — status do solver Clarabel
 
 O Clarabel pode retornar `primal=optimal` e `dual=optimal_inaccurate`. Isso não basta para rejeitar ou aceitar uma solução: a execução agora aceita esses dois status **somente quando** as matrizes primal e dual passarem no verificador independente de PSD, três causalidades, gap e objetivo analítico com tolerância `2e-6`. O relatório distingue `NUMERIC_VALIDATED_CVXPY_CONIC_SOLVER_INACCURATE; NOT_QCS01`. Continua não sendo certificado rigoroso. A execução real após o hotfix ainda está pendente no Mac.
+
+## Sprint 4.12 — Schur de dez spins, link FO4 reduzido e SDP de calibração (0.4.12a1)
+
+A **base unitária completa de Clebsch–Gordan para dez spins** foi implementada e testada em NumPy. A ligação de quatro canais Choi e seu adjunto Hilbert–Schmidt atuam agora **diretamente sobre os seis blocos** (dimensões 168, 360, 300, 140, 36, 4), sem materializar a matriz terminal `4096×4096`.
+
+- [Equações, testes físicos, recursos, limitações e comandos](docs/SPRINT-4-FO4-SU2-REDUCED-LINK-AND-CONIC.md).
+- `src/qclab/qcs01_su2_reduced.py`: base física SU(2) (fundamental/antifundamental), lift/extração pequena, PSD blocado, link/adjunto de quatro slots e duas estratégias FO realizáveis, com controle coerente e com saída despolarizada.
+- `src/qclab/qcs01_su2_reduced_sdp.py`: **primeiro SDP de calibração SU(2)**, um slot com controle+alvo CT: comparação de um objetivo sintético invariante entre cone FO completo e três blocos reduzidos `8×8,12×12,4×4`. Solver conic externo ainda **não executado**.
+- `scripts/run_qcs01_su2_reduced.py` / `verify_qcs01_su2_reduced.py`: testes de seis ordens, base de dez spins, link, adjunção e auditoria com hashes SHA-256.
+- `scripts/run_qcs01_su2_reduced_sdp.py` / `verify_qcs01_su2_reduced_sdp.py`: canonicalização/solve CVXPY+Clarabel opcionais, testemunhas numéricas e verificador independente sem solver.
+- `tests/test_qcs01_su2_reduced.py`: **41 testes locais aprovados** sem CVXPY; no Mac o teste conic integrado é opt-in.
+
+**Resultados locais:** gram CG dez-spin ~`1,27e-14`, erro máximo das seis ordens FO coerentes ~`4,44e-15`, erro HS do adjunto ~`1,79e-15`, RSS cumulativo ~`204 MiB` (ambiente isolado). São métricas da rede tensorial, **não** de otimização de 4 slots.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python -m pytest tests/test_qcs01_su2_reduced.py -q
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_su2_reduced.py --output evidence/qcs01-su2-reduced-link-local.json
+.venv312/bin/python scripts/verify_qcs01_su2_reduced.py evidence/qcs01-su2-reduced-link-local.json
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_su2_reduced_sdp.py --solver CLARABEL --dry-run --output evidence/qcs01-su2-fo1-capacity-local.json
+OPENBLAS_NUM_THREADS=1 .venv312/bin/python scripts/run_qcs01_su2_reduced_sdp.py --solver CLARABEL --output evidence/qcs01-su2-fo1-conic-clarabel-local.json
+.venv312/bin/python scripts/verify_qcs01_su2_reduced_sdp.py evidence/qcs01-su2-fo1-conic-clarabel-local.json
+```
+
+**Escopo científico:** a ligação FO4 está implementada no comutante; o operador causal FO4 e seu SDP reduzido completo ainda não estão. **0/1225 pares QCS-01 resolvidos; QCS-01 UNKNOWN.**
 
 ## Sprint 4.11 — redução por simetria SU(2) de FO universal exato (0.4.11a1)
 

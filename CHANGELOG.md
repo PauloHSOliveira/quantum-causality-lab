@@ -1,3 +1,12 @@
+## 0.4.12a1 — Schur 10-spin, ligação/adjunto FO4 reduzidos e SDP sintético de um slot (2026-11-20)
+
+- Base completa de Clebsch–Gordan dos dez spins fundamentais/antifundamentais com dois controles triviais, mantendo seis blocos PSD de 168, 360, 300, 140, 36 e 4 e 268.736 parâmetros.
+- Link físico quatro-slot e adjunto Hilbert–Schmidt em todos os setores SU(2), sem alocar terminal de 4096×4096. Comparações independentes de circuitos CT com controle coerente em todas as ordens e sob ruído Kraus.
+- Mapas causais reduzidos e respectivos adjuntos verificados no cone completo em instâncias de um e dois slots; adjunto usa **traço** de irrep, não média.
+- Comparação cônica reduzida × irrestrita para um slot CT com objetivo sintético SU(2)-invariante implementada em CVXPY, com validação independente de PSD, causalidade e ótimos; **execução do solver pendente no Mac**.
+- 41 testes locais PASS, validação Gram dez-spin ~1.27e-14, forward ~4.44e-15, adjunto ~1.79e-15; benchmark ~204 MiB RSS cumulativo neste ambiente sem solver.
+- Conclusões limitadas: causalidade reduzida de quatro slots e 1.225 igualdades simultâneas ainda não implementadas; FO/MIX/QC-CC/QCS-01 UNKNOWN.
+
 ## 0.4.11a1 — Sprint 4.11: redução de viabilidade FO exata universal por covariância SU(2) (2026-11-19)
 
 - Teorema de twirling de SU(2) para família contínua de canais qubit unitários com ruído despolarizante fixo e alvo switch CT, preservando a classe de combs de cada ordem FO.

@@ -1,0 +1,63 @@
+{
+  "finite_basis_approximation_not_implied": true,
+  "inventory": {
+    "complete_representation_dim": 4096,
+    "full_dense_terminal_allocated": false,
+    "max_psd_dim": 360,
+    "n_slots": 4,
+    "physical_terminal_dim": 4096,
+    "real_parameters": 268736,
+    "sectors": [
+      {
+        "irrep_dim": 1,
+        "multiplicity": 42,
+        "psd_block_dim": 168,
+        "real_parameters": 28224,
+        "spin": 0
+      },
+      {
+        "irrep_dim": 3,
+        "multiplicity": 90,
+        "psd_block_dim": 360,
+        "real_parameters": 129600,
+        "spin": 1
+      },
+      {
+        "irrep_dim": 5,
+        "multiplicity": 75,
+        "psd_block_dim": 300,
+        "real_parameters": 90000,
+        "spin": 2
+      },
+      {
+        "irrep_dim": 7,
+        "multiplicity": 35,
+        "psd_block_dim": 140,
+        "real_parameters": 19600,
+        "spin": 3
+      },
+      {
+        "irrep_dim": 9,
+        "multiplicity": 9,
+        "psd_block_dim": 36,
+        "real_parameters": 1296,
+        "spin": 4
+      },
+      {
+        "irrep_dim": 11,
+        "multiplicity": 1,
+        "psd_block_dim": 4,
+        "real_parameters": 16,
+        "spin": 5
+      }
+    ],
+    "spin_qubits": 10
+  },
+  "one_slot_synthetic_conic_run_pending_mac": true,
+  "qcs01_status": "UNKNOWN",
+  "reduced_causal_4slot_sdp_implemented": false,
+  "schema_version": "QCL-S4-12-SU2-REDUCED-SYMBOLIC-REFERENCE-1",
+  "scope": "FO4_CT_SU2_COMMUTANT_AND_LINK_ONLY; NO_FOUR_SLOT_SDP",
+  "source_of_mathematics": "SU2 pseudoreality, CG coupling, Schur commutant; docs/SPRINT-4-FO4-SU2-REDUCED-LINK-AND-CONIC.md",
+  "target_family": "FIXED_NOISE_DEPOLARIZED_UNITARIES_UNIVERSAL_EXACT"
+}
