@@ -31,3 +31,4 @@ htmlcov/
 runs/
 output/
 tmp/
+.venv312/
