@@ -1,3 +1,28 @@
+## 0.4.20a1 — Six independent QCS-01 FO4 feasibility specifications (2026-11-21)
+
+- Six mathematical FO order systems: Schur-sector PSD, full FO4 causality and 35×35 exact switch equalities; lazy one-pair candidate probe only.
+- No 1,225-pair conic SDP constructed or solved; no universal FO feasibility/infeasibility claims. MIX/QC-CC remain unimplemented.
+
+## 0.4.19a1 — Frozen 35×35 exact equality basis gate (2026-11-21)
+
+- Existing A5 basis and Q(sqrt5) rank evidence preserved; optional exact recomputation gate; no replacement with an arbitrary interpolation grid.
+- Independent bilinear Choi quantum switch and TP doubled-channel linear-recovery checks. Conditional universal exact equality equivalence, not approximate minimax.
+
+## 0.4.18a1 — Per-pair affine switch equality operator (2026-11-21)
+
+- Matrix-free FO4 output, affine target, Hermitian Choi residual and Hilbert–Schmidt adjoint; pointwise oracle only, no 1,225-pair SDP.
+
+## 0.4.17a1 — Physical four-slot FO/switch link (2026-11-21)
+
+- SU2 lift from frozen SO3 rotations, four-slot physical A1/A2/B1/B2 binding and independent Kraus-switch target with preserved CT.
+- Single-candidate diagnostics only; no FO nonrealizability inferred.
+
+### Post-implementation runtime notes (Sprints 4.15–4.16)
+
+- Clarabel FO4 worker reached SOLVER_STARTED and was stopped at sampled RSS 6,239.94 MiB, elapsed 109.63 s.
+- SCS-indirect FO4 worker reached SOLVER_STARTED and timed out at 600.08 s with peak sampled RSS 1,562.44 MiB. No solver witness on either attempt.
+- Independent physical S4.14 FO4 calibration witness numerically attained objective 16 within ~1.8e-14 and causal residual <1e-15. The known analytic calibration optimum is not the QCS-01 switch problem.
+
 ## 0.4.16a1 — Guarded FO4 SCS indirect calibration runner (2026-11-21)
 
 - Mac FO1/FO2 SCS and Clarabel both passed numerical witness verification; FO4 SCS canonicalization succeeded: A 581192×268736, 864272 nonzeros, sampled peak 648.45 MiB, without solve.

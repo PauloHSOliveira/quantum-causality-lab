@@ -1,10 +1,24 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.16a1` — FO4 SU(2) guarded SCS indirect calibration runner, processo isolado e verificação independente.
+**Version:** `0.4.20a1` — exact switch equality operator, certified basis gate, six-order FO feasibility specifications (no feasibility solve).
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
 
-## Status mais recente — Sprint 4.16
+## Research status — Sprints 4.17–4.20 (2026-11-21)
+
+The repo now contains: [4.17 physical switch/FO4 link](docs/SPRINT-4.17-SWITCH-FO4-LINK.md), [4.18 lazy affine per-pair equality + adjoint](docs/SPRINT-4.18-AFFINE-FO4-EQUALITY.md), [4.19 frozen 35×35 exact equality basis gate](docs/SPRINT-4.19-UNIVERSAL-EQUALITY-BASIS.md), and [4.20 six independent fixed-order feasibility specifications](docs/SPRINT-4.20-SIX-ORDER-FO-FEASIBILITY.md). **All six QCS-01 FO feasibility instances are UNKNOWN: no 1,225-pair conic solver or primal/dual feasibility certificate exists. MIX/QC-CC remain unimplemented.** The candidate one-pair diagnostics do not prove FO impossibility. New implementation tests were run locally (26 passed; one full-checkout basis integration test requires the original basis source).
+
+External Mac/Colab reports after S4.15/S4.16 implementation: Clarabel FO4 stopped at a 6,144 MiB sampled-RSS threshold; SCS-indirect FO4 reached solver start but stopped at 600 s (peak sampled 1,562.44 MiB). Neither yielded a solver witness. Independently, the analytic S4.14 calibration witness attains 16 with numerical causal residual ~9.42e-16. **This is a calibration, NOT QCS-01.**
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m pytest \
+  tests/test_qcs01_switch_fo4.py tests/test_qcs01_fo4_pair_operator.py \
+  tests/test_qcs01_universal_switch_basis.py tests/test_qcs01_fo4_six_orders.py -q
+OPENBLAS_NUM_THREADS=1 python scripts/run_qcs01_universal_basis_gate.py
+OPENBLAS_NUM_THREADS=1 python scripts/run_qcs01_fo4_six_orders.py
+```
+
+## Historical status — Sprint 4.16
 
 A Sprint 4.16 introduz um runner **SCS de sistema linear indireto**, protegido por duas flags de autorização, watchdog de RAM e tempo, checkpoints e verificador independente. A canonicalização FO4 com SCS foi validada no Mac (`581192×268736`, 864272 não nulos, pico amostrado 648,45 MiB); FO1/FO2 tiveram validação numérica de SCS e Clarabel, mas **a solução FO4 por SCS ainda não foi executada**. Os 42 testes novos mais 34 de regressão passaram localmente (76/76). [Procedimento da Sprint 4.16](docs/SPRINT-4-FO4-SCS-INDIRECT-EXPERIMENT.md). **QCS-01 UNKNOWN.**
 

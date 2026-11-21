@@ -1,3 +1,12 @@
+## Sprint 4.17–4.20 — QCS-01 switch equality foundations (2026-11-21)
+
+- S4.17: physical four-slot reduced link versus Kraus-switch target, independent A1/A2/B1/B2 positions.
+- S4.18: lazy 16×16 Choi equality and HS adjoint for one order and one channel pair.
+- S4.19: frozen A5 35×35 exact-basis certificate gate plus independent bilinear switch Choi reference. Exact universal equivalence applies conditionally to the full 1,225 equalities for fixed eta,lambda<1.
+- S4.20: six **separate mathematical** FO4 PSD/causal/basis-equality problems specified; per-pair lazy oracles, but **full grid conic systems NOT instantiated** and feasibility **NOT SOLVED**.
+- Actual S4.15 Clarabel FO4 terminated by RSS watchdog; S4.16 SCS-indirect FO4 terminated by 600 s watchdog. No FO4 conic witness. Analytic calibration objective 16 remains known, unrelated to solving QCS-01.
+- FO/MIX/QC-CC QCS-01 all UNKNOWN. MIX and QC-CC not built.
+
 # Quantum Causality Lab — Sprint 4: primeiro marco FO (v0.4.0a1)
 
 ## Sprint 4.15 — guarded Clarabel FO4 calibration implemented (2026-11-20)
