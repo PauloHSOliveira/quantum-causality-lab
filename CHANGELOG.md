@@ -1,3 +1,10 @@
+## 0.4.16a1 — Guarded FO4 SCS indirect calibration runner (2026-11-21)
+
+- Mac FO1/FO2 SCS and Clarabel both passed numerical witness verification; FO4 SCS canonicalization succeeded: A 581192×268736, 864272 nonzeros, sampled peak 648.45 MiB, without solve.
+- Added a separate explicitly authorized FO4 SCS-indirect runner using use_indirect=True, configurable iteration/tolerance limits, process-isolated RSS/time watchdog, checkpoints and SCS diagnostics.
+- Added a no-solver verifier requiring SHA-256-bound NPZ witness, causal/PSD/objective checks, and explicit numerical-only provenance.
+- 42 new solver-free tests and 34 previous Clarabel tests passed locally (76 total). No FO4 SCS solve has been executed. QCS-01 UNKNOWN.
+
 ## 0.4.15a1 — Guarded FO4 Clarabel calibration runner (2026-11-20)
 
 - Two-flag opt-in process-isolated FO4 solver; default is capacity-only, no worker.

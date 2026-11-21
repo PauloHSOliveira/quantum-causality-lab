@@ -1,10 +1,14 @@
 # Quantum Causality Lab — Scientific Core
 
-**Versão:** `0.4.15a1` — FO4 SU(2) guarded Clarabel calibration runner, processo isolado, verificador sem solver.
+**Versão:** `0.4.16a1` — FO4 SU(2) guarded SCS indirect calibration runner, processo isolado e verificação independente.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
-**Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **Ainda não há operador causal reduzido de 4 slots, SDP QCS-01 ou conclusão FO/MIX/QC-CC.**
+**Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
 
-## Status mais recente — Sprint 4.15
+## Status mais recente — Sprint 4.16
+
+A Sprint 4.16 introduz um runner **SCS de sistema linear indireto**, protegido por duas flags de autorização, watchdog de RAM e tempo, checkpoints e verificador independente. A canonicalização FO4 com SCS foi validada no Mac (`581192×268736`, 864272 não nulos, pico amostrado 648,45 MiB); FO1/FO2 tiveram validação numérica de SCS e Clarabel, mas **a solução FO4 por SCS ainda não foi executada**. Os 42 testes novos mais 34 de regressão passaram localmente (76/76). [Procedimento da Sprint 4.16](docs/SPRINT-4-FO4-SCS-INDIRECT-EXPERIMENT.md). **QCS-01 UNKNOWN.**
+
+## Sprint 4.15 — Guarded Clarabel solver
 
 A Sprint 4.13 implementou o mapa causal SU(2) de quatro slots; a 4.14 validou um objetivo não constante com ótimo analítico 16 e a canonicalização FO4 no Colab, **sem executar o solver**.
 
