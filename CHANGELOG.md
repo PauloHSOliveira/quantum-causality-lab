@@ -1,3 +1,10 @@
+## 0.4.23a1 — Trace-slice Frank–Wolfe residual search (2026-11-24)
+
+- S4.22 Mac: 16 regression tests passed; 1,600-iteration intensive scalar-cut search concluded in 70.16 s with no positive margin.
+- Replaced the search heuristic in a separate experimental module with Frank–Wolfe on the trace-normalized PSD slice, exact quadratic line search, full orbit matrix residuals and optional stage scaling.
+- Bounded shared-control kernel cache; signed numerical separation estimates, primal residual audit and SHA-bound candidate replay without rerunning optimization.
+- Six new tests added; full checkout regression and runtime validation pending. No rigorous certificate. QCS-01 UNKNOWN.
+
 ## 0.4.22a1 — Adaptive scalar cuts and trace-normalized spectral dual search (2026-11-24)
 
 - S4.21 Mac validation: eight tests passed; one-cut ABAB relaxation canonicalized without solve (581193×268736, 898116 nonzeros, sampled peak 659.59 MiB, 50.42 s).

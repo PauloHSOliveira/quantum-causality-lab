@@ -1,8 +1,14 @@
 # Quantum Causality Lab — Scientific Core
 
-**Version:** `0.4.22a1` — bounded adaptive equality cuts and numerical spectral dual separation search.
+**Version:** `0.4.23a1` — cached orbit equations and trace-slice Frank–Wolfe residual search.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
+
+## Research status — Sprint 4.23 (2026-11-24)
+
+S4.22 Mac validation: 16/16 tests across S4.21–4.22; intensive ABAB search completed 1,600 iterations, eight cuts, 77 eligible orbit pairs in 70.16 s, with best numerical margin 0 and independent numerical recomputation. This is inconclusive.
+
+S4.23 uses Frank–Wolfe residual minimization on the weighted-trace PSD slice, full matrix equalities per selected orbit, optional causal-stage scaling and bounded kernel caching. Signed numerical lower estimates and primal residuals are recorded; SHA-bound iterates permit separate recomputation. No rigorous infeasibility or exact feasibility claim, no conic solver. New tests and runtime experiment pending on Mac. [Sprint 4.23](docs/SPRINT-4.23-TRACE-SLICE-FW.md). QCS-01 UNKNOWN.
 
 ## Research status — Sprint 4.22 (2026-11-24)
 

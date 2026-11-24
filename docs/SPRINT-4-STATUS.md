@@ -1,3 +1,7 @@
+## Sprint 4.23 — Matrix-free trace-slice residual minimization (2026-11-24)
+
+S4.22 intensive search completed with zero best margin. S4.23 now provides a separate numerical Frank–Wolfe algorithm using all matrix equations for each selected orbit. Candidate PSD trace normalization is maintained, while causal and switch equations enter the residual objective. Signed dual estimates and primal residuals are retained. No conic solver or rigorous bound. Mac tests pending. See [Sprint 4.23](SPRINT-4.23-TRACE-SLICE-FW.md).
+
 ## Sprint 4.22 — Bounded adaptive scalar-cut and numerical dual search (2026-11-24)
 
 S4.21 Mac: 8 tests passed, one-cut canonicalization passed (659.59 MiB sampled RSS). The new solver-free spectral heuristic searches for a positive dual separation margin on the weighted trace PSD slice, with all causal equality multipliers and adaptive scalar cuts. A rigorous positive margin would exclude ABAB at eta=lambda=1/2, but numerical candidates are NOT certificates. No full SDP solve, no FO/QC-CC classification. Tests pending on Mac. See [Sprint 4.22](SPRINT-4.22-ADAPTIVE-DUAL-SEARCH.md).
