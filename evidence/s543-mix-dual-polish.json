@@ -1,0 +1,209 @@
+{
+  "seed_dual": {
+    "weighted_spectral_floor": -0.009797308973942667,
+    "rhs_pairing": -0.5881223791203862,
+    "direction_norm": 0.9664572896473003,
+    "raw_dual_margin": -0.03890539521194447,
+    "signed_numeric_lower_bound": -0.040255679820204615,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "best_dual": {
+    "weighted_spectral_floor": -0.009158162173756037,
+    "rhs_pairing": -0.5881223791203862,
+    "direction_norm": 0.9611042118020429,
+    "raw_dual_margin": 0.0019999999999998908,
+    "signed_numeric_lower_bound": 0.0020809397934589717,
+    "numeric_separation_candidate": true,
+    "rigorous_bound": false
+  },
+  "initial_raw_margin_by_order": {
+    "AABB": -0.03588445014855224,
+    "ABAB": -0.035779813213862144,
+    "ABBA": -0.03713855594847937,
+    "BAAB": -0.03890539521194447,
+    "BABA": -0.03504099651357273,
+    "BBAA": -0.032592027709656746
+  },
+  "best_raw_margin_by_order": {
+    "AABB": 0.0020000000000000018,
+    "ABAB": 0.0020000000000000018,
+    "ABBA": 0.002000000000000224,
+    "BAAB": 0.002000000000000224,
+    "BABA": 0.002000000000000113,
+    "BBAA": 0.0020000000000000018
+  },
+  "steps_by_order": {
+    "AABB": 32,
+    "ABAB": 39,
+    "ABBA": 41,
+    "BAAB": 26,
+    "BABA": 32,
+    "BBAA": 34
+  },
+  "target_reached_numeric": false,
+  "rounds_completed": 41,
+  "history": [
+    {
+      "round": 1,
+      "steps_by_order": {
+        "AABB": 1,
+        "ABAB": 1,
+        "ABBA": 1,
+        "BAAB": 1,
+        "BABA": 1,
+        "BBAA": 1
+      },
+      "best_raw_margin_by_order": {
+        "AABB": -0.03316770217538312,
+        "ABAB": -0.028825866447367732,
+        "ABBA": -0.03472981833739408,
+        "BAAB": -0.036521005054602096,
+        "BABA": -0.02729989074327377,
+        "BBAA": -0.02720186228789112
+      },
+      "best_global_raw_margin": -0.036521005054602096,
+      "wall_seconds": 0.33421116598765366
+    },
+    {
+      "round": 25,
+      "steps_by_order": {
+        "AABB": 25,
+        "ABAB": 25,
+        "ABBA": 25,
+        "BAAB": 25,
+        "BABA": 25,
+        "BBAA": 25
+      },
+      "best_raw_margin_by_order": {
+        "AABB": 0.001999998108012657,
+        "ABAB": 0.0019999988375936084,
+        "ABBA": 0.0019998789946542583,
+        "BAAB": 0.0019999999999997797,
+        "BABA": 0.0019998232484875755,
+        "BBAA": 0.0019999688082263933
+      },
+      "best_global_raw_margin": 0.0019998232484875755,
+      "wall_seconds": 3.352976875001332
+    },
+    {
+      "round": 41,
+      "steps_by_order": {
+        "AABB": 32,
+        "ABAB": 39,
+        "ABBA": 41,
+        "BAAB": 26,
+        "BABA": 32,
+        "BBAA": 34
+      },
+      "best_raw_margin_by_order": {
+        "AABB": 0.0020000000000000018,
+        "ABAB": 0.0020000000000000018,
+        "ABBA": 0.002000000000000224,
+        "BAAB": 0.002000000000000224,
+        "BABA": 0.002000000000000113,
+        "BBAA": 0.0020000000000000018
+      },
+      "best_global_raw_margin": 0.0020000000000000018,
+      "wall_seconds": 4.486475999990944
+    }
+  ],
+  "wall_seconds": 4.85192062499118,
+  "soft_deadline_reached": false,
+  "schema_version": "QCL-S5-04-3-MIX-DUAL-POLISH-1",
+  "config": {
+    "iterations": 1000,
+    "target": 0.002,
+    "max_step": 0.1,
+    "max_seconds": 600.0,
+    "cache_limit_mib": 384,
+    "pair_count": 8
+  },
+  "order_types": [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "BAAB",
+    "BABA",
+    "BBAA"
+  ],
+  "eta": 0.5,
+  "lambda": 0.5,
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "kernel_cache_bytes": 206389248,
+  "source_sha256": {
+    "src/qclab/qcs01_fo4_dual_search.py": "0620fcc7054ecc0da30252dbbbc635c21ddae2a528185ac2b91b6118ebca7873",
+    "src/qclab/qcs01_fo4_orbit_system.py": "d3565deb8fefc43800936245ec5dec3764518e519cd32ee09ab1b9afb55869d2",
+    "src/qclab/qcs01_fo4_pair_operator.py": "28719a0b7c44a7dad7523e07b1aa1c1edbf0e8fadd0ae75adf105af9e228e9a4",
+    "src/qclab/qcs01_su2_fo4_causal.py": "a736bd77405e061ad59b2d8955ef508ee417a9d3c8b484dac66ea81c6328d5d6",
+    "src/qclab/qcs01_su2_reduced.py": "86f5e0ccd74d79b57bbeb5f5173c8966878b834cf92eaadee019198099f666c1",
+    "src/qclab/qcs01_su2_covariance.py": "7f91ad735ea6f0408f510f9f061eda331f61765c642953832a71e245f199e16e",
+    "src/qclab/qcs01_switch_fo4.py": "9ee9fb1102eec59d065b8441af1bc25b059a142a421b702ba1e4e1b4ce2f4072",
+    "src/qclab/qcs01_universal_switch_basis.py": "2601ebaf089c0f8f5781e4b3d471954afd1f3aff36b5c9af5463c478071f9249",
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "src/qclab/basis.py": "fdc80ad6d756eee4f3088d671b4fb39a67cb1e1183a62c9f194c7ae705fd5ea8",
+    "src/qclab/qcs01_fo4_fw.py": "f2bd7343176992b41d81cb5b85525263418981e437fdadeb4c32600f4b6e7d00",
+    "scripts/run_qcs01_fo4_fw.py": "faeb38e0119ea8cb71aa061ff2cddea2996113401903059a12094a730a304783",
+    "scripts/verify_qcs01_fo4_fw.py": "71e349e6c0b58dea61b9b4e7dcc6fb7e68781cc748824c99c05accff337695c7",
+    "src/qclab/qcs01_fo4_augmented.py": "1b98c66ddaaed23d36e34dd64b4c38c8e7d5afa71e6ac5bc40dd93877e70704a",
+    "scripts/run_qcs01_fo4_augmented.py": "25a3a75c27bae783258573bbadc1091e48d0944b83f0a3f0335ea84f3beeb707",
+    "scripts/verify_qcs01_fo4_augmented.py": "22120a0ebe7e16a4c2703a21758ecb99b6eb0c3bd9c86d34c4ddde6160f8e621",
+    "src/qclab/qcs01_mix_cone.py": "05d7ad24602f2522ef52a2c02b26bf1767eb56ed42ee268fda7f0a0fbab29967",
+    "src/qclab/qcs01_mix_operator.py": "381d18ae95b1c33064ff08fbcf2191e4bb5e03f4e853edff87192deadd2cb06f",
+    "src/qclab/qcs01_mix_augmented.py": "ab308c87671e86ba8536c3e2ec288866dab7df80be03e0fba455549c65e85c42",
+    "scripts/run_qcs01_mix_augmented.py": "bd0464b3c01ac3621a7dbee10a3370a08af6eb2d74533138f8b3300995fccc5b",
+    "src/qclab/qcs01_fo4_preflight.py": "7ead1cf70bf9002e2214369c657df72a58e58842e968deb6bc064d32f871213c",
+    "evidence/basis-35-manifest.json": "d7e972bf202034029781bd462f12cacac687ee1137d4ceeccba611ce534aae92",
+    "src/qclab/qcs01_mix_continuation.py": "fa2ce818b10c96b98020d9e93d61224e47a28c3e3b9aa10c272918b0bdf010e4",
+    "scripts/run_qcs01_mix_continuation.py": "5bcf88087d43089b6de2903ae3a111def973e7f8fdd915bed29d5026ed90edf2",
+    "src/qclab/qcs01_mix_dual_polish.py": "357d92078fffc337ab041c6cf308ffd38cec53d614ef105c6d922f4c0a250e4f",
+    "scripts/run_qcs01_mix_dual_polish.py": "b5ddd51477d3d9eeb6b387cbb6742ba3a2873041691c959474842f302dab6fa9"
+  },
+  "origin": {
+    "report_file": "s542-mix-continuation.json",
+    "report_sha256": "b79b9ffb8272fae0b78bb82484bd7391d64230853ceecd01063fc7b370050b6b",
+    "witness_file": "s542-mix-continuation.mix.npz",
+    "witness_sha256": "9ef6ad4cb473e9a392052fd26bf4cb5a675e00a1f1189142f7dd7f37556b96c0"
+  },
+  "witness_file": "s543-mix-dual-polish.dual.npz",
+  "witness_sha256": "20e2d964d1f08488cfcca7a0d198526196ffdbc2352a2215fdd939f40a4af3b6",
+  "pairing_convention": "UNSCALED_REAL_FROBENIUS_TWICE_SPIN_KEYS",
+  "fixed_switch_multiplier": true,
+  "status": "NUMERIC_SEPARATION_CANDIDATE",
+  "rigorous_certificate": false,
+  "mix_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
