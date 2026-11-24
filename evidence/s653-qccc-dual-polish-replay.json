@@ -1,0 +1,34 @@
+{
+  "valid_provenance": true,
+  "numerical_witness_verified": true,
+  "status": "NUMERIC_SEPARATION_CANDIDATE",
+  "seed_dual": {
+    "weighted_spectral_floor": -0.008730819743576902,
+    "rhs_pairing": -0.5243659508143145,
+    "causal_rhs_pairing": 4.107825191113079e-15,
+    "switch_rhs_pairing": -0.5243659508143186,
+    "direction_norm": 0.8968985715648583,
+    "raw_dual_margin": -0.03440651277460727,
+    "signed_numeric_lower_bound": -0.03836165411053862,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "best_dual": {
+    "weighted_spectral_floor": -0.008161967981473665,
+    "rhs_pairing": -0.5243659508143145,
+    "causal_rhs_pairing": 4.104681004812871e-15,
+    "switch_rhs_pairing": -0.5243659508143186,
+    "direction_norm": 0.893613160552903,
+    "raw_dual_margin": 0.0019999999999998908,
+    "signed_numeric_lower_bound": 0.0022381049074550736,
+    "numeric_separation_candidate": true,
+    "rigorous_bound": false
+  },
+  "fixed_switch_multiplier_verified": true,
+  "origin_numerically_replayed": true,
+  "verifier_search_calls": 0,
+  "optimization_history_verified": false,
+  "rigorous_certificate": false,
+  "qc_cc_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
