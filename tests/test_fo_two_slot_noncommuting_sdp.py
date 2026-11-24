@@ -71,8 +71,10 @@ def test_helstrom_povm_effect_and_dual():
 def test_explicit_general_comb_primal_dual_and_all_causalities():
     a=verify_analytic_construction()['witness_verification']
     assert a['valid_numeric']
-    assert a['duality_gap']==0
-    assert all(v==0 for v in a['causal_frobenius_residuals'].values())
+    # Analytic witnesses use float64 eigendecompositions and contractions.
+    # Allow roundoff while remaining stricter than the verifier's 1e-9 tolerance.
+    assert abs(a['duality_gap']) <= 1e-12
+    assert all(abs(v) <= 1e-12 for v in a['causal_frobenius_residuals'].values())
     assert min(a['min_psd_eigenvalues'].values())>-1e-12
 
 
