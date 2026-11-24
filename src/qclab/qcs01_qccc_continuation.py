@@ -2,7 +2,7 @@
 
 Reuses verified final primal and best archived dual. This is a new AL
 run, not a bitwise checkpoint restart: final penalty/multiplier state
-was not saved by S5.4. Retains the old best dual as a baseline.
+was not saved by S6.5. Retains the old best dual as a baseline.
 """
 from __future__ import annotations
 import time
