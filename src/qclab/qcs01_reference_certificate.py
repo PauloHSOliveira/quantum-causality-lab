@@ -111,6 +111,19 @@ def positivity(h,shift):
             "positivity_gap_lower":endpoint(gap)}
 
 
+def certificate_status(orders,rows,lower):
+    expected=[(o,j,4*len(pp)) for o in orders
+              for j,pp in path_inventory(10).items()]
+    if [(r["order"],r["twice_spin"],r["dimension"]) for r in rows]!=expected:
+        raise ValueError("Incomplete sector inventory")
+    full=set(orders)==set(ORDERS)
+    positive=bool(lower>0 and all(r["positive_verified"] is True for r in rows))
+    passed=full and positive
+    return ("QCCC_REFERENCE_EXCLUSION_CERTIFIED" if passed else
+            "PARTIAL_REFERENCE_PSD_PASS" if positive else
+            "REFERENCE_CERTIFICATION_INCONCLUSIVE"),passed
+
+
 def certify(causal,switch,lifts,*,precision_bits=96,orders=ORDERS,on_progress=None):
     if type(precision_bits) is not int or not 80<=precision_bits<=256:
         raise ValueError("Invalid precision")
@@ -162,11 +175,8 @@ def certify(causal,switch,lifts,*,precision_bits=96,orders=ORDERS,on_progress=No
                 row={"order":o,"twice_spin":j,"dimension":4*m,**positivity(a,t*(j+1))}
                 rows.append(row)
                 if on_progress:on_progress({"stage":"REFERENCE_PSD",**row})
-        full=set(orders)==set(ORDERS) and len(rows)==36
-        passed=bool(full and lower>0 and all(r["positive_verified"] for r in rows))
-        partial=bool(not full and lower>0 and all(r["positive_verified"] for r in rows))
-        return {"schema_version":SCHEMA,"status":"QCCC_REFERENCE_EXCLUSION_CERTIFIED" if passed else
-                ("PARTIAL_REFERENCE_PSD_PASS" if partial else "REFERENCE_CERTIFICATION_INCONCLUSIVE"),
+        status,passed=certificate_status(orders,rows,lower)
+        return {"schema_version":SCHEMA,"status":status,
                 "precision_bits":precision_bits,"order_types":list(orders),"pairs":[list(p) for p in PAIRS],
                 "eta":.5,"lambda":.5,"trace":64,"shift_exact_dyadic":endpoint(t),
                 "rhs_upper_endpoint":endpoint(upper),"margin_lower_endpoint":endpoint(lower),
