@@ -1,0 +1,111 @@
+{
+  "budget": [
+    2,
+    2
+  ],
+  "histories_by_depth": [
+    [
+      ""
+    ],
+    [
+      "A",
+      "B"
+    ],
+    [
+      "AA",
+      "AB",
+      "BA",
+      "BB"
+    ],
+    [
+      "AAB",
+      "ABA",
+      "ABB",
+      "BAA",
+      "BAB",
+      "BBA"
+    ],
+    [
+      "AABB",
+      "ABAB",
+      "ABBA",
+      "BAAB",
+      "BABA",
+      "BBAA"
+    ]
+  ],
+  "history_counts": [
+    1,
+    2,
+    4,
+    6,
+    6
+  ],
+  "terminal_count": 6,
+  "prefix_count": 18,
+  "residual_family_count": 19,
+  "terminal_sector_dimensions": {
+    "0": 168,
+    "2": 360,
+    "4": 300,
+    "6": 140,
+    "8": 36,
+    "10": 4
+  },
+  "prefix_sector_dimensions": {
+    "1": {
+      "0": 2,
+      "2": 2
+    },
+    "2": {
+      "0": 4,
+      "2": 6,
+      "4": 2
+    },
+    "3": {
+      "0": 10,
+      "2": 18,
+      "4": 10,
+      "6": 2
+    },
+    "4": {
+      "0": 28,
+      "2": 56,
+      "4": 40,
+      "6": 14,
+      "8": 2
+    }
+  },
+  "residual_sector_dimensions": {
+    "0": {
+      "1": 2
+    },
+    "1": {
+      "1": 4,
+      "3": 2
+    },
+    "2": {
+      "1": 10,
+      "3": 8,
+      "5": 2
+    },
+    "3": {
+      "1": 28,
+      "3": 28,
+      "5": 12,
+      "7": 2
+    },
+    "4": {
+      "1": 84,
+      "3": 96,
+      "5": 54,
+      "7": 16,
+      "9": 2
+    }
+  },
+  "leaf_only_real_hermitian_coordinates": 1612416,
+  "explicit_prefix_real_hermitian_coordinates": 37728,
+  "raw_residual_real_coordinates": 127700,
+  "global_physical_trace": 64,
+  "qcs01_status": "UNKNOWN"
+}
