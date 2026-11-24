@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="10" time="0.155" timestamp="2026-11-24T15:50:54.727475-03:00" hostname="192.168.100.29"><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_basis_columns[1]" time="0.001" /><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_basis_columns[2]" time="0.001"><failure message="ValueError: Disjoint coefficient enclosures">n = 2
+
+    @pytest.mark.parametrize("n",[1,2,3,4,6])
+    def test_basis_columns(n):
+&gt;       r=audit_size(n)
+          ^^^^^^^^^^^^^
+
+tests/test_audit_s702a_qccc_schur_basis.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_s702a_qccc_schur_basis.py:54: in audit_size
+    supported+=compare_column(col,_cg_path_column(p,m),2**n)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_s702a_qccc_schur_basis.py:42: in compare_column
+    compare_scalar(a.get(i,arb(0)),b.get(i,arb(0)))
+scripts/audit_s702a_qccc_schur_basis.py:34: in compare_scalar
+    require(delta.lower()&lt;=0&lt;=delta.upper(),"Disjoint coefficient enclosures")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'Disjoint coefficient enclosures'
+
+    def require(ok,message):
+&gt;       if not ok:raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Disjoint coefficient enclosures
+
+scripts/audit_s702a_qccc_schur_basis.py:29: ValueError</failure></testcase><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_basis_columns[3]" time="0.000"><failure message="ValueError: Disjoint coefficient enclosures">n = 3
+
+    @pytest.mark.parametrize("n",[1,2,3,4,6])
+    def test_basis_columns(n):
+&gt;       r=audit_size(n)
+          ^^^^^^^^^^^^^
+
+tests/test_audit_s702a_qccc_schur_basis.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_s702a_qccc_schur_basis.py:54: in audit_size
+    supported+=compare_column(col,_cg_path_column(p,m),2**n)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_s702a_qccc_schur_basis.py:42: in compare_column
+    compare_scalar(a.get(i,arb(0)),b.get(i,arb(0)))
+scripts/audit_s702a_qccc_schur_basis.py:34: in compare_scalar
+    require(delta.lower()&lt;=0&lt;=delta.upper(),"Disjoint coefficient enclosures")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'Disjoint coefficient enclosures'
+
+    def require(ok,message):
+&gt;       if not ok:raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Disjoint coefficient enclosures
+
+scripts/audit_s702a_qccc_schur_basis.py:29: ValueError</failure></testcase><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_basis_columns[4]" time="0.000"><failure message="ValueError: Disjoint coefficient enclosures">n = 4
+
+    @pytest.mark.parametrize("n",[1,2,3,4,6])
+    def test_basis_columns(n):
+&gt;       r=audit_size(n)
+          ^^^^^^^^^^^^^
+
+tests/test_audit_s702a_qccc_schur_basis.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_s702a_qccc_schur_basis.py:54: in audit_size
+    supported+=compare_column(col,_cg_path_column(p,m),2**n)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_s702a_qccc_schur_basis.py:42: in compare_column
+    compare_scalar(a.get(i,arb(0)),b.get(i,arb(0)))
+scripts/audit_s702a_qccc_schur_basis.py:34: in compare_scalar
+    require(delta.lower()&lt;=0&lt;=delta.upper(),"Disjoint coefficient enclosures")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'Disjoint coefficient enclosures'
+
+    def require(ok,message):
+&gt;       if not ok:raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Disjoint coefficient enclosures
+
+scripts/audit_s702a_qccc_schur_basis.py:29: ValueError</failure></testcase><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_basis_columns[6]" time="0.001"><failure message="ValueError: Disjoint coefficient enclosures">n = 6
+
+    @pytest.mark.parametrize("n",[1,2,3,4,6])
+    def test_basis_columns(n):
+&gt;       r=audit_size(n)
+          ^^^^^^^^^^^^^
+
+tests/test_audit_s702a_qccc_schur_basis.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_s702a_qccc_schur_basis.py:54: in audit_size
+    supported+=compare_column(col,_cg_path_column(p,m),2**n)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_s702a_qccc_schur_basis.py:42: in compare_column
+    compare_scalar(a.get(i,arb(0)),b.get(i,arb(0)))
+scripts/audit_s702a_qccc_schur_basis.py:34: in compare_scalar
+    require(delta.lower()&lt;=0&lt;=delta.upper(),"Disjoint coefficient enclosures")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'Disjoint coefficient enclosures'
+
+    def require(ok,message):
+&gt;       if not ok:raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: Disjoint coefficient enclosures
+
+scripts/audit_s702a_qccc_schur_basis.py:29: ValueError</failure></testcase><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_singlet_phase" time="0.000" /><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_full_small_gram" time="0.000" /><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_physical_pseudoreality_sign" time="0.000" /><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_disjoint_coefficient_rejected" time="0.000" /><testcase classname="tests.test_audit_s702a_qccc_schur_basis" name="test_invalid_spin_inventory" time="0.000" /></testsuite></testsuites>
