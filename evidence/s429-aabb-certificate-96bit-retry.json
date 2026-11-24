@@ -1,0 +1,150 @@
+{
+  "certificate_source_sha256": {
+    "scripts/verify_qcs01_fo4_order_ball_certificate.py": "df9bf54cc73c9efd232abb7a9097c81b28c6bd9f5ea2b881831fdaff7a6ec4b6",
+    "src/qclab/qcs01_fo4_ball_certificate.py": "8d07897d65582d0519324d681a7659dd4240cfb3100afd0fa460ba075f6b91cc",
+    "src/qclab/qcs01_fo4_order_ball_certificate.py": "82cfc628b6adc850dc418f7e45c3330c80efbcb028ec7237e62dd0f503c4e7b3"
+  },
+  "eta": 0.5,
+  "fo_feasibility": "UNKNOWN",
+  "fo_order_status": "EXCLUDED",
+  "input_report_sha256": "a24f0ad166a8a0519c75230edac1d6c66d6a9755d02800ff9ceb3d93c617cd92",
+  "input_witness_sha256": "eca558e59b53dbcb4c5783e5366efd9f1d45e387c12646e557e213c0414b5a2d",
+  "lambda": 0.5,
+  "margin_lower_display": "[0.02803071266780065922427659194 +/- 2.71e-30]",
+  "margin_lower_endpoint": {
+    "exponent2": -101,
+    "mantissa": "71066299476325078243495915217"
+  },
+  "margin_strictly_positive": true,
+  "monitor": {
+    "peak_sampled_worker_rss_mib": 438.59375,
+    "rss_watchdog_not_hard_limit": true,
+    "samples": 218,
+    "termination_reason": null,
+    "wall_seconds_total": 24.27722150000045,
+    "worker_exit_code": 0
+  },
+  "optimizer_calls": 0,
+  "order": "AABB",
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "precision_bits": 96,
+  "proof_scope": "FIXED_AABB_AT_ETA_LAMBDA_HALF_ASSUMING_ESTABLISHED_SU2_CAUSAL_REDUCTION",
+  "python_flint_version": "0.9.0",
+  "qcs01_status": "UNKNOWN",
+  "rhs_enclosure": "[-0.377129177038199812235980267 +/- 4.98e-28]",
+  "rhs_upper_endpoint": {
+    "exponent2": -97,
+    "mantissa": "-59758503454506522657900036845"
+  },
+  "rigorous_certificate": true,
+  "rss_limit_mib": 4096,
+  "schema_version": "QCL-S4-29-FO-ORDER-BALL-CERTIFICATE-1",
+  "sector_checks": [
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -105,
+        "mantissa": "21469967476905728854384801021"
+      },
+      "dimension": 168,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.0005292755618405480043111449127 +/- 4.81e-33]",
+      "spin": 0
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -105,
+        "mantissa": "53513412723751194941772653575"
+      },
+      "dimension": 360,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.001319207475085124331138044263 +/- 1.08e-31]",
+      "spin": 1
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -104,
+        "mantissa": "44416437172683132706634939731"
+      },
+      "dimension": 300,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.002189899427170938394667653117 +/- 4.10e-31]",
+      "spin": 2
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -104,
+        "mantissa": "63790119630097165852055614011"
+      },
+      "dimension": 140,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.003145095719722192812429100573 +/- 2.56e-31]",
+      "spin": 3
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -102,
+        "mantissa": "25846945206917047824151864279"
+      },
+      "dimension": 36,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.005097411148281618657761870351 +/- 1.11e-31]",
+      "spin": 4
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -96,
+        "mantissa": "6070804586050680086014505825"
+      },
+      "dimension": 4,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.07662432641874894960613989117 +/- 4.38e-30]",
+      "spin": 5
+    }
+  ],
+  "shift_exact_dyadic": {
+    "exponent2": -57,
+    "mantissa": "-786099857027071"
+  },
+  "status": "AABB_EXCLUSION_CERTIFIED",
+  "trace": 64,
+  "wall_limit_seconds": 1800,
+  "worker_checkpoint": {
+    "stage": "CERTIFICATE_CHECK_COMPLETED",
+    "status": "AABB_EXCLUSION_CERTIFIED"
+  },
+  "worker_log": "s429-aabb-certificate-96bit-retry.worker.log",
+  "worker_spawned": true
+}

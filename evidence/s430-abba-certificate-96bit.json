@@ -1,0 +1,150 @@
+{
+  "certificate_source_sha256": {
+    "scripts/verify_qcs01_fo4_order_ball_certificate.py": "df9bf54cc73c9efd232abb7a9097c81b28c6bd9f5ea2b881831fdaff7a6ec4b6",
+    "src/qclab/qcs01_fo4_ball_certificate.py": "8d07897d65582d0519324d681a7659dd4240cfb3100afd0fa460ba075f6b91cc",
+    "src/qclab/qcs01_fo4_order_ball_certificate.py": "82cfc628b6adc850dc418f7e45c3330c80efbcb028ec7237e62dd0f503c4e7b3"
+  },
+  "eta": 0.5,
+  "fo_feasibility": "UNKNOWN",
+  "fo_order_status": "EXCLUDED",
+  "input_report_sha256": "34a55df96b15f8ea65989f009d1a1fab70ec2796ad3c254cb36a7dc268c11a43",
+  "input_witness_sha256": "d73f5511ef0d5a0a814ede6e8ec7486db710a486de92a7dcef501d4d1a9047cc",
+  "lambda": 0.5,
+  "margin_lower_display": "[0.01408623958851744842489580781 +/- 2.21e-30]",
+  "margin_lower_endpoint": {
+    "exponent2": -99,
+    "mantissa": "8928215034671395318457364899"
+  },
+  "margin_strictly_positive": true,
+  "monitor": {
+    "peak_sampled_worker_rss_mib": 474.796875,
+    "rss_watchdog_not_hard_limit": true,
+    "samples": 230,
+    "termination_reason": null,
+    "wall_seconds_total": 25.603741582999646,
+    "worker_exit_code": 0
+  },
+  "optimizer_calls": 0,
+  "order": "ABBA",
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "precision_bits": 96,
+  "proof_scope": "FIXED_ABBA_AT_ETA_LAMBDA_HALF_ASSUMING_ESTABLISHED_SU2_CAUSAL_REDUCTION",
+  "python_flint_version": "0.9.0",
+  "qcs01_status": "UNKNOWN",
+  "rhs_enclosure": "[-0.341020904727063636137516203 +/- 7.38e-28]",
+  "rhs_upper_endpoint": {
+    "exponent2": -94,
+    "mantissa": "-6754614915119313305806657421"
+  },
+  "rigorous_certificate": true,
+  "rss_limit_mib": 4096,
+  "schema_version": "QCL-S4-29-FO-ORDER-BALL-CERTIFICATE-1",
+  "sector_checks": [
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -107,
+        "mantissa": "52188880871844225069536855475"
+      },
+      "dimension": 168,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.0003216388109924576811818941457 +/- 1.73e-32]",
+      "spin": 0
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -106,
+        "mantissa": "58604659660612955424354264913"
+      },
+      "dimension": 360,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.0007223582010943820391861364623 +/- 2.58e-32]",
+      "spin": 1
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -104,
+        "mantissa": "22320537586663777644074770303"
+      },
+      "dimension": 300,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.001100487467852200367050781221 +/- 3.11e-31]",
+      "spin": 2
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -103,
+        "mantissa": "15866644818572652243430505333"
+      },
+      "dimension": 140,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.001564571974299937384272782381 +/- 4.31e-31]",
+      "spin": 3
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -103,
+        "mantissa": "45646804682524137471669017353"
+      },
+      "dimension": 36,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.004501122457787838935550804734 +/- 2.62e-31]",
+      "spin": 4
+    },
+    {
+      "congruence_row_margin_endpoint": {
+        "exponent2": -100,
+        "mantissa": "72679148401654816861907071563"
+      },
+      "dimension": 4,
+      "positive_congruence_verified": true,
+      "row_margin_display": "[0.05733373879882167213132995006 +/- 1.93e-30]",
+      "spin": 5
+    }
+  ],
+  "shift_exact_dyadic": {
+    "exponent2": -59,
+    "mantissa": "-2944765672184909"
+  },
+  "status": "ABBA_EXCLUSION_CERTIFIED",
+  "trace": 64,
+  "wall_limit_seconds": 1800,
+  "worker_checkpoint": {
+    "stage": "CERTIFICATE_CHECK_COMPLETED",
+    "status": "ABBA_EXCLUSION_CERTIFIED"
+  },
+  "worker_log": "s430-abba-certificate-96bit.worker.log",
+  "worker_spawned": true
+}

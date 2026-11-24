@@ -1,0 +1,64 @@
+{
+  "eta": 0.5,
+  "fo_feasibility": "UNKNOWN",
+  "fo_order_status": "UNKNOWN",
+  "input_report_sha256": "a24f0ad166a8a0519c75230edac1d6c66d6a9755d02800ff9ceb3d93c617cd92",
+  "input_witness_sha256": "eca558e59b53dbcb4c5783e5366efd9f1d45e387c12646e557e213c0414b5a2d",
+  "lambda": 0.5,
+  "monitor": {
+    "peak_sampled_worker_rss_mib": 45.765625,
+    "rss_watchdog_not_hard_limit": true,
+    "samples": 2,
+    "termination_reason": null,
+    "wall_seconds_total": 0.22659979199670488,
+    "worker_exit_code": 2
+  },
+  "optimizer_calls": 0,
+  "order": "AABB",
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "precision_bits": 96,
+  "qcs01_status": "UNKNOWN",
+  "rigorous_certificate": false,
+  "rss_limit_mib": 4096,
+  "schema_version": "QCL-S4-29-FO-ORDER-BALL-CERTIFICATE-1",
+  "status": "CERTIFICATION_WORKER_FAILED",
+  "wall_limit_seconds": 1800,
+  "worker_checkpoint": {
+    "stage": "NOT_STARTED"
+  },
+  "worker_log": "s429-aabb-certificate-96bit.worker.log",
+  "worker_spawned": true
+}
