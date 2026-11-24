@@ -1,0 +1,30 @@
+{
+  "valid_provenance": true,
+  "numerical_witness_verified": true,
+  "status": "NUMERIC_SEPARATION_CANDIDATE",
+  "seed_dual": {
+    "weighted_spectral_floor": -0.009797308973942667,
+    "rhs_pairing": -0.5881223791203862,
+    "direction_norm": 0.9664572896473003,
+    "raw_dual_margin": -0.03890539521194447,
+    "signed_numeric_lower_bound": -0.040255679820204615,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "best_dual": {
+    "weighted_spectral_floor": -0.009158162173756037,
+    "rhs_pairing": -0.5881223791203862,
+    "direction_norm": 0.9611042118020429,
+    "raw_dual_margin": 0.0019999999999998908,
+    "signed_numeric_lower_bound": 0.0020809397934589717,
+    "numeric_separation_candidate": true,
+    "rigorous_bound": false
+  },
+  "fixed_switch_multiplier_verified": true,
+  "origin_numerically_replayed": true,
+  "verifier_search_calls": 0,
+  "optimization_history_verified": false,
+  "rigorous_certificate": false,
+  "mix_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
