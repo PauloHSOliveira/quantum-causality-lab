@@ -56,3 +56,21 @@ def test_existing_frozen_cert_and_rotation_lifts_when_full_repo_available():
     samples=frozen_unitaries(root)
     assert len(samples)==35
     assert all(np.allclose(u.conj().T@u,np.eye(2),atol=1e-10) for u in samples)
+
+    # The full-checkout lift must reproduce every FROZEN SO(3) rotation,
+    # not merely return some unitary for each one.
+    from qclab.basis import q5_matrix_float
+    from qclab.exact import rotations_icosahedron
+    from qclab.qcs01_fo4_preflight import validated_basis_manifest
+    from qclab.qcs01_su2_covariance import PAULI
+
+    frozen = validated_basis_manifest(root/'evidence/basis-35-manifest.json')
+    rotations = rotations_icosahedron()
+    for index, u in zip(frozen['selection_indices'], samples):
+        original = q5_matrix_float(rotations[index])
+        recovered = np.array([
+            [np.trace(PAULI[i] @ u @ PAULI[j] @ u.conj().T).real / 2
+             for j in range(1,4)]
+            for i in range(1,4)
+        ])
+        assert np.linalg.norm(recovered-original, 'fro') < 1e-10

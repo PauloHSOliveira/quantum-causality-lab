@@ -15,6 +15,28 @@ def test_so3_su2_lift(q):
     assert np.linalg.norm(rotation_from_u(v)-rotation_from_u(u))<1e-10
 
 
+
+@pytest.mark.parametrize('q', [
+    [0, 0, 1, 0],             # Half-turn about Y (exact prior failure).
+    [0, 1, 0, 0],             # Half-turn about X.
+    [0, 0, 0, 1],             # Half-turn about Z.
+    [0, 1, 1, 1],             # Equal diagonals, tie-breaking.
+    [0.001, 0.1, 0.98, 0.1],  # Nearly 180 degrees, Y dominant.
+])
+def test_so3_su2_lift_half_turns_and_y_dominance(q):
+    original = rotation_from_u(su2(q))
+    lifted = rotation_to_su2(original)
+    assert np.linalg.norm(rotation_from_u(lifted)-original, 'fro') < 1e-10
+
+
+def test_so3_su2_lift_deterministic_random_rotations():
+    rng = np.random.default_rng(417)
+    for q in rng.normal(size=(128, 4)):
+        original = rotation_from_u(su2(q))
+        lifted = rotation_to_su2(original)
+        assert np.linalg.norm(rotation_from_u(lifted)-original, 'fro') < 1e-10
+
+
 def test_invalid_rotations_and_orders():
     for r in [np.zeros((3,3)),np.diag([1,1,-1]),np.ones((3,3))]:
         with pytest.raises(ValueError):rotation_to_su2(r)

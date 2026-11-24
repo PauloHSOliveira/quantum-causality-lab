@@ -38,7 +38,9 @@ def rotation_to_su2(rotation):
             w, x, y, z = (r[2,1]-r[1,2])/s, s/4, (r[0,1]+r[1,0])/s, (r[0,2]+r[2,0])/s
         elif i == 1:
             s = 2 * np.sqrt(max(0, 1 - r[0,0] + r[1,1] - r[2,2]))
-            w, x, y, z = (r[1,0]-r[0,1])/s, (r[0,2]+r[2,0])/s, (r[1,2]+r[2,1])/s, s/4
+            # Y-dominant quaternion branch: the scalar uses R[0,2]-R[2,0],
+            # with y=s/4. Preserve U=wI-i(x X+y Y+z Z) convention.
+            w, x, y, z = (r[0,2]-r[2,0])/s, (r[0,1]+r[1,0])/s, s/4, (r[1,2]+r[2,1])/s
         else:
             s = 2 * np.sqrt(max(0, 1 - r[0,0] - r[1,1] + r[2,2]))
             w, x, y, z = (r[1,0]-r[0,1])/s, (r[0,2]+r[2,0])/s, (r[1,2]+r[2,1])/s, s/4

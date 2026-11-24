@@ -1,3 +1,10 @@
+## 0.4.20a2 — SO(3)→SU(2) Y-dominant lift hotfix (2026-11-24)
+
+- Fixed Y-dominant diagonal quaternion reconstruction in Sprint 4.17, preserving U=wI-i(x X+y Y+z Z).
+- Added tests for each 180-degree principal axis, near-180-degree Y-dominant rotations, random rotations, and reconstruction of all 35 frozen icosahedral rotations in the full checkout.
+- Original Mac failures were the q=[.1,.3,.4,.2] and frozen SO(3) basis conversion cases. Independently checked 2,008 rotation reconstruction samples locally (maximum Frobenius error approximately 1.35e-15); complete Mac test suite requires rerun.
+- No QCS-01 feasibility solve or certificate. QCS-01 UNKNOWN.
+
 ## 0.4.20a1 — Six independent QCS-01 FO4 feasibility specifications (2026-11-21)
 
 - Six mathematical FO order systems: Schur-sector PSD, full FO4 causality and 35×35 exact switch equalities; lazy one-pair candidate probe only.

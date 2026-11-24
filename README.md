@@ -1,6 +1,6 @@
 # Quantum Causality Lab — Scientific Core
 
-**Version:** `0.4.20a1` — exact switch equality operator, certified basis gate, six-order FO feasibility specifications (no feasibility solve).
+**Version:** `0.4.20a2` — SO(3)→SU(2) Y-dominant quaternion reconstruction hotfix; six-order FO feasibility UNKNOWN.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
 
