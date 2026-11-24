@@ -232,7 +232,7 @@ The full terminal dimension is 4096. The six orders give 36 PSD blocks and 1,612
 
 A spin path records the successive doubled spins \(p_1=1,p_{k+1}=p_k\pm1\ge0\). Appending a spin defines the standard coupled basis. For a child doubled spin \(q\) and parent doubled spin \(p\), tracing the last spin maps a pair of multiplicity paths to their parent paths with coefficient \((q+1)/(p+1)\) when the parent spins agree. Appending identity has coefficient 1 in those entries. Other parent-spin cross terms vanish by equivariance and irreducible orthogonality.
 
-To see the trace factor, expand the child spin vectors into a parent magnetic basis times the final qubit. By covariance the traced invariant matrix is scalar on the parent irrep. Trace preservation on each multiplicity matrix unit fixes that scalar to the child irrep dimension divided by the parent irrep dimension. Inserting identity restricts to the corresponding child subspaces with coefficient 1 by orthonormality. These statements assume a common phase convention for the coupled bases, as explicitly specified and audited in Appendix A. Tracing the final control as well adds the usual diagonal control-index sum.
+To see the trace factor, expand the child spin vectors into a parent magnetic basis times the final qubit. By covariance the traced invariant matrix is scalar on the parent irrep. For a diagonal multiplicity matrix unit, trace preservation fixes the scalar to the child irrep dimension divided by the parent irrep dimension. For an off-diagonal multiplicity matrix unit with the same parent spin, the tensor-product coupling coefficients are independent of the earlier path, so the scalar is identical to the diagonal case. Inserting identity restricts to the corresponding child subspaces with coefficient 1 by orthonormality. These statements assume a common phase convention for the coupled bases, as explicitly specified and audited in Appendix A. Tracing the final control as well adds the usual diagonal control-index sum.
 
 ### 4.6 Finite necessary constraints
 
@@ -523,7 +523,7 @@ The complete research archive is available in [quantum-causality-lab](https://gi
 
 [8] F. Johansson, “Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,” IEEE Transactions on Computers **66**, 1281–1292 (2017). https://doi.org/10.1109/TC.2017.2690633. FLINT documentation: https://flintlib.org/.
 
-[9] “Comparing the quantum switch and its simulations with energetically constrained operations,” Phys. Rev. Research **5**, 023111 (2023). https://doi.org/10.1103/PhysRevResearch.5.023111. Full author metadata to be checked during bibliography review.
+[9] M. Fellous-Asiani, R. Mothe, L. Bresque, H. Dourdent, P. A. Camati, A. A. Abbott, A. Auffèves, and C. Branciard, “Comparing the quantum switch and its simulations with energetically constrained operations,” Phys. Rev. Research **5**, 023111 (2023). https://doi.org/10.1103/PhysRevResearch.5.023111.
 
 ## Appendix A. Exact rotation and basis specification
 
