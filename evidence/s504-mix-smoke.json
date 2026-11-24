@@ -1,0 +1,418 @@
+{
+  "best_dual": {
+    "weighted_spectral_floor": -0.02210266043395053,
+    "rhs_pairing": -0.5036519312463508,
+    "direction_norm": 1.6480570948222362,
+    "raw_dual_margin": -0.9109183365264832,
+    "signed_numeric_lower_bound": -0.5527225600304444,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "initial": {
+    "residual_norm": 4.334921807472049,
+    "objective_weighted_residual_norm": 1.5326263029884655,
+    "causal_norm": 1.602468905319637e-17,
+    "switch_norm": 4.334921807472049,
+    "causal_stage_residuals": {
+      "AABB": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ABAB": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ABBA": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BAAB": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BABA": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BBAA": [
+        0.0,
+        6.542051911182398e-18,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "max_causal_residual": 6.542051911182398e-18,
+    "max_switch_frobenius_residual": 1.9411927175493608,
+    "pairs_checked": 8
+  },
+  "final": {
+    "residual_norm": 1.732903320381459,
+    "objective_weighted_residual_norm": 0.7310193010266786,
+    "causal_norm": 0.4263063670311671,
+    "switch_norm": 1.6796478199961362,
+    "causal_stage_residuals": {
+      "AABB": [
+        0.027781043070222968,
+        0.02631941450099612,
+        0.12229310992100878,
+        0.07750633225476622,
+        0.09855999679654219
+      ],
+      "ABAB": [
+        0.01771378967759433,
+        0.005764541339801596,
+        0.028105591891467406,
+        0.11065010551434606,
+        0.08776458441072102
+      ],
+      "ABBA": [
+        0.0032650674205714296,
+        0.020633405143325276,
+        0.03499602596801433,
+        0.11823199971878795,
+        0.1355022860139814
+      ],
+      "BAAB": [
+        0.005135229606844881,
+        0.022092859838553813,
+        0.03476784998000266,
+        0.11047238735645976,
+        0.11730657771867985
+      ],
+      "BABA": [
+        0.0028184744778087466,
+        0.01955155677932787,
+        0.042703955279344466,
+        0.10612271702459719,
+        0.12634440487115733
+      ],
+      "BBAA": [
+        0.03447402148404163,
+        0.029969439806482315,
+        0.09632458071890904,
+        0.07204868839666961,
+        0.1443219561539594
+      ]
+    },
+    "max_causal_residual": 0.1443219561539594,
+    "max_switch_frobenius_residual": 0.743822139991493,
+    "pairs_checked": 8
+  },
+  "primal_trace_audit": {
+    "trace": 64.00000000000001,
+    "branch_weights": {
+      "AABB": 0.129157779012209,
+      "ABAB": 0.11022094014774851,
+      "ABBA": 0.21279597728024635,
+      "BAAB": 0.1508577927017126,
+      "BABA": 0.20791448310445731,
+      "BBAA": 0.1890530277536265
+    },
+    "min_eigenvalue": -2.347783048480441e-15,
+    "hermiticity_error": 0.0,
+    "valid_numeric": true,
+    "rigorous_certificate": false
+  },
+  "history": [
+    {
+      "outer_iteration": 1,
+      "inner_steps": 50,
+      "total_inner_steps": 50,
+      "rho": 1.0,
+      "rho_next": 1.0,
+      "residual_norm": 2.0573322625956845,
+      "objective_weighted_residual_norm": 0.9156381652185209,
+      "causal_norm": 0.5945622589195754,
+      "switch_norm": 1.9695460794268131,
+      "causal_stage_residuals": {
+        "AABB": [
+          0.0013865284107675397,
+          0.023387456104446848,
+          0.20028361274764037,
+          0.09156649432549124,
+          0.11456579274421227
+        ],
+        "ABAB": [
+          0.0022003983926367713,
+          0.0185596106005144,
+          0.02438697781037621,
+          0.15126291305743625,
+          0.1185577646339384
+        ],
+        "ABBA": [
+          0.00046516808729061014,
+          0.022227036887626152,
+          0.044213629614645034,
+          0.20616934411465832,
+          0.17362620372553356
+        ],
+        "BAAB": [
+          0.019156980315538474,
+          0.015779902079988292,
+          0.047258253621807286,
+          0.1714439826511524,
+          0.15878809828147564
+        ],
+        "BABA": [
+          0.024851139467169225,
+          0.018337812764862668,
+          0.05308058415762458,
+          0.1204705164266231,
+          0.18109884568548235
+        ],
+        "BBAA": [
+          0.01922594564952462,
+          0.008177668804278311,
+          0.1257925242865041,
+          0.11721323038347738,
+          0.19953477934387567
+        ]
+      },
+      "max_causal_residual": 0.20616934411465832,
+      "max_switch_frobenius_residual": 0.8237248383753702,
+      "pairs_checked": 8,
+      "augmented_objective": 0.41919662480236974,
+      "inner_fw_gap": 1.3709122987465514,
+      "signed_numeric_lower_bound": -0.8275122980500654,
+      "best_signed_numeric_lower_bound": -0.8275122980500654,
+      "best_raw_dual_margin": -0.5325190491418119,
+      "wall_seconds": 15.09053899999708
+    },
+    {
+      "outer_iteration": 2,
+      "inner_steps": 50,
+      "total_inner_steps": 100,
+      "rho": 1.0,
+      "rho_next": 2.0,
+      "residual_norm": 1.7684351742018145,
+      "objective_weighted_residual_norm": 0.7944132480745185,
+      "causal_norm": 0.5239106118381335,
+      "switch_norm": 1.6890472569343922,
+      "causal_stage_residuals": {
+        "AABB": [
+          0.013665547958527013,
+          0.021550035311924013,
+          0.15444648919523268,
+          0.10130871772165818,
+          0.12462445828317292
+        ],
+        "ABAB": [
+          0.009767860348418035,
+          0.008811788864914568,
+          0.039659732285004086,
+          0.141135576440513,
+          0.10696007310132694
+        ],
+        "ABBA": [
+          0.04109991768570034,
+          0.02944570497425721,
+          0.044112008942705005,
+          0.16058747671257423,
+          0.15954341989629423
+        ],
+        "BAAB": [
+          0.01089934337384501,
+          0.019715496934686886,
+          0.04454242753564368,
+          0.13857995597635536,
+          0.14326746989526584
+        ],
+        "BABA": [
+          0.003048873491278371,
+          0.013502476663624518,
+          0.04989952667836103,
+          0.11984269890721146,
+          0.1594052112140946
+        ],
+        "BBAA": [
+          0.06294547089482713,
+          0.027107839244997302,
+          0.09807764896394693,
+          0.10186279262566954,
+          0.16113639435265173
+        ]
+      },
+      "max_causal_residual": 0.16113639435265173,
+      "max_switch_frobenius_residual": 0.7432151894982155,
+      "pairs_checked": 8,
+      "augmented_objective": 0.47513496848620396,
+      "inner_fw_gap": 1.3726565136348179,
+      "signed_numeric_lower_bound": -0.5843937752252466,
+      "best_signed_numeric_lower_bound": -0.5740664372024137,
+      "best_raw_dual_margin": -0.5806226218328232,
+      "wall_seconds": 30.01748295899597
+    },
+    {
+      "outer_iteration": 3,
+      "inner_steps": 50,
+      "total_inner_steps": 150,
+      "rho": 2.0,
+      "rho_next": 4.0,
+      "residual_norm": 1.732903320381459,
+      "objective_weighted_residual_norm": 0.7310193010266786,
+      "causal_norm": 0.4263063670311671,
+      "switch_norm": 1.6796478199961362,
+      "causal_stage_residuals": {
+        "AABB": [
+          0.027781043070222968,
+          0.02631941450099612,
+          0.12229310992100878,
+          0.07750633225476622,
+          0.09855999679654219
+        ],
+        "ABAB": [
+          0.01771378967759433,
+          0.005764541339801596,
+          0.028105591891467406,
+          0.11065010551434606,
+          0.08776458441072102
+        ],
+        "ABBA": [
+          0.0032650674205714296,
+          0.020633405143325276,
+          0.03499602596801433,
+          0.11823199971878795,
+          0.1355022860139814
+        ],
+        "BAAB": [
+          0.005135229606844881,
+          0.022092859838553813,
+          0.03476784998000266,
+          0.11047238735645976,
+          0.11730657771867985
+        ],
+        "BABA": [
+          0.0028184744778087466,
+          0.01955155677932787,
+          0.042703955279344466,
+          0.10612271702459719,
+          0.12634440487115733
+        ],
+        "BBAA": [
+          0.03447402148404163,
+          0.029969439806482315,
+          0.09632458071890904,
+          0.07204868839666961,
+          0.1443219561539594
+        ]
+      },
+      "max_causal_residual": 0.1443219561539594,
+      "max_switch_frobenius_residual": 0.743822139991493,
+      "pairs_checked": 8,
+      "augmented_objective": 0.60213426178346,
+      "inner_fw_gap": 1.870463295565566,
+      "signed_numeric_lower_bound": -0.5545374691975784,
+      "best_signed_numeric_lower_bound": -0.5527225600304444,
+      "best_raw_dual_margin": -0.9109183365264832,
+      "wall_seconds": 44.99527487500745
+    }
+  ],
+  "inner_steps_completed": 150,
+  "outer_iterations_completed": 3,
+  "wall_seconds": 45.137989209004445,
+  "soft_deadline_reached": false,
+  "schema_version": "QCL-S5-04-MIX-AUGMENTED-1",
+  "order_types": [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "BAAB",
+    "BABA",
+    "BBAA"
+  ],
+  "eta": 0.5,
+  "lambda": 0.5,
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "config": {
+    "pair_count": 8,
+    "cache_limit_mib": 384,
+    "outer": 3,
+    "inner": 50,
+    "rho": 1.0,
+    "rho_max": 100.0,
+    "growth": 2.0,
+    "progress_ratio": 0.75,
+    "max_seconds": 180.0
+  },
+  "source_sha256": {
+    "src/qclab/qcs01_fo4_dual_search.py": "0620fcc7054ecc0da30252dbbbc635c21ddae2a528185ac2b91b6118ebca7873",
+    "src/qclab/qcs01_fo4_orbit_system.py": "d3565deb8fefc43800936245ec5dec3764518e519cd32ee09ab1b9afb55869d2",
+    "src/qclab/qcs01_fo4_pair_operator.py": "28719a0b7c44a7dad7523e07b1aa1c1edbf0e8fadd0ae75adf105af9e228e9a4",
+    "src/qclab/qcs01_su2_fo4_causal.py": "a736bd77405e061ad59b2d8955ef508ee417a9d3c8b484dac66ea81c6328d5d6",
+    "src/qclab/qcs01_su2_reduced.py": "86f5e0ccd74d79b57bbeb5f5173c8966878b834cf92eaadee019198099f666c1",
+    "src/qclab/qcs01_su2_covariance.py": "7f91ad735ea6f0408f510f9f061eda331f61765c642953832a71e245f199e16e",
+    "src/qclab/qcs01_switch_fo4.py": "9ee9fb1102eec59d065b8441af1bc25b059a142a421b702ba1e4e1b4ce2f4072",
+    "src/qclab/qcs01_universal_switch_basis.py": "2601ebaf089c0f8f5781e4b3d471954afd1f3aff36b5c9af5463c478071f9249",
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "src/qclab/basis.py": "fdc80ad6d756eee4f3088d671b4fb39a67cb1e1183a62c9f194c7ae705fd5ea8",
+    "src/qclab/qcs01_fo4_fw.py": "f2bd7343176992b41d81cb5b85525263418981e437fdadeb4c32600f4b6e7d00",
+    "scripts/run_qcs01_fo4_fw.py": "faeb38e0119ea8cb71aa061ff2cddea2996113401903059a12094a730a304783",
+    "scripts/verify_qcs01_fo4_fw.py": "71e349e6c0b58dea61b9b4e7dcc6fb7e68781cc748824c99c05accff337695c7",
+    "src/qclab/qcs01_fo4_augmented.py": "1b98c66ddaaed23d36e34dd64b4c38c8e7d5afa71e6ac5bc40dd93877e70704a",
+    "scripts/run_qcs01_fo4_augmented.py": "25a3a75c27bae783258573bbadc1091e48d0944b83f0a3f0335ea84f3beeb707",
+    "scripts/verify_qcs01_fo4_augmented.py": "22120a0ebe7e16a4c2703a21758ecb99b6eb0c3bd9c86d34c4ddde6160f8e621",
+    "src/qclab/qcs01_mix_cone.py": "05d7ad24602f2522ef52a2c02b26bf1767eb56ed42ee268fda7f0a0fbab29967",
+    "src/qclab/qcs01_mix_operator.py": "381d18ae95b1c33064ff08fbcf2191e4bb5e03f4e853edff87192deadd2cb06f",
+    "src/qclab/qcs01_mix_augmented.py": "ab308c87671e86ba8536c3e2ec288866dab7df80be03e0fba455549c65e85c42",
+    "scripts/run_qcs01_mix_augmented.py": "bd0464b3c01ac3621a7dbee10a3370a08af6eb2d74533138f8b3300995fccc5b",
+    "src/qclab/qcs01_fo4_preflight.py": "7ead1cf70bf9002e2214369c657df72a58e58842e968deb6bc064d32f871213c",
+    "evidence/basis-35-manifest.json": "d7e972bf202034029781bd462f12cacac687ee1137d4ceeccba611ce534aae92"
+  },
+  "kernel_cache_bytes": 206389248,
+  "witness_file": "s504-mix-smoke.mix.npz",
+  "witness_sha256": "69d650de50206c4ce48803c05c571ff96a276c212b3214898cfcb6e45f7888d8",
+  "status": "NO_POSITIVE_MARGIN_FOUND",
+  "rigorous_certificate": false,
+  "mix_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN",
+  "pairing_convention": "UNSCALED_REAL_FROBENIUS_TWICE_SPIN_KEYS"
+}
