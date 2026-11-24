@@ -1,0 +1,59 @@
+{
+  "schema_version": "QCL-S5-06-MIX-ARCHIVE-AUDIT-1",
+  "status": "MIX_ARCHIVE_AUDIT_PASS",
+  "base_commit": "3b24faf849db1c4a59b440c10cf586214ccf7959",
+  "artifact_sha256": {
+    "s504-mix-intensive.json": "53121a1ad81e2d6cd8ec2971c8d5decfc3ba89c8545f13e58a49de9a2789d788",
+    "s504-mix-intensive.mix.npz": "0512f1f85093b1b6979ae7131459f3b54462ca9d2fbe92298109126a6c512c7f",
+    "s542-mix-continuation.json": "b79b9ffb8272fae0b78bb82484bd7391d64230853ceecd01063fc7b370050b6b",
+    "s542-mix-continuation.mix.npz": "9ef6ad4cb473e9a392052fd26bf4cb5a675e00a1f1189142f7dd7f37556b96c0",
+    "s543-mix-dual-polish.json": "eb16401e8579ce2429f9d19e94a0b003ea6ab9e4eac87821e0195cadf8297553",
+    "s543-mix-dual-polish.dual.npz": "20e2d964d1f08488cfcca7a0d198526196ffdbc2352a2215fdd939f40a4af3b6",
+    "s543-mix-dual-polish-replay.json": "8d187397c3777f6cc9f482bec21c6bc83c677f54ca352a2e1c482b066b5bc687",
+    "s505-mix-certificate-96bit.json": "00ed4b9bd7787e488bb52de7c88914ccd16a8c2c27213971663a658cb8a75fc6",
+    "s505-mix-certificate-160bit.json": "e090f10380c55b8c446bd84dd565b4ff433f845ce2cdf7a35671a4b63dd94398",
+    "s505-mix-certification-tests.xml": "1d857e4b491209e430f5427b4950f65659e95015a6bbd4ba3424e5f9a5f020be",
+    "s506-consolidated-tests-retry.xml": "db72c119851c0ee78dcb53da129a0f6589d3db1c351f8795560a6e751593f88f"
+  },
+  "certificates": [
+    {
+      "precision_bits": 96,
+      "exact_conservative_lower": "79228162514247366034649101/79228162514264337593543950336",
+      "strict_threshold": "999/1000000",
+      "minimum_reported_sector_endpoint": "2535301200384412728829951797/162259276829213363391578010288128",
+      "computed_equals_recorded": true,
+      "positive_sector_checks": 36
+    },
+    {
+      "precision_bits": 160,
+      "exact_conservative_lower": "1461501637330589848200220499985816748644774923/1461501637330902918203684832716283019655932542976",
+      "strict_threshold": "999/1000000",
+      "minimum_reported_sector_endpoint": "748288838292158046261974290593490399238228231067/47890485652059026823698344598447161988085597568237568",
+      "computed_equals_recorded": true,
+      "positive_sector_checks": 36
+    }
+  ],
+  "certificate_count": 2,
+  "positive_sector_endpoint_checks": 72,
+  "common_shift": "-1322082063913725/144115188075855872",
+  "certification_tests": {
+    "tests": 10,
+    "passed": 10,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "consolidated_tests": {
+    "tests": 739,
+    "passed": 736,
+    "skipped": 3,
+    "failures": 0,
+    "errors": 0
+  },
+  "mix_feasibility": "EXCLUDED_CONDITIONAL_ON_ESTABLISHED_REDUCTION_AND_CERTIFICATES",
+  "interval_reconstruction_replayed": false,
+  "independent_reduction_audit_completed": false,
+  "optimization_history_verified": false,
+  "qc_cc_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
