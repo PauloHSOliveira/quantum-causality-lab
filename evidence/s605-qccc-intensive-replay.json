@@ -1,0 +1,66 @@
+{
+  "valid_provenance": true,
+  "numerical_witness_verified": true,
+  "status": "NO_POSITIVE_MARGIN_FOUND",
+  "best_dual": {
+    "weighted_spectral_floor": -0.0072066829630912585,
+    "rhs_pairing": -0.3957545684989407,
+    "causal_rhs_pairing": -3.3306690738754696e-16,
+    "switch_rhs_pairing": -0.39575456849894036,
+    "direction_norm": 0.7295682809739485,
+    "raw_dual_margin": -0.06547314113889985,
+    "signed_numeric_lower_bound": -0.08974230767200496,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "final": {
+    "residual_norm": 1.338387217622703,
+    "objective_weighted_residual_norm": 0.4734000987644643,
+    "causal_norm": 0.015027991909368868,
+    "switch_norm": 1.3383028445591127,
+    "causal_history_residuals": {
+      "": 5.188357967719372e-05,
+      "A": 0.00015470759622186514,
+      "B": 0.0004401976190161077,
+      "AA": 0.0008018141643218235,
+      "AB": 0.0007765416991831754,
+      "BA": 0.0010520462939942194,
+      "BB": 0.0006666063213688572,
+      "AAB": 0.001916434579524909,
+      "ABA": 0.0022042875692071633,
+      "ABB": 0.0024173686890739017,
+      "BAA": 0.002528397906125201,
+      "BAB": 0.0022336367178813752,
+      "BBA": 0.002245383382750716,
+      "AABB": 0.005690054336491448,
+      "ABAB": 0.005433820613779103,
+      "ABBA": 0.00566947550216279,
+      "BAAB": 0.005721054689836997,
+      "BABA": 0.005603991939515751,
+      "BBAA": 0.0058174591030113075
+    },
+    "max_causal_residual": 0.0058174591030113075,
+    "max_switch_frobenius_residual": 0.6044461674258762,
+    "pairs_checked": 8
+  },
+  "primal_trace_audit": {
+    "trace": 64.00000000000001,
+    "branch_weights": {
+      "AABB": 0.15109304469285623,
+      "ABAB": 0.1735711444297614,
+      "ABBA": 0.1731029364617131,
+      "BAAB": 0.163677518324456,
+      "BABA": 0.1762943388994965,
+      "BBAA": 0.16226101719171698
+    },
+    "min_eigenvalue": -4.4055703176810947e-17,
+    "hermiticity_error": 0.0,
+    "valid_numeric": true,
+    "rigorous_certificate": false
+  },
+  "verifier_search_calls": 0,
+  "optimization_history_verified": false,
+  "rigorous_certificate": false,
+  "qc_cc_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
