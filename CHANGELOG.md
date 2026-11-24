@@ -1,3 +1,10 @@
+## 0.4.24a1 — Augmented Lagrangian for FO4 causal equalities (2026-11-24)
+
+- S4.23 Mac: 22 tests passed, three verified 100-step runs showed a causal/switch tradeoff; no positive margin.
+- Implemented full causal multiplier updates, adaptive penalty, exact quadratic inner Frank–Wolfe line search, and unweighted residual diagnostics.
+- Optional verified S4.23 warm start; SHA-bound initial/final iterates and best numerical dual direction with no-search verification.
+- Seven new tests added; full checkout integration and actual optimization pending on Mac. Inexact inner solves and floating-point bounds remain heuristic. QCS-01 UNKNOWN.
+
 ## 0.4.23a1 — Trace-slice Frank–Wolfe residual search (2026-11-24)
 
 - S4.22 Mac: 16 regression tests passed; 1,600-iteration intensive scalar-cut search concluded in 70.16 s with no positive margin.

@@ -1,3 +1,7 @@
+## Sprint 4.24 — Augmented Lagrangian for causal constraints (2026-11-24)
+
+S4.23 passed 22 Mac tests and three numerically verified 100-step experiments, with no exact witness or separation. S4.24 adds adaptive causal multipliers and penalties, inner FW, verified warm starts, raw residual diagnostics and separate numerical replay. First controlled comparison: eight pairs, up to 100 inner steps. New tests and runtime validation pending. No rigorous certificate. See [Sprint 4.24](SPRINT-4.24-AUGMENTED-LAGRANGIAN.md).
+
 ## Sprint 4.23 — Matrix-free trace-slice residual minimization (2026-11-24)
 
 S4.22 intensive search completed with zero best margin. S4.23 now provides a separate numerical Frank–Wolfe algorithm using all matrix equations for each selected orbit. Candidate PSD trace normalization is maintained, while causal and switch equations enter the residual objective. Signed dual estimates and primal residuals are retained. No conic solver or rigorous bound. Mac tests pending. See [Sprint 4.23](SPRINT-4.23-TRACE-SLICE-FW.md).

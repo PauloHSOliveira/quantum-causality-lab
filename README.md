@@ -1,8 +1,14 @@
 # Quantum Causality Lab — Scientific Core
 
-**Version:** `0.4.23a1` — cached orbit equations and trace-slice Frank–Wolfe residual search.
+**Version:** `0.4.24a1` — augmented Lagrangian with adaptive causal multipliers and trace-slice Frank–Wolfe.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
+
+## Research status — Sprint 4.24 (2026-11-24)
+
+S4.23 Mac: 22 tests passed. Three 100-step ABAB eight-pair experiments, eta=lambda=1/2, produced max (switch, causal) residuals (0.204904, 2.872396), (0.738106, 0.279319), and (0.341286, 1.648172). No separation or causal witness for the target.
+
+S4.24 adds an augmented-Lagrangian method for the causal equalities with inner Frank–Wolfe on the PSD weighted-trace slice, adaptive rho, numerical separation estimates, verified S4.23 warm starts, and independent replay of initial/final iterates and best dual direction. The controlled first experiment uses eight pairs, five outer rounds, and 20 inner steps per round. New tests and execution remain pending on the Mac. [Sprint 4.24](docs/SPRINT-4.24-AUGMENTED-LAGRANGIAN.md). QCS-01 UNKNOWN.
 
 ## Research status — Sprint 4.23 (2026-11-24)
 
