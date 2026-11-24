@@ -35,7 +35,8 @@ def ladder_columns(n):
 
     For the low-spin branch, annihilation by J_+ fixes the relative
     coefficient of |parent-high, down> and J_-|parent-high, up>.
-    The positive down coefficient fixes the phase convention.
+    The negative parent-high/down coefficient fixes the archived phase.
+    The parent-lowered/up coefficient is positive.
     All other weights are obtained by normalized total lowering.
     """
     inventory=path_inventory(n)
@@ -47,9 +48,9 @@ def ladder_columns(n):
             next_high[p+(old+1,)]={2*i:x for i,x in v.items()}
             if old:
                 c=(arb(old)/(old+1)).sqrt()
-                w={2*i+1:c*x for i,x in v.items()}
+                w={2*i+1:-c*x for i,x in v.items()}
                 for i,x in lower(v,k-1).items():
-                    w[2*i]=-c*x/old
+                    w[2*i]=c*x/old
                 next_high[p+(old-1,)]=w
         highest=next_high
     result={}
