@@ -39,7 +39,10 @@ def compare_column(a,b,dimension):
     require(all(type(i) is int and 0<=i<dimension for i in set(a)|set(b)),
             "Invalid row index")
     for i in set(a)|set(b):
-        compare_scalar(a.get(i,arb(0)),b.get(i,arb(0)))
+        x,y=a.get(i,arb(0)),b.get(i,arb(0))
+        try:compare_scalar(x,y)
+        except ValueError as e:
+            raise ValueError(f"{e}; row={i}; reference={x}; archived={y}") from e
     return len(set(a)|set(b))
 
 
@@ -51,9 +54,15 @@ def audit_size(n):
     require(set(cols)==expected and len(cols)==2**n,"Incomplete basis")
     supported=0;physical_supported=0
     for (p,m),col in cols.items():
-        supported+=compare_column(col,_cg_path_column(p,m),2**n)
-        physical_supported+=compare_column(physical_column_reference(col,n),
-                                           physical_column(p,m),2**n)
+        try:
+            supported+=compare_column(col,_cg_path_column(p,m),2**n)
+        except ValueError as e:
+            raise ValueError(f"Standard basis n={n}, path={p}, twice_m={m}: {e}") from e
+        try:
+            physical_supported+=compare_column(physical_column_reference(col,n),
+                                               physical_column(p,m),2**n)
+        except ValueError as e:
+            raise ValueError(f"Physical basis n={n}, path={p}, twice_m={m}: {e}") from e
         compare_scalar(sum((v*v for v in col.values()),arb(0)),arb(1))
     return {"spins":n,"columns":len(cols),"coupling_paths":sum(map(len,inventory.values())),
             "standard_coordinates_checked":4**n,"physical_coordinates_checked":4**n,
