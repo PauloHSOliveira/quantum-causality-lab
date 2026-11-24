@@ -1,8 +1,14 @@
 # Quantum Causality Lab — Scientific Core
 
-**Version:** `0.4.21a2` — exact A5 orbit compression, streamed FO4 equality oracle, guarded scalar-cut conic assembly.
+**Version:** `0.4.22a1` — bounded adaptive equality cuts and numerical spectral dual separation search.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
+
+## Research status — Sprint 4.22 (2026-11-24)
+
+Sprint 4.21 Mac validation: 8/8 tests passed. ABAB one-cut relaxation canonicalized with SCS without solving: A shape 581193×268736, 898116 nonzeros, sampled peak 659.59 MiB, total 50.42 s. No full switch SDP or feasibility result.
+
+Sprint 4.22 implements bounded adaptive necessary scalar cuts and projected subgradient ascent on the trace-normalized spectral dual margin. The largest spectral block is 360×360; no full equality matrix or conic solve. A positive numerical margin is only a candidate requiring rigorous coefficient/eigenvalue bounds; a nonpositive margin does not establish feasibility. JSON and SHA-bound NPZ multipliers support a separate no-optimizer recomputation. New tests pending on the Mac. [Sprint 4.22](docs/SPRINT-4.22-ADAPTIVE-DUAL-SEARCH.md). QCS-01 UNKNOWN.
 
 ## Research status — Sprint 4.21
 

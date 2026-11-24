@@ -1,3 +1,10 @@
+## 0.4.22a1 — Adaptive scalar cuts and trace-normalized spectral dual search (2026-11-24)
+
+- S4.21 Mac validation: eight tests passed; one-cut ABAB relaxation canonicalized without solve (581193×268736, 898116 nonzeros, sampled peak 659.59 MiB, 50.42 s).
+- Adaptive residual-direction scalar cuts, projected subgradient search on a weighted-trace PSD spectral margin, bounded iteration/scan counts and soft time limit; no conic solver.
+- SHA-bound dual multipliers with independent numerical margin recomputation; rigorous certificate explicitly false even if the numerical margin is positive.
+- Eight new tests added; full integration and experiment pending on Mac. FO/MIX/QC-CC and QCS-01 UNKNOWN.
+
 ## 0.4.21a2 — Orbit-system test import hotfix (2026-11-24)
 
 - Corrected the regression suite's causal-module import to qclab.qcs01_su2_fo4_causal. No production operator or mathematical constraint changed.
