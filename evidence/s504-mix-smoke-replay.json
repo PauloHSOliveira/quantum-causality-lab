@@ -1,0 +1,87 @@
+{
+  "valid_provenance": true,
+  "numerical_witness_verified": true,
+  "status": "NO_POSITIVE_MARGIN_FOUND",
+  "best_dual": {
+    "weighted_spectral_floor": -0.02210266043395053,
+    "rhs_pairing": -0.5036519312463508,
+    "direction_norm": 1.6480570948222362,
+    "raw_dual_margin": -0.9109183365264832,
+    "signed_numeric_lower_bound": -0.5527225600304444,
+    "numeric_separation_candidate": false,
+    "rigorous_bound": false
+  },
+  "final": {
+    "residual_norm": 1.732903320381459,
+    "objective_weighted_residual_norm": 0.7310193010266786,
+    "causal_norm": 0.4263063670311671,
+    "switch_norm": 1.6796478199961362,
+    "causal_stage_residuals": {
+      "AABB": [
+        0.027781043070222968,
+        0.02631941450099612,
+        0.12229310992100878,
+        0.07750633225476622,
+        0.09855999679654219
+      ],
+      "ABAB": [
+        0.01771378967759433,
+        0.005764541339801596,
+        0.028105591891467406,
+        0.11065010551434606,
+        0.08776458441072102
+      ],
+      "ABBA": [
+        0.0032650674205714296,
+        0.020633405143325276,
+        0.03499602596801433,
+        0.11823199971878795,
+        0.1355022860139814
+      ],
+      "BAAB": [
+        0.005135229606844881,
+        0.022092859838553813,
+        0.03476784998000266,
+        0.11047238735645976,
+        0.11730657771867985
+      ],
+      "BABA": [
+        0.0028184744778087466,
+        0.01955155677932787,
+        0.042703955279344466,
+        0.10612271702459719,
+        0.12634440487115733
+      ],
+      "BBAA": [
+        0.03447402148404163,
+        0.029969439806482315,
+        0.09632458071890904,
+        0.07204868839666961,
+        0.1443219561539594
+      ]
+    },
+    "max_causal_residual": 0.1443219561539594,
+    "max_switch_frobenius_residual": 0.743822139991493,
+    "pairs_checked": 8
+  },
+  "primal_trace_audit": {
+    "trace": 64.00000000000001,
+    "branch_weights": {
+      "AABB": 0.129157779012209,
+      "ABAB": 0.11022094014774851,
+      "ABBA": 0.21279597728024635,
+      "BAAB": 0.1508577927017126,
+      "BABA": 0.20791448310445731,
+      "BBAA": 0.1890530277536265
+    },
+    "min_eigenvalue": -2.347783048480441e-15,
+    "hermiticity_error": 0.0,
+    "valid_numeric": true,
+    "rigorous_certificate": false
+  },
+  "verifier_search_calls": 0,
+  "optimization_history_verified": false,
+  "rigorous_certificate": false,
+  "mix_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN"
+}
