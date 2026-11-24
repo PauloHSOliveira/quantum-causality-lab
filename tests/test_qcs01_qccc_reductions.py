@@ -69,10 +69,12 @@ def test_labelled_full_tree_and_canonical_extensions():
             ch=canonical(h)
             assert ch in lev
             if k<4:
-                assert {canonical(g) for g in types[k+1] if g[:-1]==h} <= set(levels[k+1])
-                for g in levels[k+1]:
-                    if g[:-1]==ch and g==canonical(word(g)):
-                        assert word(g)[:-1]==h
+                expected={canonical(g) for g in types[k+1] if g[:-1]==h}
+                actual={g for g in levels[k+1] if g[:-1]==ch and g==canonical(word(g))}
+                assert actual==expected
+        for h in lev:
+            if h!=canonical(word(h)) and k<4:
+                assert all(g!=canonical(word(g)) for g in levels[k+1] if g[:-1]==h)
 
 
 @pytest.mark.parametrize("a,b",[(2,0),(1,1),(2,1)])
@@ -206,3 +208,13 @@ def test_full_reduced_labelled_aggregation():
     for h in expected:
         for j in expected[h]:
             np.testing.assert_allclose(actual[h][j],expected[h][j],rtol=1e-11,atol=1e-9)
+
+
+def test_half_noise_switch_covariance():
+    from qclab.qcs01_su2_covariance import switch_choi
+    rng=np.random.default_rng(636)
+    u,a,b=(rotation(rng) for _ in range(3))
+    ext=np.kron(np.kron(np.eye(2),u.conj()),np.kron(np.eye(2),u))
+    want=ext@switch_choi(a,b,.5,.5)@ext.conj().T
+    got=switch_choi(u@a@u.conj().T,u@b@u.conj().T,.5,.5)
+    np.testing.assert_allclose(got,want,rtol=1e-11,atol=1e-12)
