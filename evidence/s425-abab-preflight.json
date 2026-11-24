@@ -1,0 +1,52 @@
+{
+  "eta": 0.5,
+  "fo_feasibility": "UNKNOWN",
+  "fo_order_status": "UNKNOWN",
+  "input_report_sha256": "d83a65f33c24d041733565b39dbc4245160fa5f808d5816edc97408850caea6a",
+  "input_witness_sha256": "b4befe515aed6b1edfbb836b72f03e88de9079b8ecfc9bd0fbb4930f272ef4b0",
+  "lambda": 0.5,
+  "optimizer_calls": 0,
+  "order": "ABAB",
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "precision_bits": 96,
+  "qcs01_status": "UNKNOWN",
+  "rigorous_certificate": false,
+  "rss_limit_mib": 4096,
+  "schema_version": "QCL-S4-25-ABAB-BALL-CERTIFICATE-1",
+  "status": "PREFLIGHT_NO_CERTIFICATION",
+  "wall_limit_seconds": 1800,
+  "worker_spawned": false
+}
