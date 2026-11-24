@@ -63,7 +63,7 @@ RAM at preflight. The watchdog is not a hard OS memory cap.
 ## 3. Check archive and regressions
 
 ```bash
-python scripts/audit_s607_qccc_evidence.py --help
+python scripts/audit_s607_qccc_evidence.py
 python -m pytest \
   tests/test_audit_s701_qccc_leaf_paths.py \
   tests/test_audit_s702a_qccc_schur_basis.py \
@@ -127,6 +127,9 @@ bitwise-identical replay output.
 ## 6. Reproduce component audits and rational error bound
 
 ```bash
+python scripts/audit_s701_qccc_leaf_paths.py \
+  --precision-bits 96 --output replay/leaf-paths.json
+
 python scripts/audit_s702a_qccc_schur_basis.py \
   --precision-bits 96 --max-spins 10 \
   --output replay/schur.json
@@ -146,9 +149,10 @@ python scripts/audit_s704_qccc_error_bound.py \
   --output replay/error-bound.json
 ```
 
-The component audit runners above do not have the hard resource
+The component audit runners above do not have the sampled resource
 guard of the certificate runners. Run the smoke check before the
 full link audit. Expected complete statuses:
+QCCC_LEAF_PATH_AUDIT_PASS,
 QCCC_SCHUR_BASIS_AUDIT_PASS,
 QCCC_CAUSAL_COEFFICIENT_AUDIT_PASS,
 QCCC_QUANTUM_LINK_AUDIT_PASS,
