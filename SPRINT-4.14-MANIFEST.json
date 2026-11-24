@@ -1,0 +1,67 @@
+{
+  "conic_solver_executed": false,
+  "files": {
+    "docs/SPRINT-4-FO4-NONTRIVIAL-OBJECTIVE-AND-GUARDED-CANONICALIZATION.md": {
+      "sha256": "ed77d4ae11de5a6f964cf0692441940cb2a0507c83a064b55405bd8e58469821",
+      "size_bytes": 7619
+    },
+    "evidence/qcs01-su2-fo4-canonicalization-preflight-local.json": {
+      "sha256": "736de494adcb4d6fa9eec121966c28f5ba787de3035e2fbc6cc4ec8f5cf2eb86",
+      "size_bytes": 1189
+    },
+    "evidence/qcs01-su2-fo4-nontrivial-capacity-local.json": {
+      "sha256": "090312fb2ab93286fcc1995d6ac961b5fe5098dafa15606232d0c3b74d782ebf",
+      "size_bytes": 961
+    },
+    "evidence/qcs01-su2-fo4-nontrivial-objective-local.json": {
+      "sha256": "f051efd4841496d04edf9f2d33b7e3594c6726ef8346b8e2692d991178bed7f1",
+      "size_bytes": 6973
+    },
+    "scripts/probe_qcs01_su2_fo4_canonicalization.py": {
+      "sha256": "49ca97587582654e464509dc653660089a9f8b751d8fd5aaddb6e110c02991d5",
+      "size_bytes": 7387
+    },
+    "scripts/run_qcs01_su2_fo4_nontrivial_sdp.py": {
+      "sha256": "482aa166408905f6f5e108745b538b86dc2800d57a3bb43a848a4e96ee3c3c55",
+      "size_bytes": 1241
+    },
+    "scripts/run_qcs01_su2_fo4_objective.py": {
+      "sha256": "c904bca7b5b861628ed257194ed5ccbf78a1942a00939918f71ad21af1e94ed1",
+      "size_bytes": 2051
+    },
+    "scripts/verify_qcs01_su2_fo4_nontrivial_sdp.py": {
+      "sha256": "b7ef076b31040968505d20a1954a276f3d604f2fcab81c267aadbd2b1264a8a3",
+      "size_bytes": 544
+    },
+    "scripts/verify_qcs01_su2_fo4_objective.py": {
+      "sha256": "10a45d542b0c2bf25e7bbbd9a6dd92f5e0fa5f032288ed6ee890121580d133ec",
+      "size_bytes": 2623
+    },
+    "src/qclab/qcs01_su2_fo4_nontrivial_sdp.py": {
+      "sha256": "15c9676ecae96cbe184af5db5365bba78f1e7d2d577172cf16af564b9c85b494",
+      "size_bytes": 11284
+    },
+    "src/qclab/qcs01_su2_fo4_objective.py": {
+      "sha256": "7bd09ef2db98b431d01714a9efb904771f442782db5eedbf63c3fbd058fd5aef",
+      "size_bytes": 5066
+    },
+    "tests/test_qcs01_su2_fo4_objective.py": {
+      "sha256": "ac4da4007946627820e61e6d656c1dae6d02525a486a9ce100392a25cf8cfd72",
+      "size_bytes": 9563
+    }
+  },
+  "four_slot_solver_executed": false,
+  "git_head_prerequisite": "dd7906a2b6af8d681ffde1af8430a2827d7ea2d0",
+  "local_automated_tests": {
+    "passed": 30,
+    "skipped": 1,
+    "skipped_reason": "CVXPY absent in isolated environment"
+  },
+  "qcs01_status": "UNKNOWN",
+  "schema": "QCL-S4.14-LOCAL-ARTIFACT-MANIFEST-1",
+  "scope": "FO4 nonconstant SU2 invariant objective and guarded canonicalization; NOT QCS01",
+  "sprint_4_13_applied_required": true,
+  "sprint_4_13_published_to_github": false,
+  "sprint_4_14_published_to_github": false,
+  "version_documented": "0.4.14a1"
+}
