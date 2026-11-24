@@ -1,0 +1,293 @@
+{
+  "schema_version": "QCL-S7-02C-QUANTUM-LINK-AUDIT-1",
+  "status": "QCCC_QUANTUM_LINK_AUDIT_PASS",
+  "precision_bits": 96,
+  "orders": [
+    "AABB",
+    "ABAB",
+    "ABBA",
+    "BAAB",
+    "BABA",
+    "BBAA"
+  ],
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "audit_source_sha256": {
+    "src/qclab/qcs01_reference_spin_ladder.py": "5e8b64fc16423d274f2db35e8a96c948f9831e73a485da1af9190c994677ba7d",
+    "scripts/audit_s702a_qccc_schur_basis.py": "7f7157a544cf5500b7cad966361c6311cae869f8e2c6acdcc3c3026f4223e269",
+    "src/qclab/qcs01_reference_causal_coefficients.py": "8d6216ab451c60fb5522e7ecc6f4ad90922ab793b1ee1ac05f93a9f45a9a9da1",
+    "scripts/audit_s702b_qccc_causal_coefficients.py": "fca94417432fa936a90a04ca286d41b1c8601593bd92e849f5ab0d7448655f9d",
+    "src/qclab/qcs01_reference_quantum_links.py": "e5e8715c5557019ffea64d844467e625c310d9f1fbaae5e86406d271628b070e",
+    "scripts/audit_s702c_qccc_quantum_links.py": "ea70af2c2904c49bfd50eec8d97e40f8c3a02fa745223791025aaffe11193797"
+  },
+  "channel_count": 10,
+  "channel_entries_checked": 160,
+  "switch_target_entries_checked": 2048,
+  "trace_preservation_entries_checked": 168,
+  "rhs_pairings_checked": 8,
+  "reference_switch_rhs_enclosure": "[-0.524365950814318392150251603 +/- 5.23e-28]",
+  "order_sector_count": 36,
+  "pair_sector_count": 288,
+  "complex_link_entries_checked": 12899328,
+  "sector_checks": [
+    {
+      "order": "AABB",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "AABB",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "AABB",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "AABB",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "AABB",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "AABB",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "ABBA",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "BAAB",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "BABA",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 0,
+      "pairs_checked": 8,
+      "complex_entries_checked": 225792
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 2,
+      "pairs_checked": 8,
+      "complex_entries_checked": 1036800
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 4,
+      "pairs_checked": 8,
+      "complex_entries_checked": 720000
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 6,
+      "pairs_checked": 8,
+      "complex_entries_checked": 156800
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 8,
+      "pairs_checked": 8,
+      "complex_entries_checked": 10368
+    },
+    {
+      "order": "BBAA",
+      "twice_spin": 10,
+      "pairs_checked": 8,
+      "complex_entries_checked": 128
+    }
+  ],
+  "absolute_component_difference_enclosure_cap": "1/35184372088832",
+  "shared_exact_rotation_inventory": true,
+  "shared_flint_arithmetic": true,
+  "actual_switch_multipliers_used": true,
+  "full_certificate_reconstructed": false,
+  "new_exclusion_certificate": false,
+  "independent_reduction_audit_completed": false,
+  "novelty_established": false,
+  "optimizer_calls": 0
+}
