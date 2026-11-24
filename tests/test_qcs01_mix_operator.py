@@ -1,4 +1,4 @@
-"""S5.3 regressions, full four-slot links at two frozen orbit pairs."""
+"""S5.3 regressions, full four-slot links at three frozen orbit pairs, including unequal channels."""
 from pathlib import Path
 import numpy as np
 import pytest
@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def op():
-    return build_mix_operator(ROOT,pair_count=2,cache_limit_mib=128)
+    return build_mix_operator(ROOT,pair_count=3,cache_limit_mib=128)
 
 
 def zeros():
@@ -35,8 +35,9 @@ def test_cache_budget():
 
 
 def test_measured_payload(op):
-    assert op.kernel_bytes==cache_capacity(2,128)["kernel_payload_bytes"]
-    assert len(op.pairs)==2
+    assert op.kernel_bytes==cache_capacity(3,128)["kernel_payload_bytes"]
+    assert len(op.pairs)==3
+    assert any(a!=b for a,b in op.pairs)
     assert set(op.operators)==set(ORDER_TYPES)
     assert not op.target.flags.writeable
 
@@ -99,4 +100,4 @@ def test_shared_switch_adjoint(op):
 def test_reject_wrong_dual_shape(op):
     z=op.rhs()[0]
     with pytest.raises(ValueError):
-        op.adjoint((z,np.zeros((6,2,16,16))))
+        op.adjoint((z,np.zeros((6,3,16,16))))
