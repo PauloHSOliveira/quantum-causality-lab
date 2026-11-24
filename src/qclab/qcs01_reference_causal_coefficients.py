@@ -16,11 +16,9 @@ def overlap(child,parent,bit):
 def transition_table(n):
     """U_{j,m;p,u,b} in each multiplicity path, incl off-parent zeros.
 
-    Returns spin-level overlaps, after checking that the coefficients
-    are independent of the parent multiplicity path and that wrong
-    parent paths have zero overlap. Cross-path zeros follow from the
-    highest-weight construction; representative off-path checks are
-    performed separately by the audit.
+    Returns all allowed magnetic overlaps per path. Wrong parent
+    paths have zero overlap by the inductive tensor-product basis
+    construction; the audit also samples wrong-path overlaps.
     """
     parents=path_inventory(n-1)
     children=path_inventory(n)
@@ -61,12 +59,14 @@ def coefficients(n):
 def reference_adjoints(n,y_trace,y_identity,*,controls=1,trace_control=False):
     """Reference maps in unweighted coordinates, constructed pathwise.
 
-    Assumes multiplicity-independent overlap coefficients, as follows
-    from the tensor-product construction; cross-multiplicity entries
-    use the product of the independently evaluated amplitudes via
-    the common coefficient. No production coefficient is consumed.
+    Cross-multiplicity coefficients are products of the independently
+    evaluated amplitudes for both paths. No production coefficient
+    or dimension ratio is consumed.
     """
-    parents,children,weights=coefficients(n)
+    parents,children,table=transition_table(n)
+    def transfer(path,other,magnetic):
+        return sum((table.get((path,magnetic(b),b),arb(0))*
+                    table.get((other,magnetic(b),b),arb(0)) for b in (0,1)),arb(0))
     if trace_control and controls!=2:raise ValueError("Invalid control trace")
     c=2**controls
     c_keep=c//2 if trace_control else c
@@ -79,7 +79,8 @@ def reference_adjoints(n,y_trace,y_identity,*,controls=1,trace_control=False):
             for k,other in enumerate(pp):
                 if other[-2]!=p:continue
                 b=parents[p].index(other[:-1])
-                t,w=weights[path]
+                t=transfer(path,other,lambda b:p+1-2*b)
+                w=transfer(path,other,lambda b:j)
                 for u in range(c_keep):
                     for v in range(c_keep):
                         for bit in range(2 if trace_control else 1):
