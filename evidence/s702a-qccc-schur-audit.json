@@ -1,0 +1,125 @@
+{
+  "schema_version": "QCL-S7-02A-SCHUR-BASIS-AUDIT-1",
+  "status": "QCCC_SCHUR_BASIS_AUDIT_PASS",
+  "precision_bits": 96,
+  "max_spins": 10,
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "audit_source_sha256": {
+    "src/qclab/qcs01_reference_spin_ladder.py": "5e8b64fc16423d274f2db35e8a96c948f9831e73a485da1af9190c994677ba7d",
+    "scripts/audit_s702a_qccc_schur_basis.py": "7f7157a544cf5500b7cad966361c6311cae869f8e2c6acdcc3c3026f4223e269"
+  },
+  "standard_coordinates_checked": 1398100,
+  "physical_coordinates_checked": 1398100,
+  "column_norms_checked": 2046,
+  "absolute_difference_enclosure_cap": "1/35184372088832",
+  "sizes": [
+    {
+      "spins": 1,
+      "columns": 2,
+      "coupling_paths": 1,
+      "standard_coordinates_checked": 4,
+      "physical_coordinates_checked": 4,
+      "standard_explicit_union_entries": 2,
+      "physical_explicit_union_entries": 2,
+      "column_norms_checked": 2
+    },
+    {
+      "spins": 2,
+      "columns": 4,
+      "coupling_paths": 2,
+      "standard_coordinates_checked": 16,
+      "physical_coordinates_checked": 16,
+      "standard_explicit_union_entries": 6,
+      "physical_explicit_union_entries": 6,
+      "column_norms_checked": 4
+    },
+    {
+      "spins": 3,
+      "columns": 8,
+      "coupling_paths": 3,
+      "standard_coordinates_checked": 64,
+      "physical_coordinates_checked": 64,
+      "standard_explicit_union_entries": 19,
+      "physical_explicit_union_entries": 19,
+      "column_norms_checked": 8
+    },
+    {
+      "spins": 4,
+      "columns": 16,
+      "coupling_paths": 6,
+      "standard_coordinates_checked": 256,
+      "physical_coordinates_checked": 256,
+      "standard_explicit_union_entries": 65,
+      "physical_explicit_union_entries": 65,
+      "column_norms_checked": 16
+    },
+    {
+      "spins": 5,
+      "columns": 32,
+      "coupling_paths": 10,
+      "standard_coordinates_checked": 1024,
+      "physical_coordinates_checked": 1024,
+      "standard_explicit_union_entries": 226,
+      "physical_explicit_union_entries": 226,
+      "column_norms_checked": 32
+    },
+    {
+      "spins": 6,
+      "columns": 64,
+      "coupling_paths": 20,
+      "standard_coordinates_checked": 4096,
+      "physical_coordinates_checked": 4096,
+      "standard_explicit_union_entries": 812,
+      "physical_explicit_union_entries": 812,
+      "column_norms_checked": 64
+    },
+    {
+      "spins": 7,
+      "columns": 128,
+      "coupling_paths": 35,
+      "standard_coordinates_checked": 16384,
+      "physical_coordinates_checked": 16384,
+      "standard_explicit_union_entries": 2939,
+      "physical_explicit_union_entries": 2939,
+      "column_norms_checked": 128
+    },
+    {
+      "spins": 8,
+      "columns": 256,
+      "coupling_paths": 70,
+      "standard_coordinates_checked": 65536,
+      "physical_coordinates_checked": 65536,
+      "standard_explicit_union_entries": 10834,
+      "physical_explicit_union_entries": 10834,
+      "column_norms_checked": 256
+    },
+    {
+      "spins": 9,
+      "columns": 512,
+      "coupling_paths": 126,
+      "standard_coordinates_checked": 262144,
+      "physical_coordinates_checked": 262144,
+      "standard_explicit_union_entries": 40099,
+      "physical_explicit_union_entries": 40099,
+      "column_norms_checked": 512
+    },
+    {
+      "spins": 10,
+      "columns": 1024,
+      "coupling_paths": 252,
+      "standard_coordinates_checked": 1048576,
+      "physical_coordinates_checked": 1048576,
+      "standard_explicit_union_entries": 150167,
+      "physical_explicit_union_entries": 150167,
+      "column_norms_checked": 1024
+    }
+  ],
+  "implicit_zero_coordinates_included": true,
+  "full_gram_orthogonality_computed": false,
+  "causal_coefficients_reconstructed": false,
+  "link_reconstruction_replayed": false,
+  "new_exclusion_certificate": false,
+  "independent_reduction_audit_completed": false,
+  "novelty_established": false,
+  "optimizer_calls": 0
+}
