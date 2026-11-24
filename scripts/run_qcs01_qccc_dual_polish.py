@@ -24,10 +24,11 @@ guarded_operator=continuation.guarded_operator
 
 def hashes():
     return {**continuation.hashes(),**{p:digest(ROOT/p) for p in (
+        "src/qclab/qcs01_mix_dual_polish.py",
         "src/qclab/qcs01_qccc_dual_polish.py","scripts/run_qcs01_qccc_dual_polish.py")}}
 
 
-def read_dual(path, switch_shape):
+def read_dual(path, switch_shape, *, exact=False):
     require(path.stat().st_size<=64*1024**2,"Oversized dual archive")
     with zipfile.ZipFile(path) as archive:
         require(sum(i.file_size for i in archive.infolist())<=128*1024**2,"Oversized expanded archive")
@@ -36,6 +37,7 @@ def read_dual(path, switch_shape):
     keys.add("dual_switch")
     with np.load(path,allow_pickle=False) as a:
         require(keys.issubset(a.files) and len(set(a.files))==len(a.files),"Missing or duplicate dual arrays")
+        require(not exact or set(a.files)==keys,"Unexpected polished dual arrays")
         def get(key,shape):
             v=a[key]
             require(v.dtype==np.complex128 and v.shape==shape and np.isfinite(v).all(),"Invalid dual: "+key)
@@ -103,7 +105,7 @@ def replay(path):
     require(witness.stat().st_size<=64*1024**2 and digest(witness)==r["witness_sha256"],"Witness hash/size mismatch")
     op=guarded_operator(cfg)
     require(r["pairs"]==[list(p) for p in op.pairs] and r["kernel_cache_bytes"]==op.kernel_bytes,"Pair/cache mismatch")
-    z,y=read_dual(witness,op.target.shape)
+    z,y=read_dual(witness,op.target.shape,exact=True)
     require(digest(witness)==r["witness_sha256"],"Polished witness changed during loading")
     require(np.array_equal(y,seed[1]),"Shared switch multiplier changed")
     initial=dual_metrics(op,seed)
