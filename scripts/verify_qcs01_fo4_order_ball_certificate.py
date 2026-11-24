@@ -81,6 +81,15 @@ def worker(a):
     write_json(a._worker_result,result)
     progress({'stage':'CERTIFICATE_CHECK_COMPLETED','status':result['status']})
 
+def worker_command(a, checkpoint, worker_result):
+    # The shared parser requires --output even on the private worker path.
+    # Use the temporary result path, never the parent's archival output.
+    return [sys.executable,'-u',str(Path(__file__).resolve()),str(a.report.resolve()),
+            '--order',a.order,'--precision-bits',str(a.precision_bits),
+            '--output',str(worker_result),
+            '--_worker-checkpoint',str(checkpoint),'--_worker-result',str(worker_result)]
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('report',type=Path)
@@ -128,9 +137,7 @@ def main():
                         env=os.environ.copy()
                         env.update(QCL_S425_CHILD='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',
                                    MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
-                        command=[sys.executable,'-u',str(Path(__file__).resolve()),str(a.report.resolve()),
-                                 '--order',a.order,'--precision-bits',str(a.precision_bits),'--_worker-checkpoint',str(checkpoint),
-                                 '--_worker-result',str(worker_result)]
+                        command=worker_command(a,checkpoint,worker_result)
                         with logfile.open('wb') as log:
                             child=subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,
                                                    stdin=subprocess.DEVNULL,start_new_session=True)
