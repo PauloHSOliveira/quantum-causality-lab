@@ -1,3 +1,9 @@
+## 0.4.21a2 — Orbit-system test import hotfix (2026-11-24)
+
+- Corrected the regression suite's causal-module import to qclab.qcs01_su2_fo4_causal. No production operator or mathematical constraint changed.
+- Mac preflight confirmed 77 exact A5 orbits covering all 1,225 frozen-basis pairs. The two-pair physical candidate probe reported causal residual 9.42e-16 and maximum switch Frobenius residual 2.099106952968335; this rejects only that candidate, not the ABAB order.
+- Full regression and guarded cut canonicalization remain pending. QCS-01 UNKNOWN.
+
 ## 0.4.21a1 — A5 orbit equality compression and bounded conic cuts (2026-11-24)
 
 - Exact diagonal A5 conjugation partition: 77 orbits, with representative and conjugator for each of the 3,600 pairs. Conditional equivalence to the continuous exact equality using SU(2) covariance and the existing certified 35x35 basis.

@@ -9,7 +9,7 @@ from qclab.qcs01_fo4_orbit_system import (
 from qclab.qcs01_su2_reduced import coherent_control_bypass_blocks, reduced_pairing
 from qclab.qcs01_su2_covariance import external_action
 from qclab.qcs01_fo4_pair_operator import make_pair_operator
-from qclab.qcs01_fo4_causal import causal_map, causal_rhs, hs
+from qclab.qcs01_su2_fo4_causal import causal_map, causal_rhs, hs
 
 ROOT=Path(__file__).resolve().parents[1]
 
