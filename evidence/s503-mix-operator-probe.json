@@ -1,0 +1,76 @@
+{
+  "schema_version": "QCL-S5-03-MIX-JOINT-OPERATOR-1",
+  "status": "MIX_OPERATOR_PROBE_PASS",
+  "eta": 0.5,
+  "lambda": 0.5,
+  "capacity": {
+    "pair_count": 8,
+    "orders": 6,
+    "kernel_payload_bytes": 206389248,
+    "cache_limit_mib": 384,
+    "within_budget": true,
+    "hard_rss_limit": false
+  },
+  "optimizer_calls": 0,
+  "rigorous_certificate": false,
+  "mix_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN",
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "measured_kernel_payload_bytes": 206389248,
+  "build_seconds": 0.9705952090007486,
+  "forward_seconds": 0.06095808399550151,
+  "adjoint_seconds": 0.09668387500278186,
+  "rss_snapshot_mib": 434.921875,
+  "rss_snapshot_not_peak": true,
+  "joint_adjoint_error": 0.0,
+  "max_causal_sector_residual": 6.542051911182398e-18,
+  "trace_audit": {
+    "trace": 64.00000000000004,
+    "branch_weights": {
+      "AABB": 0.16666666666666677,
+      "ABAB": 0.16666666666666677,
+      "ABBA": 0.16666666666666677,
+      "BAAB": 0.16666666666666677,
+      "BABA": 0.16666666666666677,
+      "BBAA": 0.16666666666666677
+    },
+    "min_eigenvalue": -5.714610970950619e-34,
+    "hermiticity_error": 0.0,
+    "valid_numeric": true,
+    "rigorous_certificate": false
+  },
+  "max_switch_frobenius_residual": 1.9411927175493608
+}
