@@ -1,0 +1,128 @@
+{
+  "schema_version": "QCL-S7-02B-CAUSAL-COEFFICIENTS-AUDIT-1",
+  "status": "QCCC_CAUSAL_COEFFICIENT_AUDIT_PASS",
+  "precision_bits": 96,
+  "max_spins": 10,
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "audit_source_sha256": {
+    "src/qclab/qcs01_reference_causal_coefficients.py": "8d6216ab451c60fb5522e7ecc6f4ad90922ab793b1ee1ac05f93a9f45a9a9da1",
+    "src/qclab/qcs01_reference_spin_ladder.py": "5e8b64fc16423d274f2db35e8a96c948f9831e73a485da1af9190c994677ba7d",
+    "scripts/audit_s702a_qccc_schur_basis.py": "7f7157a544cf5500b7cad966361c6311cae869f8e2c6acdcc3c3026f4223e269",
+    "scripts/audit_s702b_qccc_causal_coefficients.py": "fca94417432fa936a90a04ca286d41b1c8601593bd92e849f5ab0d7448655f9d"
+  },
+  "allowed_magnetic_overlaps": 3542,
+  "trace_coefficients_checked": 13608,
+  "identity_coefficients_checked": 13608,
+  "sampled_wrong_parent_overlaps": 6830,
+  "trace_matrix_entries_checked": 296400,
+  "identity_matrix_entries_checked": 27668,
+  "sizes": [
+    {
+      "spins": 2,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 6,
+      "trace_coefficients_checked": 2,
+      "identity_coefficients_checked": 2,
+      "sampled_wrong_parent_overlaps": 0,
+      "trace_matrix_entries_checked": 8,
+      "identity_matrix_entries_checked": 4
+    },
+    {
+      "spins": 3,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 12,
+      "trace_coefficients_checked": 3,
+      "identity_coefficients_checked": 3,
+      "sampled_wrong_parent_overlaps": 6,
+      "trace_matrix_entries_checked": 20,
+      "identity_matrix_entries_checked": 8
+    },
+    {
+      "spins": 4,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 26,
+      "trace_coefficients_checked": 10,
+      "identity_coefficients_checked": 10,
+      "sampled_wrong_parent_overlaps": 32,
+      "trace_matrix_entries_checked": 56,
+      "identity_matrix_entries_checked": 20
+    },
+    {
+      "spins": 5,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 52,
+      "trace_coefficients_checked": 24,
+      "identity_coefficients_checked": 24,
+      "sampled_wrong_parent_overlaps": 80,
+      "trace_matrix_entries_checked": 168,
+      "identity_matrix_entries_checked": 56
+    },
+    {
+      "spins": 6,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 108,
+      "trace_coefficients_checked": 84,
+      "identity_coefficients_checked": 84,
+      "sampled_wrong_parent_overlaps": 188,
+      "trace_matrix_entries_checked": 528,
+      "identity_matrix_entries_checked": 168
+    },
+    {
+      "spins": 7,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 216,
+      "trace_coefficients_checked": 239,
+      "identity_coefficients_checked": 239,
+      "sampled_wrong_parent_overlaps": 400,
+      "trace_matrix_entries_checked": 1716,
+      "identity_matrix_entries_checked": 528
+    },
+    {
+      "spins": 8,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 442,
+      "trace_coefficients_checked": 858,
+      "identity_coefficients_checked": 858,
+      "sampled_wrong_parent_overlaps": 848,
+      "trace_matrix_entries_checked": 5720,
+      "identity_matrix_entries_checked": 1716
+    },
+    {
+      "spins": 9,
+      "trace_controls": 1,
+      "trace_final_control": false,
+      "allowed_magnetic_overlaps": 884,
+      "trace_coefficients_checked": 2664,
+      "identity_coefficients_checked": 2664,
+      "sampled_wrong_parent_overlaps": 1728,
+      "trace_matrix_entries_checked": 19448,
+      "identity_matrix_entries_checked": 5720
+    },
+    {
+      "spins": 10,
+      "trace_controls": 2,
+      "trace_final_control": true,
+      "allowed_magnetic_overlaps": 1796,
+      "trace_coefficients_checked": 9724,
+      "identity_coefficients_checked": 9724,
+      "sampled_wrong_parent_overlaps": 3548,
+      "trace_matrix_entries_checked": 268736,
+      "identity_matrix_entries_checked": 19448
+    }
+  ],
+  "absolute_difference_enclosure_cap": "1/35184372088832",
+  "off_path_zeros_exhaustively_enumerated": false,
+  "actual_witness_causal_adjoint_reconstructed": false,
+  "link_reconstruction_replayed": false,
+  "new_exclusion_certificate": false,
+  "independent_reduction_audit_completed": false,
+  "novelty_established": false,
+  "optimizer_calls": 0
+}
