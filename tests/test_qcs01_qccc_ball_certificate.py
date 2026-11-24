@@ -94,6 +94,9 @@ def test_all_36_and_single_shift(monkeypatch,failure):
     monkeypatch.setattr(cert,"adaptive_adjoint_ball",lambda *a:{o:{} for o in ORDER_TYPES})
     def synthetic(order,*a,**kw):
         h={j:acb_mat(4*len(p),4*len(p)) for j,p in paths(10).items()}
+        if failure=="margin":
+            for j,v in h.items():
+                for k in range(v.nrows()):v[k,k]=j+1
         if failure=="one_sector" and order=="BBAA":h[10][0,0]=-1
         return h
     monkeypatch.setattr(cert,"reconstruct_order",synthetic)
@@ -104,6 +107,8 @@ def test_all_36_and_single_shift(monkeypatch,failure):
     monkeypatch.setattr(cert,"positive_congruence",diagonal_gate)
     result=cert.certify(z,None,proposed_floor=0.)
     assert len(result["sector_checks"])==36
+    assert result["margin_strictly_positive"] is (failure!="margin")
+    assert all(v["positive_congruence_verified"] for v in result["sector_checks"]) is (failure!="one_sector")
     assert result["rigorous_certificate"] is (failure=="none")
     assert result["qc_cc_feasibility"]==result["qcs01_status"]==("EXCLUDED" if failure=="none" else "UNKNOWN")
 
