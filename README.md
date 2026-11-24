@@ -1,8 +1,14 @@
 # Quantum Causality Lab — Scientific Core
 
-**Version:** `0.4.24a1` — augmented Lagrangian with adaptive causal multipliers and trace-slice Frank–Wolfe.
+**Version:** `0.4.25a1` — interval reconstruction and guarded ABAB dual certificate verification.
 **Contrato científico:** `QCL-MATH-001/v0.2.1`.
 **Estado:** Sprints 4.4–4.7: benchmarks de dois slots e separação adaptativo/paralelo; Sprints 4.8–4.10: capacidade de quatro slots, ligações estruturadas e eliminação exata de prefixos. **Sprint 4.11:** teorema de simetrização SU(2) para a viabilidade FO universal exata com ruído despolarizante fixo e switch CT coerente; bloco PSD terminal 4096×4096 passa para seis setores de dimensões 168, 360, 300, 140, 36, 4 (268.736 variáveis em vez de 16.777.216), com 42 testes locais PASS. **Sprint 4.12:** base Schur completa de dez spins validada; ligação e adjunto em seis setores para quatro slots com referência independente física; restrições causais reduzidas validadas para 1–2 slots e SDP sintético comparativo de 1 slot preparado. 41 testes locais PASS; conic solve precisa rodar no Mac. **O operador causal reduzido FO4 e os SDPs de calibração estão implementados; ainda não há SDP QCS-01 nem conclusão FO/MIX/QC-CC.**
+
+## Research status — Sprint 4.25 (2026-11-24)
+
+S4.24 Mac: 29 tests passed; intensive 6000-step ABAB search with eight orbit representatives at eta=lambda=1/2 returned a positive raw numerical margin 0.02700562743218643 (normalized 0.06869627236660876), independently replayed numerically. This is not a rigorous certificate.
+
+S4.25 adds a separate guarded verification path: exact indexed quaternion lifts, rational-radical CG construction, interval Choi/switch and causal adjoint reconstruction, and six verified positive congruences with a common dyadic shift. All proof acceptance inequalities use Arb outward-rounded bounds; float eigenvectors only propose a congruence. A successful verification would exclude ABAB at the fixed noise point, assuming the established exact reduction. Other orders, MIX and QC-CC remain open. New interval tests and full witness verification are pending on Mac; no certificate is yet claimed. [Sprint 4.25](docs/SPRINT-4.25-BALL-CERTIFICATION.md). QCS-01 UNKNOWN.
 
 ## Research status — Sprint 4.24 (2026-11-24)
 

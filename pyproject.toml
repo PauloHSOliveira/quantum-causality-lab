@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantum-causality-lab"
-version = "0.4.24a1"
+version = "0.4.25a1"
 description = "Quantum Causality Lab scientific core and exact toy SDP verification"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
@@ -13,6 +13,7 @@ dependencies = ["numpy>=1.24"]
 dev = ["pytest>=7", "scipy>=1.9"]
 sdp = ["cvxpy>=1.5", "clarabel>=0.9"]
 benchmark = ["psutil>=5.9"]
+certification = ["python-flint>=0.8,<1", "scipy>=1.9", "psutil>=5.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

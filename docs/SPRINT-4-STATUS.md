@@ -1,3 +1,7 @@
+## Sprint 4.25 — ABAB dual candidate rigorous verification (2026-11-24)
+
+S4.24 intensive Mac run found raw numerical separation 0.02700562743218643 and passed numerical replay. S4.25 implements the independent ball-arithmetic reconstruction and positive congruence verification for that witness. Full interval proof and performance are pending execution. A successful proof excludes only universal ABAB at eta=lambda=1/2, conditional on the established SU(2)/causal reduction, not MIX or QC-CC. See [Sprint 4.25](SPRINT-4.25-BALL-CERTIFICATION.md).
+
 ## Sprint 4.24 — Augmented Lagrangian for causal constraints (2026-11-24)
 
 S4.23 passed 22 Mac tests and three numerically verified 100-step experiments, with no exact witness or separation. S4.24 adds adaptive causal multipliers and penalties, inner FW, verified warm starts, raw residual diagnostics and separate numerical replay. First controlled comparison: eight pairs, up to 100 inner steps. New tests and runtime validation pending. No rigorous certificate. See [Sprint 4.24](SPRINT-4.24-AUGMENTED-LAGRANGIAN.md).

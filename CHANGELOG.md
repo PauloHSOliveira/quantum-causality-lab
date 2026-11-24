@@ -1,3 +1,10 @@
+## 0.4.25a1 — Guarded ball-arithmetic verification of the ABAB candidate (2026-11-24)
+
+- S4.24 Mac: 29 tests passed; positive numerical dual margin 0.02700562743218643, normalized 0.06869627236660876, verified numerically on eight ABAB orbit pairs at eta=lambda=1/2.
+- Added optional python-flint dependency, interval coefficient reconstruction from exact quaternion and rational-radical CG data, rational causal adjoint, and rigorous positivity acceptance via interval congruence and outward-rounded margin.
+- Added monitored, no-optimization replay of original SHA-bound S4.24 report and NPZ. Scope intentionally restricted to the reported unbalanced eight-pair ABAB candidate.
+- Eleven parameterized regression cases added; new tests and full interval verification not yet run. No rigorous result claimed at publication. QCS-01 UNKNOWN.
+
 ## 0.4.24a1 — Augmented Lagrangian for FO4 causal equalities (2026-11-24)
 
 - S4.23 Mac: 22 tests passed, three verified 100-step runs showed a causal/switch tradeoff; no positive margin.
