@@ -18,7 +18,7 @@ def histories(a=2,b=2):
 
 
 def children(p,levels):
-    if p not in levels[len(p)]:
+    if not isinstance(p,str) or len(p)>=len(levels) or p not in levels[len(p)]:
         raise ValueError("Invalid history")
     if len(p)==len(levels)-1:
         return ()
