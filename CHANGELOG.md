@@ -1,3 +1,10 @@
+## 0.4.21a1 — A5 orbit equality compression and bounded conic cuts (2026-11-24)
+
+- Exact diagonal A5 conjugation partition: 77 orbits, with representative and conjugator for each of the 3,600 pairs. Conditional equivalence to the continuous exact equality using SU(2) covariance and the existing certified 35x35 basis.
+- Full lazy joint causal/switch residual and adjoint; streamed single-pair kernels; no dense full equality matrix or numerical coefficient dropping.
+- Official initial noise point eta=lambda=1/2; ABAB default. Explicit opt-in bounded conic cut assembly and isolated canonicalization under sampled RSS/time monitoring. No solve.
+- Eight new regression tests for orbit coverage, covariance, adjoints, cut identities, DCP model and safety gates. Independent numerical count verified; full Mac regression and canonicalization pending. QCS-01 UNKNOWN.
+
 ## 0.4.20a2 — SO(3)→SU(2) Y-dominant lift hotfix (2026-11-24)
 
 - Fixed Y-dominant diagonal quaternion reconstruction in Sprint 4.17, preserving U=wI-i(x X+y Y+z Z).

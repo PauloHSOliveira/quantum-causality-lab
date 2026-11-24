@@ -1,3 +1,7 @@
+## Sprint 4.21 — Exact A5 orbit system and first bounded FO conic assembly (2026-11-24)
+
+77 orbit representatives replace the full exact equality grid for SU(2)-covariant FO combs, conditional on the certified basis. Full streamed operator and adjoint implemented; the bounded CVXPY model enforces PSD/causal constraints with up to eight scalar necessary cuts. Full conic formulation/solve, dual evidence, and actual FO/QC-CC classification remain pending. Tests from S4.17–S4.20 passed on the user's Mac after hotfix (33/33). New S4.21 tests require full checkout. See [Sprint 4.21](SPRINT-4.21-A5-ORBIT-FEASIBILITY.md).
+
 ## Sprint 4.17–4.20 — QCS-01 switch equality foundations (2026-11-21)
 
 - S4.17: physical four-slot reduced link versus Kraus-switch target, independent A1/A2/B1/B2 positions.
