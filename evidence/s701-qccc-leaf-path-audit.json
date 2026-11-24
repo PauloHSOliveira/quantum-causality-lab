@@ -1,0 +1,198 @@
+{
+  "schema_version": "QCL-S7-01-QCCC-LEAF-PATH-AUDIT-1",
+  "status": "QCCC_LEAF_PATH_AUDIT_PASS",
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "audit_source_sha256": "48d685696cde92718a0dc8fe2056757a269988932fa1330e95d0a9744e1dbc5a",
+  "precision_bits": 96,
+  "sector_count": 36,
+  "complex_entries_checked": 1612416,
+  "absolute_difference_enclosure_cap": "1/1125899906842624",
+  "sector_checks": [
+    {
+      "history": "AABB",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "AABB",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "AABB",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "AABB",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "AABB",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "AABB",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "ABAB",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "ABBA",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "BAAB",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "BABA",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 0,
+      "matrix_entries": 28224
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 2,
+      "matrix_entries": 129600
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 4,
+      "matrix_entries": 90000
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 6,
+      "matrix_entries": 19600
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 8,
+      "matrix_entries": 1296
+    },
+    {
+      "history": "BBAA",
+      "twice_spin": 10,
+      "matrix_entries": 16
+    }
+  ],
+  "optimizer_calls": 0,
+  "new_exclusion_certificate": false,
+  "link_reconstruction_replayed": false,
+  "independent_reduction_audit_completed": false,
+  "novelty_established": false
+}
