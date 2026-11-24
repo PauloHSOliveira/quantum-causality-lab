@@ -29,7 +29,7 @@ def test_basis_columns(n):
 
 def test_singlet_phase():
     v=ladder_columns(2)[(1,0),0]
-    compare_column(v,{1:arb(1)/arb(2).sqrt(),2:-arb(1)/arb(2).sqrt()},4)
+    compare_column(v,{1:-arb(1)/arb(2).sqrt(),2:arb(1)/arb(2).sqrt()},4)
     compare_column(lower(v,2),{},4)
 
 
@@ -53,3 +53,14 @@ def test_disjoint_coefficient_rejected():
 
 def test_invalid_spin_inventory():
     with pytest.raises(ValueError):path_inventory(11)
+
+
+def test_lower_branch_triplet_parent_phase():
+    v=ladder_columns(3)[(1,2,1),1]
+    compare_column(v,{1:-(arb(2)/3).sqrt(),2:arb(1)/arb(6).sqrt(),
+                      4:arb(1)/arb(6).sqrt()},8)
+
+
+def test_inherited_singlet_phase():
+    v=ladder_columns(3)[(1,0,1),1]
+    compare_column(v,{2:-arb(1)/arb(2).sqrt(),4:arb(1)/arb(2).sqrt()},8)
