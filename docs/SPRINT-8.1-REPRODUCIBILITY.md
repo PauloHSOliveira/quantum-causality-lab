@@ -55,7 +55,7 @@ From the repository root using the existing Python 3.12 environment:
 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest tests/test_s801_reproduction.py -o addopts='' -v
 
-Expected 13 orchestration tests. These tests exercise endpoint and
+Expected 15 orchestration tests (13 original + 2 recovery gates). These tests exercise endpoint and
 archive gates, not interval reconstruction.
 
 Use a new directory; the runner refuses overwrites:
@@ -74,8 +74,8 @@ not streamed in full to the console.
 Expected final status S801_REPRODUCTION_PASS, 108 positive sector
 checks, zero optimizer calls and no new skips. The archived suites
 contain 926 testcase identities in total, including three historically
-skipped optional backend cases; with the 13 new orchestration tests,
-the expected total is 939 (936 pass and three historical skips if all
+skipped optional backend cases; with the 15 new orchestration tests,
+the expected total is 941 (938 pass and three historical skips if all
 three remain skipped). The actual JUnit inventory is authoritative.
 A failure, interruption, missing dependency, resource termination,
 or inconclusive verification leaves an incomplete package. Do not
@@ -123,3 +123,37 @@ qualify historical resource measurements without corresponding logs,
 describe the alternative verifier as a second code path with shared
 dependencies, and record the still-open independent external review.
 No novelty or proof-assistant claim follows from S8.1.
+
+
+## Recovery of interrupted final-stage attempt
+
+If a Ctrl+C interrupts reference-96, the isolated worker may still
+write to its log after the incomplete manifest was generated. Do not
+rewrite that manifest or delete the original evidence. Before retrying,
+check that no certificate processes remain:
+
+    pgrep -fl 'verify_qcs01_qccc_(ball|reference)_certificate.py'
+
+After updating this branch, recover into a new output directory:
+
+    python scripts/run_s801_reproduction.py --recover-from evidence/s801-reproduction-mac --output evidence/s801-reproduction-mac-recovered
+
+Recovery refuses active certificate processes, validates all completed
+stage hashes against the previous manifest, tolerates drift only in
+the interrupted reference-96 artifacts, and checks the archived
+original certificate inequalities. It records the previous execution
+commit, previous manifest and previous summary, recaptures the
+environment and checks its recorded versions/configuration, reruns the
+15 orchestration tests, and reruns only reference-96. The earlier full
+suite remains associated with its actual execution commit; this is not
+a new monolithic full-suite run at the recovery commit. All scientific
+source files remain unchanged. If any completed artifact is missing
+or altered, or the recorded environment differs, recovery fails closed.
+
+Verify with:
+
+    python scripts/run_s801_reproduction.py --verify-only evidence/s801-reproduction-mac-recovered
+
+Archive the recovered package using the earlier scoped git add and
+git add -f commands with the recovered directory name. Preserve the
+incomplete directory separately; do not present its manifest as valid.
