@@ -19,6 +19,8 @@ def ceildiv(a,b):
 
 
 def maximum(a):
+    if isinstance(a, (int, float)):
+        return int(a)
     return int(np.max(a)) if a.size else 0
 
 
