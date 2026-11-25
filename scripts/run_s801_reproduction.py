@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -69,7 +70,7 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def baseline(out=None):
+def baseline(out=None, previous=None):
     head = git("rev-parse", "HEAD")
     require(subprocess.run(["git","merge-base","--is-ancestor",BASE,head], cwd=ROOT).returncode==0,
             "Evidence baseline must be an ancestor of execution commit")
@@ -81,7 +82,8 @@ def baseline(out=None):
     require(not git("status", "--porcelain", "--untracked-files=no"),
             "Tracked checkout/index must be clean")
     for name in git("ls-files","--others","--exclude-standard").splitlines():
-        require(out is not None and (ROOT/name).resolve().is_relative_to(out),
+        require(any(p is not None and (ROOT/name).resolve().is_relative_to(p)
+                    for p in (out,previous)),
                 "Untracked file outside the reproduction directory: "+name)
     return head
 
@@ -282,6 +284,7 @@ def verify_package(out):
     summary = read_json(out/"summary.json")
     require(summary["status"] == "S801_REPRODUCTION_PASS" and summary["evidence_baseline"] == BASE,
             "Package not a successful reproduction")
+    check_recovery_metadata(out,summary)
     actual = check_outputs(out)
     require(actual == summary["results"], "Summary differs from exact replay checks")
     for name in ("environment.json","packages.json","requirements-reproduction.txt",
@@ -329,19 +332,160 @@ def reproduce(out):
     return verify_package(out)
 
 
+RECOVER_FILES = (
+    "environment.json","packages.json","requirements-reproduction.txt",
+    "pip-check.log","numeric-config.log","full-tests.log","full-tests.xml",
+    "archive-audit.log","archive-audit.json","error-bound.log","error-bound.json",
+    "original-96.log","original-96.json","original-96.worker.log",
+    "original-160.log","original-160.json","original-160.worker.log",
+)
+INTERRUPTED_FILES = {"reference-96.log","reference-96.worker.log","reference-96.json"}
+
+
+def check_recoverable(previous):
+    require(not any(p.is_symlink() or not p.is_file() for p in previous.iterdir()),
+            "Unexpected directory or symlink in previous attempt")
+    prior = read_json(previous/"summary.json")
+    recorded = read_json(previous/"manifest.json")
+    actual = manifest(previous)
+    require(prior["status"]=="S801_REPRODUCTION_INCOMPLETE"
+            and prior["evidence_baseline"]==BASE
+            and prior.get("error","").startswith("KeyboardInterrupt:"),
+            "Recovery only supports an interrupted S8.1 attempt")
+    require(recorded.get("summary.json")==actual.get("summary.json"),
+            "Previous summary changed")
+    differences = {k for k in recorded.keys() | actual.keys()
+                   if recorded.get(k)!=actual.get(k)}
+    require(differences<=INTERRUPTED_FILES,
+            "Completed stage artifacts changed: "+str(sorted(differences-INTERRUPTED_FILES)))
+    require(all(k in recorded and recorded[k]==actual.get(k) for k in RECOVER_FILES),
+            "Missing or modified completed-stage artifacts")
+    require("reference-96.log" in recorded, "Interruption was not at final stage")
+    evidence=ROOT/"evidence"
+    check_tests(previous/"full-tests.xml",[evidence/a for a in ARCHIVED_XML])
+    require(read_json(previous/"archive-audit.json")["status"]=="QCCC_ARCHIVE_AUDIT_PASS",
+            "Archive audit not completed")
+    require(read_json(previous/"error-bound.json")==read_json(evidence/"s704-qccc-error-bound.json"),
+            "Error-bound audit mismatch")
+    for stem,bits,ref,archive in CASES[:2]:
+        c=read_json(previous/(stem+".json"))
+        check_certificate(c,read_json(evidence/archive),bits,ref)
+        require(c["worker_log"]==stem+".worker.log","Wrong original worker log")
+    return prior,recorded,sorted(differences)
+
+
+def ensure_no_cert_workers():
+    import psutil
+    names={"verify_qcs01_qccc_ball_certificate.py","verify_qcs01_qccc_reference_certificate.py"}
+    active=[]
+    for proc in psutil.process_iter(["pid","cmdline"]):
+        try:
+            args=proc.info["cmdline"] or []
+            if any(Path(a).name in names for a in args):
+                active.append(proc.info["pid"])
+        except (psutil.NoSuchProcess,psutil.AccessDenied):
+            continue
+    require(not active,"Certificate processes still active: "+str(active))
+
+
+def check_recovery_metadata(out,summary):
+    recovery=summary.get("recovery")
+    if recovery is None:
+        return
+    old=read_json(out/"previous-summary.json")
+    recorded=read_json(out/"previous-manifest.json")
+    require(old["status"]=="S801_REPRODUCTION_INCOMPLETE"
+            and old["evidence_baseline"]==BASE
+            and old.get("error","").startswith("KeyboardInterrupt:")
+            and recovery["previous_execution_commit"]==old["execution_commit"]
+            and recovery["reused_files"]==list(RECOVER_FILES),
+            "Invalid recovery provenance")
+    require(recorded.get("summary.json",{}).get("sha256")==digest(out/"previous-summary.json"),
+            "Previous summary digest mismatch")
+    for name in RECOVER_FILES:
+        source="previous-"+name if name in ("environment.json","packages.json",
+                    "requirements-reproduction.txt","pip-check.log","numeric-config.log") else name
+        require(recorded.get(name,{}).get("sha256")==digest(out/source),
+                "Reused file digest mismatch: "+name)
+    for name in ("packages.json","requirements-reproduction.txt","numeric-config.log"):
+        require(digest(out/name)==digest(out/("previous-"+name)),
+                "Recorded environment changed: "+name)
+    def comparable(p):
+        e=read_json(p); e.pop("captured_at_utc",None); return e
+    require(comparable(out/"environment.json")==comparable(out/"previous-environment.json"),
+            "Recorded platform changed")
+    ids,skips,counts=xml_inventory(out/"recovery-tests.xml")
+    require(not skips and counts["tests"]>=15
+            and all("test_s801_reproduction" in a for a,b in ids),
+            "Recovery gate tests incomplete")
+
+
+def recover(previous,out):
+    require(previous.parent==ROOT/"evidence" and previous.name.startswith("s801-"),
+            "Previous attempt must be in evidence/s801-*")
+    head=baseline(previous=previous)
+    ensure_no_cert_workers()
+    prior,recorded,differences=check_recoverable(previous)
+    old_head=prior["execution_commit"]
+    require(re.fullmatch(r"[0-9a-f]{40}",old_head) is not None
+            and subprocess.run(["git","merge-base","--is-ancestor",old_head,head],cwd=ROOT).returncode==0,
+            "Previous commit is not an ancestor")
+    changes=git("diff","--name-only",old_head,head).splitlines()
+    require(set(changes)<= {"scripts/run_s801_reproduction.py","tests/test_s801_reproduction.py",
+                            "docs/SPRINT-8.1-REPRODUCIBILITY.md"},
+            "Recovery must not change proof sources")
+    out.mkdir(parents=True,exist_ok=False)
+    env=clean_env()
+    summary={"schema":"QCL-S8-01-REPRODUCTION-1","status":"S801_REPRODUCTION_INCOMPLETE",
+             "evidence_baseline":BASE,"execution_commit":head,"started_at_utc":utc(),
+             "independent_external_review":False,"novelty_established":False,
+             "recovery":{"previous_execution_commit":old_head,"reused_files":list(RECOVER_FILES),
+                         "previous_manifest_differences":differences,
+                         "rerun_stages":["environment","recovery-tests","reference-96"],
+                         "full_suite_execution_commit":old_head}}
+    try:
+        shutil.copyfile(previous/"summary.json",out/"previous-summary.json")
+        shutil.copyfile(previous/"manifest.json",out/"previous-manifest.json")
+        for name in RECOVER_FILES:
+            target="previous-"+name if name in ("environment.json","packages.json",
+                      "requirements-reproduction.txt","pip-check.log","numeric-config.log") else name
+            shutil.copyfile(previous/name,out/target)
+        capture_environment(out,env)
+        run(out,"recovery-tests",["-m","pytest","tests/test_s801_reproduction.py",
+             "-o","addopts=","-v","--junitxml="+str(out/"recovery-tests.xml")],env,timeout=180)
+        check_recovery_metadata(out,summary)
+        run(out,"reference-96",["scripts/verify_qcs01_qccc_reference_certificate.py",REPORT,
+            "--run-certification","--acknowledge-high-memory-risk","--precision-bits","96",
+            "--rss-limit-mib","4096","--wall-limit-seconds","1800",
+            "--output",str(out/"reference-96.json")],env)
+        summary["results"]=check_outputs(out)
+        require(baseline(out,previous)==head,"Execution commit changed")
+        summary["status"]="S801_REPRODUCTION_PASS"
+    except (Exception,KeyboardInterrupt) as e:
+        summary["error"]=f"{type(e).__name__}: {e}"
+        raise
+    finally:
+        summary["finished_at_utc"]=utc()
+        json_write(out/"summary.json",summary)
+        json_write(out/"manifest.json",manifest(out))
+    return verify_package(out)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     g=p.add_mutually_exclusive_group(required=True)
     g.add_argument("--output",type=Path)
     g.add_argument("--verify-only",type=Path)
+    p.add_argument("--recover-from",type=Path,help="Reuse validated stages of interrupted final-stage attempt")
     a=p.parse_args()
     if a.verify_only:
+        require(a.recover_from is None,"Recovery requires --output")
         result=verify_package(a.verify_only.resolve())
     else:
         out=a.output.resolve()
         require(out.parent==ROOT/"evidence" and out.name.startswith("s801-"),
                 "Use a new evidence/s801-* directory")
-        result=reproduce(out)
+        result=recover(a.recover_from.resolve(),out) if a.recover_from else reproduce(out)
     print(json.dumps(result,indent=2,allow_nan=False))
 
 
