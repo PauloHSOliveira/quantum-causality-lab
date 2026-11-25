@@ -1,0 +1,60 @@
+{
+  "schema_version": "QCL-S805-FINAL-SUITE-1",
+  "status": "S805_FINAL_SUITE_AUDIT_PASS",
+  "evidence_baseline": "1c6d81d248c8fa3af8759ecf5bda4baf01406cdc",
+  "execution_commit": "5a8a4ba14f69bd7f173ce92235fd3d539731441e",
+  "archived_test_identities_required": 1007,
+  "tests": 1007,
+  "passed": 1004,
+  "skipped": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped_ids": [
+    [
+      "tests.test_fo_two_slot_noisy_separation",
+      "test_solver_optional"
+    ],
+    [
+      "tests.test_qcs01_su2_reduced",
+      "test_conic_solver_is_optional_not_faked"
+    ],
+    [
+      "tests.test_quantum_tester_sdp",
+      "test_cvxpy_optional_backend_is_fail_closed"
+    ]
+  ],
+  "archive_sha256": {
+    "s801-reproduction-mac-recovered/full-tests.xml": "ba23fa01a888f550caa5cb8b49ed47e7d84f31ce73b64c82d15019f4b1e0fd12",
+    "s801-reproduction-mac-recovered/recovery-tests.xml": "bbe2d4d37724cf04a86fb9273b7a5c1338c787f9078896e5233d2e22d1977399",
+    "s802-strengthened-bounds-tests.xml": "3482b65941296243704dd46f4ccf766098203e81befd0e6e7696b5da17bac54e",
+    "s803-pair-tests.xml": "9c0bdecf62420c18467abda30e42f6c933ee2846a752c277d97bcd0f5bf1d551",
+    "s804-integer-psd-tests.xml": "b8b23faf0e647ea72da3faa8802106caeab8461248c45ed0f10852d6f37d0a39",
+    "s804b-dyadic-tests.xml": "c3ad52ffee8a965fe3168cb03f3ddae2dd86f5cfef4e58096772eeee02c9e193"
+  },
+  "artifacts": {
+    "tests.xml": {
+      "sha256": "094707e51175943c5a5b990f9ca2bd9034575bfd621fdf90b6492f4605175d4a",
+      "bytes": 125190
+    },
+    "tests.log": {
+      "sha256": "dd9654822c7e33bde48631e2389aa1226277a0d24f594061a2a03e524a0003fb",
+      "bytes": 100524
+    },
+    "execution-commit.txt": {
+      "sha256": "05c9a3a263e5513035be2fc45c243795802ca2100ba6dbe21a7b731252e6c6e2",
+      "bytes": 41
+    },
+    "packages.json": {
+      "sha256": "5a6d011b5e0f606afab3d0e8e983a61a0ae3af5d709d662dc555ade21cedeb09",
+      "bytes": 1051
+    },
+    "pip-check.txt": {
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "bytes": 30
+    }
+  },
+  "test_execution_replayed": false,
+  "proof_arithmetic_replayed": false,
+  "independent_external_review": false,
+  "novelty_established": false
+}
