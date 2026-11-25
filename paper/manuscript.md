@@ -6,7 +6,7 @@ Author name, affiliation, correspondence address and ORCID to be confirmed by th
 
 ## Abstract
 
-We consider deterministic quantum circuits with classical control of causal order (QC-CC) using at most two independent calls to each of two unknown qubit channels, each promised to be a unitary conjugation mixed with complete depolarization at weight one half. The desired output is the full coherent control-target quantum switch. A chronological history quotient, elimination of intermediate positive operators and simultaneous SU(2) twirling reduce universal feasibility to a necessary finite semidefinite system with six terminal orders and eight deterministically selected rotation pairs. An archived dual witness separates this system with certified margin exceeding 0.000999. Two internal ball-arithmetic reconstruction paths and a third reconstruction path using integer fixed-point enclosures and exact Gaussian-integer congruence tests verify all 36 shifted terminal blocks. The third path does not use FLINT/Arb; all paths share the mathematical reduction, rotation inventory and witness. Conditional on the stated analytic and software assumptions, the witness excludes exact QC-CC simulation and yields a worst-case half-diamond error lower bound of approximately 3.0142562 × 10⁻⁴. An explicit classically controlled strategy supplies an upper bound of 13/32 at the central promise. A type-count adaptive hybrid argument gives a nonzero, small noise neighborhood of strict exclusion. A fresh internal reproduction package and a fixed-witness subset sensitivity study document the computational evidence. We do not claim an optimal error, minimum pair count, general finite-query impossibility, experimental advantage, external replication or established priority.
+We consider deterministic quantum circuits with classical control of causal order (QC-CC) using at most two independent calls to each of two unknown qubit channels, each promised to be a unitary conjugation mixed with complete depolarization at weight one half. The desired output is the full coherent control-target quantum switch channel. A chronological history quotient, elimination of intermediate positive operators and simultaneous SU(2) twirling reduce universal feasibility to a necessary finite semidefinite system with six terminal orders and eight deterministically selected rotation pairs. An archived dual witness separates this system with certified margin exceeding 0.000999. Two internal ball-arithmetic reconstruction paths and a third reconstruction path using integer fixed-point enclosures and exact Gaussian-integer congruence tests verify all 36 shifted terminal blocks. The third path does not use FLINT/Arb; all paths share the mathematical reduction, rotation inventory and witness. Conditional on the stated analytic and software assumptions, the witness excludes exact QC-CC simulation and yields a worst-case half-diamond error lower bound of approximately 3.0142562 × 10⁻⁴. An explicit classically controlled strategy supplies an upper bound of 13/32 at the central promise. A type-count adaptive hybrid argument gives a nonzero, small noise neighborhood of strict exclusion. A fresh internal reproduction package and a fixed-witness subset sensitivity study document the computational evidence. We do not claim an optimal error, minimum pair count, general finite-query impossibility, experimental advantage, external replication or established priority.
 
 **Keywords:** quantum switch; classically controlled causal order; noisy quantum channels; quantum combs; semidefinite programming; rigorous computation; diamond norm.
 
@@ -103,7 +103,7 @@ e_*(\eta,\lambda)\ge \max\{0,B-\tfrac94(a+b)\}
 \tag{6}
 \]
 
-In particular the open region \(a+b<4B/9\) is excluded. The largest centered open square guaranteed by this inequality has radius \(2B/9\approx 6.69835\times10^{-5}\). On the closed square \([9999/20000,10001/20000]^2\), the bound is \(B-9/40000>0\), approximately \(7.64256\times10^{-5}\).
+In particular the open region \(a+b<4B/9\) is excluded. The largest centered open square guaranteed by this linear bound has radius \(2B/9\approx 6.69835\times10^{-5}\). On the closed square \([9999/20000,10001/20000]^2\), the bound is \(B-9/40000>0\), approximately \(7.64256\times10^{-5}\).
 
 **Proposition 4 (constructive approximation).** A deterministic QC-CC strategy using one query to each channel has worst-case half-diamond error exactly \(\frac12(1-\frac34\eta\lambda)\). It follows in particular that
 
@@ -237,7 +237,7 @@ Each block has dimension \(4m_j\). Its physical trace contribution is \((2j+1)\o
 | 5 | 1 | 4 | 16 |
 | Total | | | 268,736 |
 
-The full terminal Hilbert-space dimension is 4 (external control factors) times 1024 (ten target spin factors), namely 4096. The six orders give 36 PSD blocks and 1,612,416 real Hermitian coordinates before affine constraints. The largest PSD block has dimension 360. Prefix operators at depth \(k\) contain \(2k\) target spins and one control; \(S_h\) has \(2k+1\) target spins and one control.
+The full terminal Hilbert-space dimension is 4 (two external control factors) times 1024 (ten target spin factors), namely 4096. The six orders give 36 PSD blocks and 1,612,416 real Hermitian coordinates before affine constraints. The largest PSD block has dimension 360. Prefix operators at depth \(k\) contain \(2k\) target spins and one control; \(S_h\) has \(2k+1\) target spins and one control.
 
 ### 4.5 Reduced causal coefficients
 
@@ -366,7 +366,7 @@ G_{h,i,j}[p,a;q,b],
 \tag{22}
 \]
 
-This indexing corresponds to the external order \(C_{\rm in},T_{\rm in},C_{\rm out},T_{\rm out}\). For example (c=2,p=1) represents bits ((1,0,0,1)) and index 9. The sum is over every physical magnetic weight (m=-j,-j+1,ldots,j) (equivalently doubled weights (-2j,-2j+2,ldots,2j)). The sum over magnetic weights is essential: a reduced block represents repeated copies on an irrep, not a normalized magnetic average.
+This indexing corresponds to the external order \(C_{\rm in},T_{\rm in},C_{\rm out},T_{\rm out}\). For example \(c=2,p=1\) represents bits \((1,0,0,1)\) and index 9. The sum is over every physical magnetic weight \(m=-j,-j+1,\ldots,j\) (equivalently doubled weights \(-2j,-2j+2,\ldots,2j\)). The sum over magnetic weights is essential: a reduced block represents repeated copies on an irrep, not a normalized magnetic average.
 
 ## 6. Rigorous computational verification
 
