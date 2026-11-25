@@ -69,3 +69,40 @@ def test_manifest_includes_worker_logs(tmp_path):
     assert a[p.name]["sha256"]==digest(p)
     p.write_text("changed")
     assert manifest(tmp_path)!=a
+
+
+def make_interrupted_attempt(tmp_path,monkeypatch):
+    import run_s801_reproduction as runner
+    import shutil
+    for name in runner.RECOVER_FILES:
+        (tmp_path/name).write_text("recorded artifact")
+    for stem,bits,ref,archive in runner.CASES[:2]:
+        shutil.copyfile(ROOT/"evidence"/archive,tmp_path/(stem+".json"))
+        c=read_json(tmp_path/(stem+".json"))
+        c["worker_log"]=stem+".worker.log"
+        runner.json_write(tmp_path/(stem+".json"),c)
+    shutil.copyfile(ROOT/"evidence"/"s704-qccc-error-bound.json",tmp_path/"error-bound.json")
+    runner.json_write(tmp_path/"archive-audit.json",{"status":"QCCC_ARCHIVE_AUDIT_PASS"})
+    runner.json_write(tmp_path/"summary.json",{
+        "status":"S801_REPRODUCTION_INCOMPLETE","evidence_baseline":runner.BASE,
+        "error":"KeyboardInterrupt: ","execution_commit":runner.BASE})
+    (tmp_path/"reference-96.log").write_text("interrupted")
+    (tmp_path/"reference-96.worker.log").write_text("checkpoint")
+    runner.json_write(tmp_path/"manifest.json",manifest(tmp_path))
+    monkeypatch.setattr(runner,"check_tests",lambda *args:None)
+    return runner
+
+
+def test_recovery_allows_only_interrupted_stage_drift(tmp_path,monkeypatch):
+    runner=make_interrupted_attempt(tmp_path,monkeypatch)
+    (tmp_path/"reference-96.worker.log").write_text("late write")
+    prior,recorded,differences=runner.check_recoverable(tmp_path)
+    assert differences==["reference-96.worker.log"]
+    assert prior["status"]=="S801_REPRODUCTION_INCOMPLETE"
+
+
+def test_recovery_rejects_completed_stage_drift(tmp_path,monkeypatch):
+    runner=make_interrupted_attempt(tmp_path,monkeypatch)
+    (tmp_path/"original-96.worker.log").write_text("modified")
+    with pytest.raises(ValueError,match="Completed stage artifacts changed"):
+        runner.check_recoverable(tmp_path)
