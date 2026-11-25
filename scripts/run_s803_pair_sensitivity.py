@@ -64,6 +64,8 @@ def summarize_case(name,indices,rows,shift,rhs,margin,norm_sum):
     require(m<=64*t-b,"Invalid margin endpoint")
     n=Fraction(norm_sum)
     require(n>0,"Nonpositive multiplier norm upper")
+    if name==BASE:
+        require(t==SHIFT,"Baseline shift changed")
     passed=len(rows)==36 and all(x["positive_verified"] is True for x in rows) and m>0
     return {
         "pair_indices":list(indices),"pairs":[list(PAIRS[i]) for i in indices],
@@ -188,8 +190,13 @@ def validate_result(result,mode,precision,sources):
             "Result scope/provenance mismatch")
     config=selected_cases(mode)
     require(list(result["cases"])==list(config),"Wrong case inventory")
+    witness,_=source_hashes()
+    _,switch=read_dual(witness,(8,16,16),exact=True)
+    norm_upper=[sqrt_upper(hermitian_frobenius_squared(a)) for a in switch]
     for name,ix in config.items():
         c=result["cases"][name]
+        require(Fraction(c["norm_sum_upper"])==sum(norm_upper[i] for i in ix),
+                "Incorrect subset multiplier norm upper")
         reconstructed=summarize_case(name,ix,c["sector_checks"],c["shift_exact_dyadic"],
                      c["rhs_upper_endpoint"],c["margin_lower_endpoint"],c["norm_sum_upper"])
         require(c==reconstructed,"Invalid case report")
@@ -199,7 +206,11 @@ def validate_result(result,mode,precision,sources):
     require(result["certified_proper_subsets"]==expected and
             result["status"]==("S803_FROZEN_DUAL_SENSITIVITY_PASS" if base else
                                "S803_BASELINE_INCONCLUSIVE") and
-            result["minimum_pair_count_established"] is False,
+            result["minimum_pair_count_established"] is False and
+            result["fixed_causal_multipliers"] is True and
+            result["retained_switch_multipliers_unchanged"] is True and
+            result["smallest_certified_pair_count_in_study"]==(
+                min(len(config[k]) for k in [BASE,*expected]) if base else None),
             "Wrong aggregate classification")
 
 
