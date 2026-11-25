@@ -1,12 +1,15 @@
 # Reproducibility supplement
 
-Companion to [manuscript.md](manuscript.md), v0.1.
+Companion to [manuscript.md](manuscript.md), v0.2.
 
 ## 1. Evidence baseline
 
-Use commit `d8ae8a0869aa841c13480f67aa4199b2df53c64c` of
+The original evidence baseline is commit
+`d8ae8a0869aa841c13480f67aa4199b2df53c64c`. The revised baseline is
+`1c6d81d248c8fa3af8759ecf5bda4baf01406cdc` of
 https://github.com/PauloHSOliveira/quantum-causality-lab.
-The manuscript branch adds documentation only. Verification does
+The v0.2 manuscript changes documentation only; a final-suite
+evidence commit is requested before consolidation. Verification does
 not require rerunning numerical optimization or modifying proof
 sources. All commands below run from the repository root.
 
@@ -32,25 +35,33 @@ and s652; the original verifier uses them for numerical replay.
 A POSIX system is required for the guarded certificate runners
 (fcntl locking, process groups). The reported local test run used
 macOS, Python 3.12.16 and pytest 9.2.0. The alternative certificate
-reports python-flint 0.9.0. A complete dependency freeze for the
-original environment has not been archived. The following installs
-the declared extras with the reported FLINT version; it is not an
-identical environment reconstruction.
+reports python-flint 0.9.0. The original historical environment was not recovered. The fresh
+S8.1 reproduction environment is recorded under
+`evidence/s801-reproduction-mac-recovered/`, including installed
+distribution versions, requirements, numeric library configuration,
+environment metadata and pip checks. Python 3.12.16, arm64 Darwin,
+NumPy 2.5.5 and python-flint 0.9.0 were recorded. These are version
+pins, not a hash-locked wheel archive or a historical snapshot.
+The S8.4b no-FLINT path can also run in a minimal environment.
 
 ```bash
 git clone https://github.com/PauloHSOliveira/quantum-causality-lab.git
 cd quantum-causality-lab
-git checkout d8ae8a0869aa841c13480f67aa4199b2df53c64c
+git checkout 1c6d81d248c8fa3af8759ecf5bda4baf01406cdc
 
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev,sdp,certification]' 'python-flint==0.9.0'
+python -m pip install -r evidence/s801-reproduction-mac-recovered/requirements-reproduction.txt
+python -m pip install --no-deps --no-build-isolation -e .
+python -m pip check
 python -m pip freeze > /tmp/qcl-reproduction-pip-freeze.txt
 
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+export PYTHONPATH="$PWD/src"
 
 mkdir -p replay
 ```
@@ -161,7 +172,150 @@ The last command verifies the pinned archived certificates, not
 the newly replayed JSONs, and recomputes the rational norm bound.
 It does not rerun interval reconstruction.
 
-## 7. Independent review checklist
+## 7. S8.1 reproduction archive
+
+Run the package consistency check from the revised baseline:
+
+```bash
+python scripts/run_s801_reproduction.py --verify-only \
+  evidence/s801-reproduction-mac-recovered
+```
+
+Require S801_REPRODUCTION_PASS, 108 positive sector checks, zero
+optimizer calls, and the exact original operational bound. This
+checks recorded results, manifests and recovery metadata; it does
+not rerun matrix reconstruction. The fresh full suite was executed
+at 68b41692ac87fb0687886591d604c07ef1eef4a6, with 939 collected,
+936 passed, 3 historical skips and no failures/errors. At
+4e57c808003494ad9b31bf63055d13eecef34156 the recovered run reused
+the validated original-stage evidence and executed 15 recovery tests,
+recaptured environment metadata and reran reference-96.
+The archive contains the prior manifest and summary, the single
+recorded changed reference worker log, and the final file manifest.
+The S8.1 runner's fresh-run baseline guard predates S8.2–8.4;
+use the historical reproduction commit for a fresh S8.1 run,
+not an arbitrary later checkout. The separate commands in this
+supplement can be used at the revised baseline.
+
+## 8. Strengthened analytic bounds and pair sensitivity
+
+The S8.2 audit and S8.3 selection/sensitivity reports are
+`evidence/s802-strengthened-bounds.json`,
+`evidence/s803-pair-selection.json`, and
+`evidence/s803-frozen-dual-sensitivity.json`. The S8.3 worker log
+and each stage's test XML are archived.
+
+```bash
+python scripts/audit_s802_strengthened_bounds.py \
+  --output replay/s802-strengthened-bounds.json
+python scripts/audit_s803_pair_selection.py \
+  --output replay/s803-pair-selection.json
+python scripts/run_s803_pair_sensitivity.py \
+  --mode full --precision-bits 96 \
+  --rss-limit-mib 4096 --wall-limit-seconds 1800 \
+  --acknowledge-high-memory-risk \
+  --output replay/s803-frozen-dual-sensitivity.json
+```
+
+Require S802_STRENGTHENED_BOUND_AUDIT_PASS,
+S803_PAIR_SELECTION_AUDIT_PASS and S803_FROZEN_DUAL_SENSITIVITY_PASS.
+The last status only requires a passing all-eight baseline and
+classification of the declared cases. The ten proper subsets were
+inconclusive in the archived run; a different proposal may change
+a later outcome. Neither minimum pair count nor optimum error is
+determined.
+
+## 9. Alternative arithmetic
+
+S8.4a input enclosures and manifests are in
+`evidence/s804-enclosures-smoke/` and
+`evidence/s804-enclosures-full/`. The complete report is
+`evidence/s804-integer-psd-full.json`. Its standalone gate can
+be replayed without FLINT:
+
+```bash
+python scripts/verify_s804_integer_psd.py \
+  evidence/s804-enclosures-full \
+  --output replay/s804-integer-psd-full.json
+```
+
+Require S804_CONDITIONAL_INTEGER_PSD_PASS, 36/36 sectors and
+psd_gate_uses_flint false. The input enclosures remain
+FLINT-dependent premises. To rebuild the input enclosures:
+
+```bash
+python scripts/export_s804_psd_enclosures.py \
+  --acknowledge-high-memory-risk \
+  --output replay/s804-enclosures-full
+```
+
+S8.4b reconstructs all coefficients and the separation RHS without
+FLINT. Its exact result, input arrays, worker log and monitor
+are in `evidence/s804b-full-certificate/`. A minimal separate
+POSIX environment (not a historical freeze) can be made with
+Python 3.12 and the recorded package versions:
+
+```bash
+python3.12 -m venv /tmp/qcl-integer-venv
+source /tmp/qcl-integer-venv/bin/activate
+python -m pip install 'numpy==2.5.5' 'psutil==7.2.2' 'pytest==9.2.0'
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PWD/src" PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+python -m pytest tests/test_s804_integer_psd.py \
+  tests/test_s804b_dyadic_coefficients.py -o addopts='' -v
+python scripts/run_s804b_independent_certificate.py \
+  --order ABAB --twice-spin 10 --acknowledge-high-memory-risk \
+  --output replay/s804b-smoke-spin10
+python scripts/run_s804b_independent_certificate.py \
+  --rss-limit-mib 4096 --wall-limit-seconds 1800 \
+  --acknowledge-high-memory-risk \
+  --output replay/s804b-full-certificate
+```
+
+The minimal test prescription collects 32 tests (16 integer PSD
+tests and 16 dyadic coefficient tests), excluding the five bridge
+fixtures requiring FLINT. It has not been executed as a combined
+minimal-environment run. The runner blocks FLINT imports even when
+installed. The complete archived run took 888.676 seconds and
+274.719 MiB peak sampled worker RSS; those are measurements, not a
+runtime guarantee. The final status must be
+S804B_INDEPENDENT_ARITHMETIC_CERTIFIED, with all 36 positive
+sectors, a positive exact margin, zero optimizer calls and both
+coefficient_reconstruction_uses_flint and psd_gate_uses_flint false.
+A partial run cannot establish full exclusion.
+
+The integer path shares the analytic reductions, exact rotation
+source, witness and Python/NumPy semantics. It does not use
+FLINT coefficients or exported S8.4a arrays as premises. It is
+not an independent external replication or machine-checked
+proof. Reproduction compares exact validity conditions; a different
+numerical proposal may produce different congruence bounds.
+
+## 10. Final baseline regression gate
+
+The S8.1 full suite predates S8.2–S8.4b. Before v0.2 consolidation,
+run the full suite in the complete recorded environment (not the
+minimal no-FLINT environment):
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH="$PWD/src"
+mkdir -p evidence/s805-final-suite
+git rev-parse HEAD > evidence/s805-final-suite/execution-commit.txt
+python -m pip list --format=json > evidence/s805-final-suite/packages.json
+python -m pip check > evidence/s805-final-suite/pip-check.txt
+python -m pytest tests -o addopts='' -v \
+  --junitxml=evidence/s805-final-suite/tests.xml \
+  > evidence/s805-final-suite/tests.log 2>&1
+```
+
+Require zero failures/errors and no unexpected skips; compare
+testcase identities against all archived S8 regression reports.
+Preserve output, including failures, and use a new directory
+for a retry. The new suite result is pending and must not be
+inferred by adding separate counts.
+
+## 11. Independent review checklist
 
 1. Verify the corrected positive-flow characterization (Wechs et al.
    Proposition 5), padding and the labelled-to-type quotient.
@@ -173,20 +327,21 @@ It does not rerun interval reconstruction.
 4. Reconstruct the exact 60 rotations independently if possible;
    check the selected pair membership. No spanning theorem is
    required for the necessary-system exclusion.
-5. Review the dual witness inequality and both PSD verification
+5. Review the dual witness inequality and the ball and integer PSD
    methods; reproduce all 36 blocks. Check that failures are
    inconclusive rather than interpreted as feasibility.
 6. Review the exact Frobenius upper bounds and diamond factor of
-   eight, and the adaptive sequential hybrid bound.
+   eight, and the adaptive type-count hybrid and constructive approximation bound.
 7. Check the literature for promise-specific results, indirect
    reductions, and new versions of recent preprints. The review
-   date is 24 November 2026; no priority claim is made.
+   date is 25 November 2026; no priority claim is made.
 8. Review human authorship, AI disclosure, declarations and
    references before public dissemination.
 
-The worker logs mentioned by the archived JSON reports are not
-present in the evidence baseline. They can be regenerated by
-the guarded commands; the original individual logs should be
-preserved if available. The archived initial Schur test failure
-and successful retry remain visible. A fresh full-suite run on
-the final evidence baseline is not yet recorded.
+The original Phase 6/7 individual worker logs remain unavailable in
+the original baseline. Fresh S8.1 and S8.3/S8.4 logs are archived
+and the new timing table refers to the fresh executions. The initial
+Schur test failure and successful retry remain visible. The final
+revised-baseline full-suite run is pending at this draft stage.
+External replication, formal verification and novelty review
+remain open.
