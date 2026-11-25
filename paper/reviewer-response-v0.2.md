@@ -13,7 +13,7 @@ validation is claimed.
 
 ### 2.1 — Reproducibility
 
-**Response: substantially addressed internally; final-suite gate and external reproduction remain open.**
+**Response: internal reproduction and final-suite gate completed; external reproduction remains open.**
 
 S8.1 provides a fresh environment record, version-pinned requirements,
 numeric library configuration, package inventory, pip checks, full test
@@ -27,9 +27,7 @@ the archived rational separation endpoints. No optimizer ran.
 
 The 939-test suite (936 passes, three pre-existing optional-backend skips)
 ran at the S8.1 execution commit. The recovery tests ran separately, as
-did the subsequent S8.2–S8.4b tests. A full suite on the revised final
-baseline is requested in the supplement and must be recorded before
-v0.2 consolidation. The updated timing table uses the fresh logged runs,
+did the subsequent S8.2–S8.4b tests. The final consolidated suite on execution commit `5a8a4ba14f69bd7f173ce92235fd3d539731441e` collected 1,007 tests, with 1,004 passes, three historical optional-backend skips, zero failures/errors and three recorded CVXPY warnings (164.05 s). S805_FINAL_SUITE_AUDIT_PASS confirms all required test identities and unchanged proof/test sources. The complete test evidence and hash inventory are archived in `evidence/s805-final-suite/`. The updated timing table uses the fresh logged runs,
 not the unavailable original worker logs.
 
 The verify-only command checks package integrity and recorded endpoint
@@ -233,8 +231,7 @@ The labels do not alter the proof or its scope.
 
 ## Remaining gates before dissemination
 
-- Record the complete revised-baseline test suite, exact test identities
-  and environment. This cannot be replaced by summing targeted counts.
+- Completed internally: record and audit the complete revised-baseline test suite, exact test identities and package inventory. External execution remains open.
 - Conduct the second adversarial review, including the new integer
   arithmetic invariant, adaptive hybrid and approximation bound.
 - Seek independent human review/replication and assess indirect
