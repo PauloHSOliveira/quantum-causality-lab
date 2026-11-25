@@ -1,0 +1,23 @@
+{
+  "schema": "QCL-S806C-PROMISE-KERNEL-1",
+  "status": "S806C_EXACT_KERNEL_AUDIT_PASS",
+  "scope": "REAL_UNITAL_BLOCH_POLYNOMIALS_AT_R_HALF",
+  "single_polynomial_dimension": 55,
+  "single_restriction_rank": 35,
+  "single_kernel_dimension": 20,
+  "independent_gram_relations": 11,
+  "independent_cofactor_relations": 9,
+  "pair_bidegree_polynomial_dimension": 3025,
+  "pair_restriction_rank": 1225,
+  "pair_kernel_dimension": 1800,
+  "swap_probability_promise": "23/32",
+  "swap_probability_depolarizing": "5/8",
+  "physical_extension_counterexample_gap": "3/32",
+  "li_eq10_d2_upper_bound": "-5/3",
+  "encoding_rigidity_proof_is_analytic": true,
+  "switch_specific_indirect_reductions_excluded": false,
+  "source_sha256": "33695ecd403def8e10b6ff4436457101477cf1bac92bdb178dad0cfa161b15ad",
+  "optimizer_calls": 0,
+  "independent_external_review": false,
+  "novelty_established": false
+}
