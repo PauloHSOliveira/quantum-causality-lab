@@ -350,7 +350,7 @@ The integrated S8.6a–d baseline is
 The four stages add only audits, tests, documentation and evidence.
 The historical witness, coefficient reconstruction and integer PSD gate
 are unchanged. The v0.2 full-suite report remains an execution at its
-recorded commit, not a full-suite result for this baseline.
+recorded commit. A separate integrated S8.6e suite has now been archived for v0.3.
 
 | Evidence file (under evidence/) | Git blob |
 |---|---|
@@ -361,6 +361,7 @@ recorded commit, not a full-suite result for this baseline.
 | s806c-promise-kernel.json | 5d407ec11e1120b9b1fb2d16d17779b4cb30633d |
 | s806d-tests.xml | 3d3ded7bc5d12960ddac2daa55a7c348edbc6693 |
 | s806d-adversarial-perturbations.json | 0058797e7e95d28d0d633aed4a5182316cba4d3d |
+| s806e-final-tests.xml | 35ca46189fad920bdf6b63f1dcaed1ec1756fb89 |
 
 Source documents:
 [necessity and quotient](../docs/SPRINT-8.6A-QCCC-NECESSITY.md),
@@ -389,8 +390,24 @@ python scripts/audit_s806d_adversarial_perturbations.py --output replay/s806d-ad
 The three separate archived targeted runs passed 18, 6 and 9 tests,
 respectively (33 additional tests, no failures or skips). The combined
 targeted command above has not itself been executed in the archived runs.
-A new complete regression run remains distinct from the historical 1007
-test suite. Expected audit conditions:
+The separate S8.6e full suite collected 1040 tests, with 1037 passes,
+three historical optional-backend skips, zero failures and errors.
+The XML records 170.644 s (170.65 s in the supplied console summary).
+The console log reports the same three CVXPY warnings as v0.2.
+The uploaded XML contains exactly the union of the 1007 historical
+identities and 33 new identities, with matching outcomes and no duplicates.
+The evidence commit b690e5c144bafd7dbf821b65f52123be1a6a30c7 differs
+from the preceding manuscript branch head 3dfbe2d2b4a43690c9810bcc5cca06a1bbe7b1e7
+only by the new XML. The supplied console transcript reports checkout
+of that manuscript branch and Python 3.12.16, pytest 9.2.0 on Darwin;
+a new package inventory and independently recorded execution SHA were
+not collected. The remote audit checked archived identities, outcomes
+and repository trees, not execution of the tests. To reproduce, use a
+clean worktree at the preceding manuscript head and the recorded environment,
+then run `python -m pytest tests -o addopts='' -v --junitxml=replay/s806e-final-tests.xml`
+with the environment variables above. Preserve fresh results separately.
+
+Expected audit conditions:
 
 - S806A_TOPOLOGY_AUDIT_PASS: 65 labelled nodes, 19 type nodes,
   64 edges, 18 canonical edges, 46 zero edges, trace 64.
