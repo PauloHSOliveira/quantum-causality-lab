@@ -8,8 +8,7 @@ The original evidence baseline is commit
 `d8ae8a0869aa841c13480f67aa4199b2df53c64c`. The revised baseline is
 `1c6d81d248c8fa3af8759ecf5bda4baf01406cdc` of
 https://github.com/PauloHSOliveira/quantum-causality-lab.
-The v0.2 revision changes documentation and adds a final-suite evidence audit; a final-suite
-evidence commit is requested before consolidation. Verification does
+The v0.2 revision changes documentation and adds a final-suite evidence audit. The final suite was executed on commit `5a8a4ba14f69bd7f173ce92235fd3d539731441e`; its evidence is archived in `evidence/s805-final-suite/`. Verification does
 not require rerunning numerical optimization or modifying proof
 sources. All commands below run from the repository root.
 
@@ -293,8 +292,7 @@ numerical proposal may produce different congruence bounds.
 
 ## 10. Final baseline regression gate
 
-The S8.1 full suite predates S8.2–S8.4b. Before v0.2 consolidation,
-run the full suite in the complete recorded environment (not the
+The S8.1 full suite predates S8.2–S8.4b. To reproduce the completed v0.2 regression gate, checkout the recorded execution commit `5a8a4ba14f69bd7f173ce92235fd3d539731441e` in a separate clean worktree and run the full suite in the complete recorded environment (not the
 minimal no-FLINT environment):
 
 ```bash
@@ -313,8 +311,7 @@ python scripts/audit_s805_final_suite.py evidence/s805-final-suite \
 
 Require S805_FINAL_SUITE_AUDIT_PASS, zero failures/errors and no unexpected skips. The audit compares testcase identities against all archived S8 regression reports, checks source consistency and records evidence hashes. It does not replay the tests.
 Preserve output, including failures, and use a new directory
-for a retry. The new suite result is pending and must not be
-inferred by adding separate counts.
+for a retry. The archived S805_FINAL_SUITE_AUDIT_PASS records 1,007 collected and required identities, 1,004 passed, three historical optional-backend skips, zero failures/errors, and 164.05 s elapsed. Three CVXPY warnings are preserved in the log. The audit binds five evidence files by SHA-256 and six historical JUnit archives; it verifies recorded results rather than independently executing them. A fresh run must be evaluated on its own evidence.
 
 ## 11. Independent review checklist
 
@@ -342,7 +339,6 @@ inferred by adding separate counts.
 The original Phase 6/7 individual worker logs remain unavailable in
 the original baseline. Fresh S8.1 and S8.3/S8.4 logs are archived
 and the new timing table refers to the fresh executions. The initial
-Schur test failure and successful retry remain visible. The final
-revised-baseline full-suite run is pending at this draft stage.
+Schur test failure and successful retry remain visible. The final revised-baseline full-suite run passed the S8.5 regression audit.
 External replication, formal verification and novelty review
 remain open.
