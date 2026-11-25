@@ -69,8 +69,10 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def baseline():
+def baseline(out=None):
     head = git("rev-parse", "HEAD")
+    require(subprocess.run(["git","merge-base","--is-ancestor",BASE,head], cwd=ROOT).returncode==0,
+            "Evidence baseline must be an ancestor of execution commit")
     changes = git("diff", "--name-status", "--no-renames", BASE, head)
     for line in changes.splitlines():
         status, name = line.split("\t", 1)
@@ -78,6 +80,9 @@ def baseline():
                 "Non-documentation/reproduction change from evidence baseline: "+name)
     require(not git("status", "--porcelain", "--untracked-files=no"),
             "Tracked checkout/index must be clean")
+    for name in git("ls-files","--others","--exclude-standard").splitlines():
+        require(out is not None and (ROOT/name).resolve().is_relative_to(out),
+                "Untracked file outside the reproduction directory: "+name)
     return head
 
 
@@ -295,7 +300,7 @@ def reproduce(out):
                "independent_external_review":False,"novelty_established":False}
     try:
         capture_environment(out,env)
-        run(out,"full-tests",["-m","pytest","-o","addopts=","-v",
+        run(out,"full-tests",["-m","pytest","tests","-o","addopts=","-v",
                             "--junitxml="+str(out/"full-tests.xml")],env,timeout=1800)
         check_tests(out/"full-tests.xml",[ROOT/"evidence"/a for a in ARCHIVED_XML])
         run(out,"archive-audit",["scripts/audit_s607_qccc_evidence.py"],env)
@@ -312,7 +317,7 @@ def reproduce(out):
             check_certificate(read_json(out/(stem+".json")),read_json(ROOT/"evidence"/archive),
                               bits,ref)
         summary["results"] = check_outputs(out)
-        require(baseline()==head, "Execution commit changed")
+        require(baseline(out)==head, "Execution commit changed")
         summary["status"]="S801_REPRODUCTION_PASS"
     except (Exception,KeyboardInterrupt) as e:
         summary["error"]=f"{type(e).__name__}: {e}"
