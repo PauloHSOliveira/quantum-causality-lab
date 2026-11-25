@@ -103,8 +103,10 @@ The existing index example c=2,p=1 gives bitstring 1001, index 9.
 ## Evidence and open gates
 
 The three additional targeted regression runs report 18+6+9=33
-passes. The 1007-test full-suite archive belongs to v0.2; no new
-integrated full-suite result is asserted yet. No historical
+passes. The integrated v0.3 regression run collected 1040 tests,
+with 1037 passes, three historical skips, no failures/errors and
+three historical CVXPY warnings (170.65 s). The archived XML matches
+all 1040 required test identities and outcomes. No historical
 certificate or witness was changed. The formal verification roadmap
 proposes Lean 4, but no Lean proof has yet been checked. Independent
 human review, external execution, complete formal verification and
