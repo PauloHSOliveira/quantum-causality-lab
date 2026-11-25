@@ -1,0 +1,127 @@
+{
+  "schema_version": "QCL-S804-PSD-ENCLOSURE-1",
+  "status": "ENCLOSURES_EXPORTED",
+  "proof_scope": "QC_CC_2_2_AT_ETA_LAMBDA_HALF_ASSUMING_ESTABLISHED_TYPE_TREE_SU2_CAUSAL_REDUCTION",
+  "eta": 0.5,
+  "lambda": 0.5,
+  "trace": 64,
+  "order_types": [
+    "ABAB"
+  ],
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "precision_bits": 96,
+  "a_grid_bits": 44,
+  "shift_exact_dyadic": {
+    "mantissa": "-294628837633219",
+    "exponent2": -55
+  },
+  "rhs_upper_endpoint": {
+    "mantissa": "-41544550768063232638660239701",
+    "exponent2": -96
+  },
+  "margin_lower_endpoint": {
+    "mantissa": "79228162514249606251798869",
+    "exponent2": -96
+  },
+  "sectors": [
+    {
+      "order": "ABAB",
+      "twice_spin": 0,
+      "dimension": 168,
+      "file": "sector-ABAB-0.npz",
+      "sha256": "cc9097aa71d5d69cc1d2fa2f03f681930eb3950eb1b22513ac908ef2d98b5594",
+      "bytes": 259921
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 2,
+      "dimension": 360,
+      "file": "sector-ABAB-2.npz",
+      "sha256": "1e33af4564754f25929ed6f82f6638a69311b0bc03385cf95bf2f7891c837184",
+      "bytes": 1185702
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 4,
+      "dimension": 300,
+      "file": "sector-ABAB-4.npz",
+      "sha256": "890728533a703a262def5a4a295ab9122b27e21fa54b4fb3d8646247a65b5e7d",
+      "bytes": 834567
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 6,
+      "dimension": 140,
+      "file": "sector-ABAB-6.npz",
+      "sha256": "4fde0c09c977e02078775ef2cf971cbed5cb1d3f46f8401f083cda307b379049",
+      "bytes": 181496
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 8,
+      "dimension": 36,
+      "file": "sector-ABAB-8.npz",
+      "sha256": "dfc4bbff8244fec37081ba0c37c883c4130b41eb599d8e05128efa396a3ce7da",
+      "bytes": 11955
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 10,
+      "dimension": 4,
+      "file": "sector-ABAB-10.npz",
+      "sha256": "94fdd87b5fdae4bac3f193dac831044e21294041afc25285bde449c6bac16972",
+      "bytes": 738
+    }
+  ],
+  "source_sha256": {
+    "src/qclab/qcs01_reference_spin_ladder.py": "5e8b64fc16423d274f2db35e8a96c948f9831e73a485da1af9190c994677ba7d",
+    "scripts/audit_s702a_qccc_schur_basis.py": "7f7157a544cf5500b7cad966361c6311cae869f8e2c6acdcc3c3026f4223e269",
+    "src/qclab/qcs01_reference_causal_coefficients.py": "8d6216ab451c60fb5522e7ecc6f4ad90922ab793b1ee1ac05f93a9f45a9a9da1",
+    "scripts/audit_s702b_qccc_causal_coefficients.py": "fca94417432fa936a90a04ca286d41b1c8601593bd92e849f5ab0d7448655f9d",
+    "src/qclab/qcs01_reference_quantum_links.py": "e5e8715c5557019ffea64d844467e625c310d9f1fbaae5e86406d271628b070e",
+    "scripts/audit_s702c_qccc_quantum_links.py": "ea70af2c2904c49bfd50eec8d97e40f8c3a02fa745223791025aaffe11193797",
+    "src/qclab/qcs01_reference_certificate.py": "0041d009852dc7222db8d11adadef5138139be84390de70075ff13f55ecf2557",
+    "scripts/verify_qcs01_qccc_reference_certificate.py": "47a70dc2440bbb3c720a7e63db2487113ade54f7367b7271b9da4ca06b7e9607",
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "scripts/run_qcs01_fo4_guarded_scs.py": "0997c2c617d51a0c21eca4cd018709de7b2053b90e3a0cd1cf63cc790d0cae0c",
+    "scripts/export_s804_psd_enclosures.py": "336b0e6bd5f89256cd2d39fec8f6b4b6f6142a99cdc2aa567b6db4d2522bb231",
+    "scripts/s804_integer_psd.py": "d380c9c789b1fe16f652020bfe3844b1fc8cbc64a4f515ec30a28069f048e00f"
+  },
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "optimizer_calls": 0,
+  "coefficient_enclosures_use_flint": true
+}
