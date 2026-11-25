@@ -1,12 +1,12 @@
 # A finite-query obstruction to quantum switch simulation for depolarized qubit unitaries
 
-**Manuscript v0.2 — 25 November 2026 — revised draft for expert review**
+**Manuscript v0.3 — 25 November 2026 — revised draft for expert review**
 
 Author name, affiliation, correspondence address and ORCID to be confirmed by the human author before submission.
 
 ## Abstract
 
-We consider deterministic quantum circuits with classical control of causal order (QC-CC) using at most two independent calls to each of two unknown qubit channels, each promised to be a unitary conjugation mixed with complete depolarization at weight one half. The desired output is the full coherent control-target quantum switch channel. A chronological history quotient, elimination of intermediate positive operators and simultaneous SU(2) twirling reduce universal feasibility to a necessary finite semidefinite system with six terminal orders and eight deterministically selected rotation pairs. An archived dual witness separates this system with certified margin exceeding 0.000999. Two internal ball-arithmetic reconstruction paths and a third reconstruction path using integer fixed-point enclosures and exact Gaussian-integer congruence tests verify all 36 shifted terminal blocks. The third path does not use FLINT/Arb; all paths share the mathematical reduction, rotation inventory and witness. Conditional on the stated analytic and software assumptions, the witness excludes exact QC-CC simulation and yields a worst-case half-diamond error lower bound of approximately 3.0142562 × 10⁻⁴. An explicit classically controlled strategy supplies an error upper bound of 13/32 at the central promise. A type-count adaptive hybrid argument gives a nonzero, small noise neighborhood of strict exclusion. A fresh internal reproduction package and a fixed-witness subset sensitivity study document the computational evidence. We do not claim an optimal error, minimum pair count, general finite-query impossibility, experimental advantage, external replication or established priority.
+We consider deterministic quantum circuits with classical control of causal order (QC-CC) using at most two independent calls to each of two unknown qubit channels, each promised to be a unitary conjugation mixed with complete depolarization at weight one half. The desired output is the full coherent control-target quantum switch channel. A chronological history quotient, elimination of intermediate positive operators and simultaneous SU(2) twirling reduce universal feasibility to a necessary finite semidefinite system with six terminal orders and eight deterministically selected rotation pairs. An archived dual witness separates this system with certified margin exceeding 0.000999. Two internal ball-arithmetic reconstruction paths and a third reconstruction path using integer fixed-point enclosures and exact Gaussian-integer congruence tests verify all 36 shifted terminal blocks. The third path does not use FLINT/Arb; all paths share the mathematical reduction, rotation inventory and witness. Conditional on the stated analytic and software assumptions, the witness excludes exact QC-CC simulation and yields a worst-case half-diamond error lower bound of approximately 3.0142562 × 10⁻⁴. An explicit classically controlled strategy supplies an error upper bound of 13/32 at the central promise. A type-count adaptive hybrid argument gives a nonzero, small noise neighborhood of strict exclusion. Internal reproduction, a fixed-witness subset sensitivity study, an exact original-coordinate spectral perturbation budget and 72 perturbed-block positivity checks document the computational evidence. For the fixed-noise promise we characterize the quadratic restriction kernel, give a physical counterexample to generic polynomial extension and establish deterministic finite-query encoding rigidity on convex input domains. We do not claim an optimal error, minimum pair count, general finite-query impossibility, experimental advantage, external replication or established priority.
 
 **Keywords:** quantum switch; classically controlled causal order; noisy quantum channels; quantum combs; semidefinite programming; rigorous computation; diamond norm.
 
@@ -151,6 +151,10 @@ Relabelling preserves the chronological partial traces. After diagonal insertion
 Conversely, a type tree can be lifted into the labelled tree by naming the first occurrence of each type with index 1 and the second with index 2, and assigning zero to noncanonical labelled histories. Every admissible type child corresponds to exactly one canonical child. Noncanonical prefixes have no canonical descendants, so the zero-branch equations also hold. Equations (7)–(9) thus reproduce the labelled positive-flow equations. The cited characterization yields a QC-CC realization of the lifted tree.
 
 In particular, terminal branches need not be separately normalized combs. Their weights can depend on the external input and on channel outcomes. Replacing this model with a convex mixture of independently normalized fixed orders would be a restriction and would not establish Result 1.
+
+**Direct necessity and exact quotient.** Proposition 5 of [1] and its Appendix B.2 supply the ordered-history characterization; [2] corrects Proposition 7 for QC-QC, not the QC-CC characterization used here. Necessity can also be obtained directly: retain the classical instrument record in orthogonal memory sectors, compose known CP maps along each branch, and sum outcomes selecting the same next type while retaining the private record. Open all oracle ports, feed unnormalized Bell pairs into the open inputs, retain their references and open outputs, and trace private memory. The resulting cut and terminal Choi operators are positive. Summing the next-call instrument and tracing its output gives the trace of its incoming memory and previous oracle output; applied to Bell matrix units this gives exactly the parent prefix tensored with identity on that output. The root and final known channel give (7) and (9) by the same trace-preserving identity. This argument does not bound private finite-dimensional memory or require branch weights independent of oracle outcomes. Continuous classical records can be integrated in the finite-dimensional open-port spaces.
+
+More explicitly, for labelled prefixes \(s\) write \(\pi(s)\) for the type word. For each type edge \(h\to g\), all labelled children of elements of \(\pi^{-1}(h)\) having type \(g\) form a disjoint partition of \(\pi^{-1}(g)\), since deleting the final label gives a unique parent. Thus no extra multiplicities appear in (8). The canonical lift labels occurrences consecutively; every admissible extension of a canonical prefix has exactly one canonical child of that type, and a noncanonical prefix has no canonical descendant. Zero assignments therefore satisfy all noncanonical flow equations. The finite S8.6a audit enumerates 65 labelled nodes, 19 type nodes, 64 labelled edges, 18 canonical edges and 46 zero edges, including the root. This checks combinatorics, not the quantum instrument theorem. Only necessity is used in Result 1: existence of a physical simulator implies a positive-flow solution. An infeasible necessary system suffices; the converse from finite constraints to universal equality is not required. See the expanded proof in the reproducibility archive.
 
 ### 4.2 Elimination of intermediate positive operators
 
@@ -459,6 +463,42 @@ Its maximum total congruence error bound is approximately \(2.8626764\times10^{-
 
 **Proof of Result 1.** Sections 4.1–4.6 map any universal simulator to a solution of (15). The archived ball calculations verify (17) with (18) and (25); the integer reconstruction also verifies (17) with (18) and (25a). The dual inequality in Section 5 excludes the necessary system and therefore the universal simulator under the stated assumptions.
 
+### 6.3 Original-coordinate spectral slack and controlled perturbations
+
+The congruence residual is dimensionless and is compared with one, not with the operational error bound (5). Let \(A_{h,j}=H_{h,j}-t w_j I\), \(w_j=2j+1\), and let \(Q=P/2^{36}\) be an exact Gaussian-integer preconditioner after scaling. If the integer gate certifies \(\|Q^\dagger A_{h,j}Q-I\|_{\rm op}\le u<1\), then \(Q^\dagger A_{h,j}Q\succeq(1-u)I\). A singular square \(Q\) would annihilate a nonzero vector, contradicting strict positivity; invertibility follows without a separate determinant test. For \(x=Qv\),
+
+\[
+x^\dagger A_{h,j}x\ge (1-u)\|v\|^2\ge
+\frac{1-u}{\|Q\|_{\rm op}^2}\|x\|^2.
+\]
+
+The induced norm inequality gives \(\|Q\|_{\rm op}^2\le q_2=\rho(P)\rho(P^\dagger)/2^{72}\), with \(\rho\) the integer row-sum bound in Section 6.2. Hence \(\ell_{h,j}=(1-u)/q_2\) is an exact lower bound in the original reduced coordinates. Replaying the positivity gate on all 36 pinned S8.4b enclosures with fresh proposals gives
+
+\[
+\mu=\min_{h,j}\ell_{h,j}/w_j
+=\frac{3322974860722529146439829928390649}{8777029500849526996097864511505249075200}
+\approx 3.7859903062\times10^{-7}.
+\]
+
+The limiting sector is BBAA, \(j=1\), dimension 360. In particular \(H_{h,j}\succeq(t+\mu)w_j I\).
+
+Suppose Hermitian perturbations of the assembled dual blocks satisfy \(\|D_{h,j}\|_{\rm op}\le\alpha w_j\) and the scalar RHS \(\beta\) increases by at most \(b\ge0\). Assuming the same PSD variables, trace normalization and pairing, the shifted blocks remain PSD at \(t'=t-\max(0,\alpha-\mu)\). Their separation is at least
+
+\[
+\Delta_{\rm int}-64\max(0,\alpha-\mu)-b,
+\]
+
+where \(\Delta_{\rm int}=1208925819614404382455/1208925819614629174706176\) is the S8.4b margin lower bound. Strict positivity is sufficient. At fixed shift, \(\alpha\le\mu\) and \(b<\Delta_{\rm int}\) suffice. For uniform Hermitian entrywise perturbations bounded in \(|\Re D_{ij}|+|\Im D_{ij}|\) by \(\delta\), the maximum dimension-to-weight ratio is 168, so \(\delta\le\mu/168\) suffices at fixed shift. These are bounds on assembled blocks, not raw physical channel coefficients.
+
+S8.6d adds exact dyadic Hermitian perturbations with negative diagonals and disjoint complex off-diagonal pairs to every archived block, preserving its enclosure radius. Both predetermined cases pass all 36 exact positivity gates:
+
+| Case | Weighted perturbation budget | Synthetic RHS increase | Retained separation lower bound | Largest congruence residual upper |
+|---|---:|---:|---:|---:|
+| Fixed shift | 1.8929952e-7 | 0.000500 | 0.000500 | 2.878887e-5 |
+| Adjusted shift | 8.1910991e-6 | 0.000250 | 0.0002439424 | 2.329289e-5 |
+
+Displayed decimals are approximate; the reports contain exact rational endpoints. The adjusted shift is rounded upward in downward-shift magnitude on grid \(2^{-44}\), with extra \(\mu/4\) slack. The singular-proposal and negative-diagonal controls are inconclusive at the gate (not accepted); the malformed non-Hermitian enclosure raises an input-validation error. The negative diagonal separately proves nonpositivity for that control. No optimizer or new coefficient reconstruction ran. The RHS increase is synthetic, not derived from an oracle perturbation. These experiments validate the specified perturbation directions and the exact gate; they do not exclude arbitrary unmodelled systematic errors, prove a new physical-channel claim or constitute external replication.
+
 ## 7. Operational error bound
 
 For a deterministic simulator, twirl the tree as in Section 4.3. Let \(X\) be its reduced PSD terminal blocks and \(\overline{\mathcal C}\) its output map. The causal equations and weighted trace constraint are exact even if the target links are approximate. Applying (17) gives
@@ -572,11 +612,29 @@ For an explicit counterexample to preservation of the promise by identity mixing
 
 The literature comparison is targeted through 25 November 2026, not exhaustive. No prior result with the complete combination of the specified promise, coherent interface, QC-CC budget and quantitative bound has been identified in the reviewed sources. An indirect derivation or unreviewed prior work remains possible. The November preprints are identified as preprints, not peer-reviewed results.
 
+### 9.1 Algebraic and physical obstructions to generic transfer
+
+Let \(P_r=\{rR:R\in SO(3)\}\), \(r=1/2\) at the central promise. The coefficient-extraction arguments of [5] (Section S2.B, Corollary S2.2 and Theorem S2.7) and [6] (Lemma 6 and Proposition 7) use simultaneous identity mixtures in repeated slots. Exactness along those mixtures is not implied here. In fact, for distinct \(T_0,T_1\in P_r\),
+
+\[
+\|(1-x)T_0+xT_1\|_F^2=3r^2-x(1-x)\|T_0-T_1\|_F^2,
+\]
+
+so no nonconstant affine segment is contained in \(P_r\). Replacing the identity by a different promised channel does not supply the missing affine path.
+
+**Quadratic restriction lemma.** For \(r>0\), the real polynomials of total degree at most two in the nine entries of \(T\) have dimension 55; their restrictions to \(P_r\) have dimension 35. To see this, use quaternion coordinates \(q=(w,x,y,z)\), \(N=\sum q_i^2\), and the homogeneous quadratic rotation numerator \(M(q)=NR(q)\). The ten quadratics \(N,M_{ij}\) form a basis of homogeneous quadratics: diagonal combinations recover the four squares and symmetric/antisymmetric combinations recover the six cross products. Substitution \(T=rM/N\) and multiplication by \(N^2\) maps the degree-at-most-two space onto the homogeneous quartics in four variables (products of quadratics span these quartics). A quartic vanishing for every nonzero real quaternion is zero. Thus the rank is \(\binom73=35\), and the kernel has dimension 20. The eleven independent equations from \(T^\mathsf{T}T=TT^\mathsf{T}=r^2I\) (one shared trace relation) and the nine cofactor equations \(\operatorname{cof}(T)=rT\) form a basis: the Gram off-diagonal monomials are distinct, the diagonal equations have only the shared trace dependence, and the cofactor equations have independent linear parts. For two independent boxes the bidegree-at-most-(2,2) restriction is the tensor product of these maps, with domain dimension 3025, rank 1225 and kernel dimension 1800. Exact rational elimination verifies these counts at \(r=1/2\) in S8.6c.
+
+**Physical counterexample to generic extension.** With two independent uses prepare two normalized Choi states \(\rho_J=J/2\), and measure SWAP on them. For a unital qubit channel Pauli orthogonality gives \(\operatorname{Tr}\rho_J^2=(1+\|T\|_F^2)/4\), so the symmetric outcome has probability \((1+\operatorname{Tr}\rho_J^2)/2\). This is \(23/32\) everywhere on \(P_{1/2}\), but \(5/8\) at complete depolarization. A constant classical-output procedure with probability \(23/32\) agrees everywhere on the promise and differs by \(3/32\) at depolarization. These are physical deterministic procedures, not switch simulators. Consequently even physical finite-query output maps need not be uniquely determined off this promise.
+
+**Finite-query encoding rigidity lemma.** Let a fixed deterministic bounded-query circuit take an input channel (or tuple of channels) from a convex domain and return an unflagged channel in \(P_r\) for a fixed \(r>0\). It must be constant on that domain. Along any affine path between two inputs, the output Choi entries and real Bloch entries \(t_{ij}(s)\) are polynomials in the path parameter \(s\), by slot multilinearity and summation of classical branches. The unconditional output satisfies \(\sum_{ij}t_{ij}(s)^2=3r^2\) on an interval, hence identically as a real polynomial. If their maximal degree were \(m>0\), the coefficient of \(s^{2m}\) would be the positive sum of squares of the degree-\(m\) leading coefficients. Contradiction. The Bloch entries are constant; unitality and trace preservation fix the remaining entries. Arbitrary endpoints give the claim. This argument rules out a nonconstant standalone deterministic finite-query encoding of arbitrary channels into the unflagged promise, but does not rule out postselected or flagged encoders, retained side information, or a decoder with extra original-oracle access. It is not itself a proof of switch non-simulability.
+
+These results block specified transfer routes, not every possible switch-specific indirect reduction. Their own priority is not established. The S8.6c document records the targeted prior-art comparison and additional support argument for exact noise inversion. We make no claim that the general-channel results are incorrect or that our restricted result supersedes them.
+
 ## 10. Limitations and future directions
 
 The result is confined to deterministic, memoryless black-box qubit channels, the full coherent control-target interface, and the budget (2,2). It does not address arbitrary query counts for this promise, heralded simulation, a simulator with access to the channels' environments, correlated repeated uses, or a fixed-control/measurement-only target. It establishes no optimal diamond error or global noise phase boundary. The certified local square is small; extending it requires a stronger witness or new analysis. No optimized pair selection or proof of minimal cardinality is supplied.
 
-The proof is computer-assisted and depends on the QC-CC characterization, the chronological quotient, covariance, correct Schur and link coefficients and outward arithmetic. The integer path removes FLINT from its reconstruction and acceptance gates but shares the model, witness and rotation source. The code comparisons and regression tests support, but do not substitute for, the analytic justification. A formal machine-checked proof, independently generated rotation inventory, external reproduction, or a simpler analytic obstruction would strengthen confidence. External specialists should review the model, reductions, dual inequality, operational corollary and possible prior-art implications. No physical quantum device was used; the calculation was performed on a conventional computer. The result concerns the mathematical capabilities of oracle circuits, not the ability of classical computers to numerically simulate known small quantum systems.
+The proof is computer-assisted and depends on the QC-CC characterization, the chronological quotient, covariance, correct Schur and link coefficients and outward arithmetic. The integer path removes FLINT from its reconstruction and acceptance gates but shares the model, witness and rotation source. The code comparisons and regression tests support, but do not substitute for, the analytic justification. A formal machine-checked proof (a separate planned Lean 4 effort, not a completed validation), independently generated rotation inventory, external reproduction, or a simpler analytic obstruction would strengthen confidence. External specialists should review the model, reductions, dual inequality, operational corollary and possible prior-art implications. No physical quantum device was used; the calculation was performed on a conventional computer. The result concerns the mathematical capabilities of oracle circuits, not the ability of classical computers to numerically simulate known small quantum systems.
 
 ## 11. Conclusion
 
@@ -584,7 +642,7 @@ Under the specified oracle model and mathematical reductions, the archived dual 
 
 ## Data and code availability
 
-The complete research archive is available in [quantum-causality-lab](https://github.com/PauloHSOliveira/quantum-causality-lab). The original evidence baseline is commit [d8ae8a0](https://github.com/PauloHSOliveira/quantum-causality-lab/tree/d8ae8a0869aa841c13480f67aa4199b2df53c64c); the revised evidence baseline is [1c6d81d](https://github.com/PauloHSOliveira/quantum-causality-lab/tree/1c6d81d248c8fa3af8759ecf5bda4baf01406cdc). See [reproducibility.md](reproducibility.md) for the archived artifact identifiers, verification commands and trust boundaries. No new optimization is required to verify the reported certificate.
+The complete research archive is available in [quantum-causality-lab](https://github.com/PauloHSOliveira/quantum-causality-lab). The original evidence baseline is commit [d8ae8a0](https://github.com/PauloHSOliveira/quantum-causality-lab/tree/d8ae8a0869aa841c13480f67aa4199b2df53c64c); the revised evidence baseline is [1c6d81d](https://github.com/PauloHSOliveira/quantum-causality-lab/tree/1c6d81d248c8fa3af8759ecf5bda4baf01406cdc). See [reproducibility.md](reproducibility.md) for the archived artifact identifiers, verification commands and trust boundaries. The S8.6a–d evidence baseline is [b870f62](https://github.com/PauloHSOliveira/quantum-causality-lab/tree/b870f629668e735b94ff6abafd97b4e579fd0e7a). No new optimization is required to verify the reported certificate. The 33 additional targeted regression tests passed in separate runs; the v0.2 full-suite execution is historical, not a new v0.3 full-suite run.
 
 ## Declarations (to be confirmed before submission)
 
