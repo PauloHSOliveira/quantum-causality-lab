@@ -377,3 +377,32 @@ are S8.3. Alternate arithmetic infrastructure is S8.4. The
 bibliography and manuscript revisions, formal response to the
 review and external validation remain separate gates. No claim of
 novelty or external acceptance is made.
+
+
+## 10. Operator commands and acceptance
+
+From a clean checkout with the existing Python environment:
+
+    git fetch origin
+    git switch research/s8.2-mathematical-strengthening
+    source .venv312/bin/activate
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest tests/test_audit_s802_strengthened_bounds.py -o addopts='' -v --junitxml=evidence/s802-strengthened-bounds-tests.xml
+
+    python scripts/audit_s802_strengthened_bounds.py --output evidence/s802-strengthened-bounds.json
+
+Expected 14 passing tests, status S802_STRENGTHENED_BOUND_AUDIT_PASS,
+closed square lower greater than 764/10^7, open square radius 2B/9,
+center upper 13/32 and zero optimizer calls. The script reruns the
+archived S7.4 rational audit and checks the pinned S8.1 summary, not
+the interval coefficient reconstruction. The numeric fixtures do
+not prove the analytic hybrid or diamond-norm inequalities.
+
+Keep both files and push after checking the results:
+
+    git add evidence/s802-strengthened-bounds*
+    git commit -m "evidence: validate refined analytic bounds"
+    git push origin research/s8.2-mathematical-strengthening
+
+The new tests and audit have not been executed in the authoring
+environment. External expert review remains necessary.
