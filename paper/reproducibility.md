@@ -1,8 +1,8 @@
 # Reproducibility supplement
 
-Companion to [manuscript.md](manuscript.md), v0.2.
+Companion to [manuscript.md](manuscript.md), v0.3. Sections 1–11 preserve the historical v0.2 reproduction commands and their pinned baselines; Section 12 adds the v0.3 evidence baseline.
 
-## 1. Evidence baseline
+## 1. Historical evidence baseline (v0.2)
 
 The original evidence baseline is commit
 `d8ae8a0869aa841c13480f67aa4199b2df53c64c`. The revised baseline is
@@ -342,3 +342,104 @@ and the new timing table refers to the fresh executions. The initial
 Schur test failure and successful retry remain visible. The final revised-baseline full-suite run passed the S8.5 regression audit.
 External replication, formal verification and novelty review
 remain open.
+
+## 12. Second-review evidence (v0.3)
+
+The integrated S8.6a–d baseline is
+`b870f629668e735b94ff6abafd97b4e579fd0e7a` .
+The four stages add only audits, tests, documentation and evidence.
+The historical witness, coefficient reconstruction and integer PSD gate
+are unchanged. The v0.2 full-suite report remains an execution at its
+recorded commit. A separate integrated S8.6e suite has now been archived for v0.3.
+
+| Evidence file (under evidence/) | Git blob |
+|---|---|
+| s806-ab-tests.xml | 830bbcbeabeca511aeb3b004b8c4cb5f69140f5a |
+| s806a-type-quotient.json | 12896fbfe6ae696ee865396f7c86f06c01644e87 |
+| s806b-spectral-slack.json | a14fe9d6cb5af929cb2912888193e2c8ad38cd82 |
+| s806c-tests.xml | 01164d0650783fbc6d1f4818bdcdee37aea2f54f |
+| s806c-promise-kernel.json | 5d407ec11e1120b9b1fb2d16d17779b4cb30633d |
+| s806d-tests.xml | 3d3ded7bc5d12960ddac2daa55a7c348edbc6693 |
+| s806d-adversarial-perturbations.json | 0058797e7e95d28d0d633aed4a5182316cba4d3d |
+| s806e-final-tests.xml | 35ca46189fad920bdf6b63f1dcaed1ec1756fb89 |
+
+Source documents:
+[necessity and quotient](../docs/SPRINT-8.6A-QCCC-NECESSITY.md),
+[spectral slack](../docs/SPRINT-8.6B-SPECTRAL-SLACK.md),
+[prior-art reductions](../docs/SPRINT-8.6C-PRIOR-ART-REDUCTIONS.md),
+[adversarial perturbations](../docs/SPRINT-8.6D-ADVERSARIAL-PERTURBATIONS.md).
+
+In a clean worktree at the integrated baseline, activate the complete
+recorded environment from Section 2. Use fresh replay filenames.
+
+```bash
+git checkout b870f629668e735b94ff6abafd97b4e579fd0e7a
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH="$PWD/src"
+mkdir -p replay
+python -m pytest tests/test_s806_reduction_slack.py \
+  tests/test_s806c_promise_kernel.py \
+  tests/test_s806d_adversarial_perturbations.py \
+  -o addopts='' -v --junitxml=replay/s806-targeted-tests.xml
+python scripts/audit_s806a_type_quotient.py --output replay/s806a-type-quotient.json
+python scripts/audit_s806b_spectral_slack.py --output replay/s806b-spectral-slack.json
+python scripts/audit_s806c_promise_kernel.py --output replay/s806c-promise-kernel.json
+python scripts/audit_s806d_adversarial_perturbations.py --output replay/s806d-adversarial-perturbations.json
+```
+
+The three separate archived targeted runs passed 18, 6 and 9 tests,
+respectively (33 additional tests, no failures or skips). The combined
+targeted command above has not itself been executed in the archived runs.
+The separate S8.6e full suite collected 1040 tests, with 1037 passes,
+three historical optional-backend skips, zero failures and errors.
+The XML records 170.644 s (170.65 s in the supplied console summary).
+The console log reports the same three CVXPY warnings as v0.2.
+The uploaded XML contains exactly the union of the 1007 historical
+identities and 33 new identities, with matching outcomes and no duplicates.
+The evidence commit b690e5c144bafd7dbf821b65f52123be1a6a30c7 differs
+from the preceding manuscript branch head 3dfbe2d2b4a43690c9810bcc5cca06a1bbe7b1e7
+only by the new XML. The supplied console transcript reports checkout
+of that manuscript branch and Python 3.12.16, pytest 9.2.0 on Darwin;
+a new package inventory and independently recorded execution SHA were
+not collected. The remote audit checked archived identities, outcomes
+and repository trees, not execution of the tests. To reproduce, use a
+clean worktree at the preceding manuscript head and the recorded environment,
+then run `python -m pytest tests -o addopts='' -v --junitxml=replay/s806e-final-tests.xml`
+with the environment variables above. Preserve fresh results separately.
+
+Expected audit conditions:
+
+- S806A_TOPOLOGY_AUDIT_PASS: 65 labelled nodes, 19 type nodes,
+  64 edges, 18 canonical edges, 46 zero edges, trace 64.
+- S806B_CONDITIONAL_SPECTRAL_SLACK_PASS: 36 positive blocks,
+  strictly positive exact global weighted spectral lower bound.
+  The archived minimum is
+  3322974860722529146439829928390649/8777029500849526996097864511505249075200.
+- S806C_EXACT_KERNEL_AUDIT_PASS: single rank 35 and kernel 20,
+  pair rank 1225 and kernel 1800, physical probability gap 3/32.
+- S806D_CONDITIONAL_PERTURBATION_AUDIT_PASS: 72 positive checks,
+  three rejected invalid controls, positive retained separation in
+  both scenarios. The fixed and adjusted margin lower bounds are
+  1208925819614404382455/2417851639229258349412352 and
+  1179633131711467662565/4835703278458516698824704.
+
+S8.6b and S8.6d use archived S8.4b enclosures; the S8.6d experiment
+also pins the archived S8.6b result, not the new replay output.
+Different preconditioner proposals may give different residual bounds
+in fresh runs. Both runs process one sector at a time; unlike the
+earlier reconstruction runners, they have no separate RSS watchdog.
+Run them serially. No coefficient reconstruction is replayed by these
+two audits. The perturbations are assembled-block perturbations, with a
+synthetic scalar RHS increase, not a physical oracle noise experiment.
+The S8.6a finite check does not prove the CP instrument semantics,
+and the S8.6c symbolic rank check is not a proof of the encoding lemma.
+No external replication, machine-checked full theorem or priority
+claim follows from these artifacts.
+
+## 13. Planned formal verification
+
+See [the Lean 4 roadmap](../docs/LEAN4-FORMALIZATION-ROADMAP.md).
+This is a proposed future proof project, not an additional validated
+certificate. No Lean theorem, build, or verification run is claimed
+for v0.3. The existing Python proof and evidence remain the basis
+of the reported result.
