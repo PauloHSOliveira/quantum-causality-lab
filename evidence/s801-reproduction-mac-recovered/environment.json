@@ -1,0 +1,19 @@
+{
+  "captured_at_utc": "2026-11-25T01:04:07.129801+00:00",
+  "cpu_count": 12,
+  "historical_environment_snapshot": false,
+  "implementation": "CPython",
+  "machine": "arm64",
+  "optional_conic_test_opt_in": false,
+  "processor": "arm",
+  "pytest_plugin_autoload": false,
+  "python": "3.12.16",
+  "release": "27.2.0",
+  "system": "Darwin",
+  "thread_limits": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

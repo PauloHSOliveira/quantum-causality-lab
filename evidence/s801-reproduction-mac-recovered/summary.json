@@ -1,0 +1,112 @@
+{
+  "evidence_baseline": "d8ae8a0869aa841c13480f67aa4199b2df53c64c",
+  "execution_commit": "4e57c808003494ad9b31bf63055d13eecef34156",
+  "finished_at_utc": "2026-11-25T01:07:56.522447+00:00",
+  "independent_external_review": false,
+  "novelty_established": false,
+  "recovery": {
+    "full_suite_execution_commit": "68b41692ac87fb0687886591d604c07ef1eef4a6",
+    "previous_execution_commit": "68b41692ac87fb0687886591d604c07ef1eef4a6",
+    "previous_manifest_differences": [
+      "reference-96.worker.log"
+    ],
+    "rerun_stages": [
+      "environment",
+      "recovery-tests",
+      "reference-96"
+    ],
+    "reused_files": [
+      "environment.json",
+      "packages.json",
+      "requirements-reproduction.txt",
+      "pip-check.log",
+      "numeric-config.log",
+      "full-tests.log",
+      "full-tests.xml",
+      "archive-audit.log",
+      "archive-audit.json",
+      "error-bound.log",
+      "error-bound.json",
+      "original-96.log",
+      "original-96.json",
+      "original-96.worker.log",
+      "original-160.log",
+      "original-160.json",
+      "original-160.worker.log"
+    ]
+  },
+  "results": {
+    "archived_half_diamond_lower": "412646679761716699228119109375/1368983420083973489278845917855744",
+    "certificates": {
+      "original-160": {
+        "margin_lower": "1461501637330631172912651775455501224600629417/1461501637330902918203684832716283019655932542976",
+        "monitor": {
+          "peak_sampled_worker_rss_mib": 1107.25,
+          "rss_watchdog_not_hard_limit": true,
+          "samples": 3034,
+          "termination_reason": null,
+          "wall_seconds_total": 336.0334513340058,
+          "worker_exit_code": 0
+        },
+        "positive_sectors": 36,
+        "worker_log": "original-160.worker.log"
+      },
+      "original-96": {
+        "margin_lower": "79228162514249606251798871/79228162514264337593543950336",
+        "monitor": {
+          "peak_sampled_worker_rss_mib": 1075.90625,
+          "rss_watchdog_not_hard_limit": true,
+          "samples": 2088,
+          "termination_reason": null,
+          "wall_seconds_total": 231.11339608300477,
+          "worker_exit_code": 0
+        },
+        "positive_sectors": 36,
+        "worker_log": "original-96.worker.log"
+      },
+      "reference-96": {
+        "margin_lower": "79228162514249606251798869/79228162514264337593543950336",
+        "monitor": {
+          "peak_sampled_worker_rss_mib": 520.40625,
+          "rss_watchdog_not_hard_limit": true,
+          "samples": 2051,
+          "termination_reason": null,
+          "wall_seconds_total": 227.21426579200488,
+          "worker_exit_code": 0
+        },
+        "positive_sectors": 36,
+        "worker_log": "reference-96.worker.log"
+      }
+    },
+    "fresh_bound_at_least_archived": true,
+    "fresh_half_diamond_lower": "412646679761716699228119109375/1368983420083973489278845917855744",
+    "fresh_half_diamond_lower_display": 0.00030142562262471006,
+    "optimizer_calls": 0,
+    "positive_sector_checks": 108,
+    "tests": {
+      "archived_testcases_required": 926,
+      "errors": 0,
+      "failures": 0,
+      "passed": 936,
+      "skipped": 3,
+      "skipped_ids": [
+        [
+          "tests.test_fo_two_slot_noisy_separation",
+          "test_solver_optional"
+        ],
+        [
+          "tests.test_qcs01_su2_reduced",
+          "test_conic_solver_is_optional_not_faked"
+        ],
+        [
+          "tests.test_quantum_tester_sdp",
+          "test_cvxpy_optional_backend_is_fail_closed"
+        ]
+      ],
+      "tests": 939
+    }
+  },
+  "schema": "QCL-S8-01-REPRODUCTION-1",
+  "started_at_utc": "2026-11-25T01:04:06.702636+00:00",
+  "status": "S801_REPRODUCTION_PASS"
+}
