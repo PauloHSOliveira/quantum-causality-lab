@@ -8,7 +8,7 @@ The original evidence baseline is commit
 `d8ae8a0869aa841c13480f67aa4199b2df53c64c`. The revised baseline is
 `1c6d81d248c8fa3af8759ecf5bda4baf01406cdc` of
 https://github.com/PauloHSOliveira/quantum-causality-lab.
-The v0.2 manuscript changes documentation only; a final-suite
+The v0.2 revision changes documentation and adds a final-suite evidence audit; a final-suite
 evidence commit is requested before consolidation. Verification does
 not require rerunning numerical optimization or modifying proof
 sources. All commands below run from the repository root.
@@ -307,10 +307,11 @@ python -m pip check > evidence/s805-final-suite/pip-check.txt
 python -m pytest tests -o addopts='' -v \
   --junitxml=evidence/s805-final-suite/tests.xml \
   > evidence/s805-final-suite/tests.log 2>&1
+python scripts/audit_s805_final_suite.py evidence/s805-final-suite \
+  --output evidence/s805-final-suite/audit.json
 ```
 
-Require zero failures/errors and no unexpected skips; compare
-testcase identities against all archived S8 regression reports.
+Require S805_FINAL_SUITE_AUDIT_PASS, zero failures/errors and no unexpected skips. The audit compares testcase identities against all archived S8 regression reports, checks source consistency and records evidence hashes. It does not replay the tests.
 Preserve output, including failures, and use a new directory
 for a retry. The new suite result is pending and must not be
 inferred by adding separate counts.
