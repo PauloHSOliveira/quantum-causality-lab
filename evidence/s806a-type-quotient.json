@@ -1,0 +1,232 @@
+{
+  "schema": "QCL-S806A-TYPE-QUOTIENT-1",
+  "status": "S806A_TOPOLOGY_AUDIT_PASS",
+  "labelled_nodes": 65,
+  "type_nodes": 19,
+  "labelled_edges": 64,
+  "canonical_edges": 18,
+  "zero_edges": 46,
+  "terminal_trace": 64,
+  "rows": [
+    {
+      "history": "",
+      "labelled_fiber_size": 1,
+      "canonical": [],
+      "children": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "history": "A",
+      "labelled_fiber_size": 2,
+      "canonical": [
+        "A1"
+      ],
+      "children": [
+        "AA",
+        "AB"
+      ]
+    },
+    {
+      "history": "B",
+      "labelled_fiber_size": 2,
+      "canonical": [
+        "B1"
+      ],
+      "children": [
+        "BA",
+        "BB"
+      ]
+    },
+    {
+      "history": "AA",
+      "labelled_fiber_size": 2,
+      "canonical": [
+        "A1",
+        "A2"
+      ],
+      "children": [
+        "AAB"
+      ]
+    },
+    {
+      "history": "AB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "B1"
+      ],
+      "children": [
+        "ABA",
+        "ABB"
+      ]
+    },
+    {
+      "history": "BA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "A1"
+      ],
+      "children": [
+        "BAA",
+        "BAB"
+      ]
+    },
+    {
+      "history": "BB",
+      "labelled_fiber_size": 2,
+      "canonical": [
+        "B1",
+        "B2"
+      ],
+      "children": [
+        "BBA"
+      ]
+    },
+    {
+      "history": "AAB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "A2",
+        "B1"
+      ],
+      "children": [
+        "AABB"
+      ]
+    },
+    {
+      "history": "ABA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "B1",
+        "A2"
+      ],
+      "children": [
+        "ABAB"
+      ]
+    },
+    {
+      "history": "ABB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "B1",
+        "B2"
+      ],
+      "children": [
+        "ABBA"
+      ]
+    },
+    {
+      "history": "BAA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "A1",
+        "A2"
+      ],
+      "children": [
+        "BAAB"
+      ]
+    },
+    {
+      "history": "BAB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "A1",
+        "B2"
+      ],
+      "children": [
+        "BABA"
+      ]
+    },
+    {
+      "history": "BBA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "B2",
+        "A1"
+      ],
+      "children": [
+        "BBAA"
+      ]
+    },
+    {
+      "history": "AABB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "children": []
+    },
+    {
+      "history": "ABAB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "B1",
+        "A2",
+        "B2"
+      ],
+      "children": []
+    },
+    {
+      "history": "ABBA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "A1",
+        "B1",
+        "B2",
+        "A2"
+      ],
+      "children": []
+    },
+    {
+      "history": "BAAB",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "A1",
+        "A2",
+        "B2"
+      ],
+      "children": []
+    },
+    {
+      "history": "BABA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "A1",
+        "B2",
+        "A2"
+      ],
+      "children": []
+    },
+    {
+      "history": "BBAA",
+      "labelled_fiber_size": 4,
+      "canonical": [
+        "B1",
+        "B2",
+        "A1",
+        "A2"
+      ],
+      "children": []
+    }
+  ],
+  "source_sha256": "4aed249cbbb1357e3e5656b1d8c5480f60fec7b5213fb5c37d623dced7a1cc77",
+  "quantum_reduction_formally_verified": false,
+  "optimizer_calls": 0,
+  "independent_external_review": false,
+  "novelty_established": false
+}
