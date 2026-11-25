@@ -1,0 +1,117 @@
+{
+  "schema_version": "QCL-S804B-INTEGER-COEFFICIENTS-1",
+  "status": "S804B_PARTIAL_PASS",
+  "proof_scope": "QC_CC_2_2_AT_ETA_LAMBDA_HALF_ASSUMING_ESTABLISHED_TYPE_TREE_SU2_CAUSAL_REDUCTION",
+  "order_types": [
+    "ABAB"
+  ],
+  "twice_spins": [
+    8,
+    6
+  ],
+  "eta": 0.5,
+  "lambda": 0.5,
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "trace": 64,
+  "fixed_grid_bits": 80,
+  "shift": "-294628837633219/36028797018963968",
+  "rhs_upper": "-633919536866199228485367/1208925819614629174706176",
+  "margin_lower": "1208925819614404382455/1208925819614629174706176",
+  "sectors_checked": 2,
+  "positive_sectors": 2,
+  "sector_checks": [
+    {
+      "order": "ABAB",
+      "twice_spin": 8,
+      "dimension": 36,
+      "enclosure_error_grid80": "5208374",
+      "export_radius_max": 2,
+      "file": "sector-ABAB-8.npz",
+      "sha256": "841fa0e1f59cfa8588989c8b46ced269236aa41387eff038b6073db5596912bc",
+      "bytes": 12242,
+      "positive_verified": true,
+      "reason": "INTEGER_CONGRUENCE_PASS",
+      "residual_upper": "3227550868016509455217597/41538374868278621028243970633760768",
+      "perturbation_upper": "120476972978625468685575/162259276829213363391578010288128",
+      "total_upper": "34069655950544629438724797/41538374868278621028243970633760768",
+      "congruence_gap_lower": "41538374834208965077699341195035971/41538374868278621028243970633760768",
+      "a_grid_bits": 44,
+      "u_grid_bits": 36,
+      "limb_bits": 26,
+      "floating_acceptance_gate": false
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 6,
+      "dimension": 140,
+      "enclosure_error_grid80": "4738791",
+      "export_radius_max": 2,
+      "file": "sector-ABAB-6.npz",
+      "sha256": "fb6419af08b5b4c5019895a71af16d9f6fd246c087d7a3cd20c780d4e8182ab4",
+      "bytes": 186074,
+      "positive_verified": true,
+      "reason": "INTEGER_CONGRUENCE_PASS",
+      "residual_upper": "12154752615535896855688649/41538374868278621028243970633760768",
+      "perturbation_upper": "58431795590473477651385786025/41538374868278621028243970633760768",
+      "total_upper": "29221975171544506774120737337/20769187434139310514121985316880384",
+      "congruence_gap_lower": "20769158212164138969615211196143047/20769187434139310514121985316880384",
+      "a_grid_bits": 44,
+      "u_grid_bits": 36,
+      "limb_bits": 26,
+      "floating_acceptance_gate": false
+    }
+  ],
+  "rigorous_certificate": false,
+  "qc_cc_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN",
+  "source_sha256": {
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "scripts/s804_integer_psd.py": "d380c9c789b1fe16f652020bfe3844b1fc8cbc64a4f515ec30a28069f048e00f",
+    "scripts/s804b_dyadic.py": "43ce9979c3ce69e9fac6c05c00a0ae0072466db47dd7c6d947673a2415e86b8d",
+    "scripts/s804b_coefficients.py": "cf8a280db9bfab672db5ddb7875eec8aaceadb7a42a1a07d697b148355098b4b",
+    "scripts/run_s804b_independent_certificate.py": "d7199514652e7424cce4ef92fc193e847fefe1e2326311d86c72c8006d6ea4af"
+  },
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "coefficient_reconstruction_uses_flint": false,
+  "psd_gate_uses_flint": false,
+  "shared_exact_rotation_inventory": true,
+  "shared_analytic_reduction": true,
+  "floating_acceptance_gate": false,
+  "optimizer_calls": 0,
+  "independent_external_review": false,
+  "novelty_established": false
+}

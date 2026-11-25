@@ -1,0 +1,138 @@
+{
+  "schema_version": "QCL-S804B-INTEGER-COEFFICIENTS-1",
+  "status": "S804B_PARTIAL_PASS",
+  "proof_scope": "QC_CC_2_2_AT_ETA_LAMBDA_HALF_ASSUMING_ESTABLISHED_TYPE_TREE_SU2_CAUSAL_REDUCTION",
+  "order_types": [
+    "ABAB"
+  ],
+  "twice_spins": [
+    0,
+    2,
+    4
+  ],
+  "eta": 0.5,
+  "lambda": 0.5,
+  "pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      34
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      59,
+      59
+    ]
+  ],
+  "trace": 64,
+  "fixed_grid_bits": 80,
+  "shift": "-294628837633219/36028797018963968",
+  "rhs_upper": "-633919536866199228485367/1208925819614629174706176",
+  "margin_lower": "1208925819614404382455/1208925819614629174706176",
+  "sectors_checked": 3,
+  "positive_sectors": 3,
+  "sector_checks": [
+    {
+      "order": "ABAB",
+      "twice_spin": 0,
+      "dimension": 168,
+      "enclosure_error_grid80": "412339",
+      "export_radius_max": 2,
+      "file": "sector-ABAB-0.npz",
+      "sha256": "54bc4e49e0bca3ab17ab8e246810fdef015172f9b5641865d2ee158014c1bb0f",
+      "bytes": 266558,
+      "positive_verified": true,
+      "reason": "INTEGER_CONGRUENCE_PASS",
+      "residual_upper": "6693495749715516639695937/41538374868278621028243970633760768",
+      "perturbation_upper": "536258860809783451873028302765/41538374868278621028243970633760768",
+      "total_upper": "268132777152766583694833999351/20769187434139310514121985316880384",
+      "congruence_gap_lower": "20768919301362157747538290482881033/20769187434139310514121985316880384",
+      "a_grid_bits": 44,
+      "u_grid_bits": 36,
+      "limb_bits": 26,
+      "floating_acceptance_gate": false
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 2,
+      "dimension": 360,
+      "enclosure_error_grid80": "2510938",
+      "export_radius_max": 2,
+      "file": "sector-ABAB-2.npz",
+      "sha256": "18f5ca730d84dc2f3f22b1b4446b10c36a507fb8e2c496a4698e28765e0c626a",
+      "bytes": 1216481,
+      "positive_verified": true,
+      "reason": "INTEGER_CONGRUENCE_PASS",
+      "residual_upper": "25847329879102046023357393/41538374868278621028243970633760768",
+      "perturbation_upper": "95589575774330515233895716297/5192296858534827628530496329220096",
+      "total_upper": "764742453524523223917189087769/41538374868278621028243970633760768",
+      "congruence_gap_lower": "41537610125825096505020053444672999/41538374868278621028243970633760768",
+      "a_grid_bits": 44,
+      "u_grid_bits": 36,
+      "limb_bits": 26,
+      "floating_acceptance_gate": false
+    },
+    {
+      "order": "ABAB",
+      "twice_spin": 4,
+      "dimension": 300,
+      "enclosure_error_grid80": "3967758",
+      "export_radius_max": 2,
+      "file": "sector-ABAB-4.npz",
+      "sha256": "39f8a586fe3cc49676e19ad3b7aabf82bc200a2def05357a8e41c7577ea196de",
+      "bytes": 855872,
+      "positive_verified": true,
+      "reason": "INTEGER_CONGRUENCE_PASS",
+      "residual_upper": "52269575178378373034659681/83076749736557242056487941267521536",
+      "perturbation_upper": "69587253263931598168206231409/10384593717069655257060992658440192",
+      "total_upper": "556750295686631163718684510953/83076749736557242056487941267521536",
+      "congruence_gap_lower": "83076192986261555425324222583010583/83076749736557242056487941267521536",
+      "a_grid_bits": 44,
+      "u_grid_bits": 36,
+      "limb_bits": 26,
+      "floating_acceptance_gate": false
+    }
+  ],
+  "rigorous_certificate": false,
+  "qc_cc_feasibility": "UNKNOWN",
+  "qcs01_status": "UNKNOWN",
+  "source_sha256": {
+    "src/qclab/exact.py": "f413707a67edbfa299d7d78ccdd393432ab83e39d8b5e347be8cfb8639e67bdb",
+    "scripts/s804_integer_psd.py": "d380c9c789b1fe16f652020bfe3844b1fc8cbc64a4f515ec30a28069f048e00f",
+    "scripts/s804b_dyadic.py": "43ce9979c3ce69e9fac6c05c00a0ae0072466db47dd7c6d947673a2415e86b8d",
+    "scripts/s804b_coefficients.py": "cf8a280db9bfab672db5ddb7875eec8aaceadb7a42a1a07d697b148355098b4b",
+    "scripts/run_s804b_independent_certificate.py": "d7199514652e7424cce4ef92fc193e847fefe1e2326311d86c72c8006d6ea4af"
+  },
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "coefficient_reconstruction_uses_flint": false,
+  "psd_gate_uses_flint": false,
+  "shared_exact_rotation_inventory": true,
+  "shared_analytic_reduction": true,
+  "floating_acceptance_gate": false,
+  "optimizer_calls": 0,
+  "independent_external_review": false,
+  "novelty_established": false
+}
