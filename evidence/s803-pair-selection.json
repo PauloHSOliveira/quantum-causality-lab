@@ -1,0 +1,397 @@
+{
+  "schema_version": "QCL-S8-03-PAIR-SELECTION-1",
+  "status": "S803_PAIR_SELECTION_AUDIT_PASS",
+  "input_report_sha256": "4caaec3175fc70206899827710bfef72d3e1a4c9cc2b7dba606fabfb1a9a5c03",
+  "input_witness_sha256": "058d654f89d17edd34024451ef1094ce8b919f505eab759204d0d0a3ead1026f",
+  "rotation_count": 60,
+  "ordered_pair_count": 3600,
+  "orbit_count": 77,
+  "orbit_size_histogram": {
+    "1": 1,
+    "12": 12,
+    "15": 5,
+    "20": 4,
+    "60": 55
+  },
+  "selection_rule": "floor(k*(77-1)/(n-1)), k=0..n-1, n>=2",
+  "selection_depends_on_optimizer": false,
+  "samples": {
+    "4": {
+      "indices": [
+        0,
+        25,
+        50,
+        76
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          59,
+          59
+        ]
+      ]
+    },
+    "6": {
+      "indices": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        76
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          59,
+          59
+        ]
+      ]
+    },
+    "8": {
+      "indices": [
+        0,
+        10,
+        21,
+        32,
+        43,
+        54,
+        65,
+        76
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          21
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          24
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          59,
+          59
+        ]
+      ]
+    },
+    "10": {
+      "indices": [
+        0,
+        8,
+        16,
+        25,
+        33,
+        42,
+        50,
+        59,
+        67,
+        76
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          0,
+          58
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          59,
+          59
+        ]
+      ]
+    }
+  },
+  "certified_pairs": [
+    {
+      "pair": [
+        0,
+        0
+      ],
+      "orbit_size": 15,
+      "rotation_orders": [
+        2,
+        2
+      ],
+      "same_channel": true,
+      "contains_identity": false,
+      "channels_commute": true,
+      "relative_rotation_order": 1,
+      "product_rotation_order": 1,
+      "rotation_trace_qsqrt5": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        0,
+        34
+      ],
+      "orbit_size": 60,
+      "rotation_orders": [
+        2,
+        3
+      ],
+      "same_channel": false,
+      "contains_identity": false,
+      "channels_commute": false,
+      "relative_rotation_order": 2,
+      "product_rotation_order": 2,
+      "rotation_trace_qsqrt5": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        3,
+        3
+      ],
+      "orbit_size": 20,
+      "rotation_orders": [
+        3,
+        3
+      ],
+      "same_channel": true,
+      "contains_identity": false,
+      "channels_commute": true,
+      "relative_rotation_order": 1,
+      "product_rotation_order": 3,
+      "rotation_trace_qsqrt5": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        3,
+        21
+      ],
+      "orbit_size": 60,
+      "rotation_orders": [
+        3,
+        5
+      ],
+      "same_channel": false,
+      "contains_identity": false,
+      "channels_commute": false,
+      "relative_rotation_order": 5,
+      "product_rotation_order": 2,
+      "rotation_trace_qsqrt5": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        11,
+        5
+      ],
+      "orbit_size": 60,
+      "rotation_orders": [
+        5,
+        3
+      ],
+      "same_channel": false,
+      "contains_identity": false,
+      "channels_commute": false,
+      "relative_rotation_order": 2,
+      "product_rotation_order": 5,
+      "rotation_trace_qsqrt5": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        11,
+        24
+      ],
+      "orbit_size": 60,
+      "rotation_orders": [
+        5,
+        5
+      ],
+      "same_channel": false,
+      "contains_identity": false,
+      "channels_commute": false,
+      "relative_rotation_order": 2,
+      "product_rotation_order": 3,
+      "rotation_trace_qsqrt5": [
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        19,
+        14
+      ],
+      "orbit_size": 12,
+      "rotation_orders": [
+        5,
+        5
+      ],
+      "same_channel": false,
+      "contains_identity": false,
+      "channels_commute": true,
+      "relative_rotation_order": 5,
+      "product_rotation_order": 5,
+      "rotation_trace_qsqrt5": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ]
+    },
+    {
+      "pair": [
+        59,
+        59
+      ],
+      "orbit_size": 1,
+      "rotation_orders": [
+        1,
+        1
+      ],
+      "same_channel": true,
+      "contains_identity": true,
+      "channels_commute": true,
+      "relative_rotation_order": 1,
+      "product_rotation_order": 1,
+      "rotation_trace_qsqrt5": [
+        [
+          "3",
+          "0"
+        ],
+        [
+          "3",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "minimum_pair_count_established": false,
+  "optimizer_calls": 0,
+  "new_exclusion_certificate": false
+}
