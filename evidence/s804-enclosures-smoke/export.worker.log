@@ -1,0 +1,6 @@
+{"order": "ABAB", "twice_spin": 0, "dimension": 168, "file": "sector-ABAB-0.npz", "sha256": "cc9097aa71d5d69cc1d2fa2f03f681930eb3950eb1b22513ac908ef2d98b5594", "bytes": 259921}
+{"order": "ABAB", "twice_spin": 2, "dimension": 360, "file": "sector-ABAB-2.npz", "sha256": "1e33af4564754f25929ed6f82f6638a69311b0bc03385cf95bf2f7891c837184", "bytes": 1185702}
+{"order": "ABAB", "twice_spin": 4, "dimension": 300, "file": "sector-ABAB-4.npz", "sha256": "890728533a703a262def5a4a295ab9122b27e21fa54b4fb3d8646247a65b5e7d", "bytes": 834567}
+{"order": "ABAB", "twice_spin": 6, "dimension": 140, "file": "sector-ABAB-6.npz", "sha256": "4fde0c09c977e02078775ef2cf971cbed5cb1d3f46f8401f083cda307b379049", "bytes": 181496}
+{"order": "ABAB", "twice_spin": 8, "dimension": 36, "file": "sector-ABAB-8.npz", "sha256": "dfc4bbff8244fec37081ba0c37c883c4130b41eb599d8e05128efa396a3ce7da", "bytes": 11955}
+{"order": "ABAB", "twice_spin": 10, "dimension": 4, "file": "sector-ABAB-10.npz", "sha256": "94fdd87b5fdae4bac3f193dac831044e21294041afc25285bde449c6bac16972", "bytes": 738}
