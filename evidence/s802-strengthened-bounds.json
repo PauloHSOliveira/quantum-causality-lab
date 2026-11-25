@@ -1,0 +1,35 @@
+{
+  "schema_version": "QCL-S8-02-STRENGTHENED-BOUNDS-1",
+  "status": "S802_STRENGTHENED_BOUND_AUDIT_PASS",
+  "archived_bound_git_blob": "7564c5a9bcc2e0995006b43ea7897031d7ea2b57",
+  "reproduction_summary_git_blob": "23da92e0ef5a0be59ffb2870e0bc6362ce3f47cc",
+  "center_lower": "412646679761716699228119109375/1368983420083973489278845917855744",
+  "center_lower_display": 0.00030142562262471006,
+  "per_channel_half_diamond_noise_slope": "3/4",
+  "adaptive_query_counts": [
+    2,
+    2
+  ],
+  "noise_l1_coefficient": "9/4",
+  "noise_linf_coefficient": "9/2",
+  "open_l1_radius": "412646679761716699228119109375/3080212695188940350877403315175424",
+  "open_l1_radius_display": 0.00013396694338876003,
+  "open_linf_radius": "412646679761716699228119109375/6160425390377880701754806630350848",
+  "open_linf_radius_display": 6.698347169438001e-05,
+  "closed_linf_radius": "1/20000",
+  "closed_square_endpoints": [
+    "9999/20000",
+    "10001/20000"
+  ],
+  "closed_square_lower": "65390881401764165087736736160911/855614637552483430799278698659840000",
+  "closed_square_lower_display": 7.642562262471005e-05,
+  "strict_positive_region": "abs(eta-1/2)+abs(lambda-1/2)<4*B/9",
+  "center_dephased_strategy_worst_case_error": "13/32",
+  "center_optimal_error_upper": "13/32",
+  "optimal_error_determined": false,
+  "conditional_on_archived_certificate_and_analytic_lemmas": true,
+  "interval_reconstruction_replayed": false,
+  "optimizer_calls": 0,
+  "independent_external_review": false,
+  "novelty_established": false
+}
