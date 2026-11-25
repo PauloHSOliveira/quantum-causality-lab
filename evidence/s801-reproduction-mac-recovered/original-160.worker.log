@@ -1,0 +1,327 @@
+{"stage": "NUMERIC_REPLAY_STARTED"}
+{"stage": "BALL_RECONSTRUCTION_STARTED", "precision_bits": 160}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "AABB", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "215004398983828912759661638066429154350850004523", "exponent2": -172}, "row_margin_display": "[3.5916010632410015511816509161582131423146509670e-5 +/- 2.30e-52]"}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1122433257441679371874786211414523837469522394805", "exponent2": -174}, "row_margin_display": "[4.6874999998811702620333716660818625254180602082e-5 +/- 4.70e-52]"}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "467680523938112242513737987952213342443282886883", "exponent2": -172}, "row_margin_display": "[7.8124999998700920868843717199622504463205940057e-5 +/- 3.95e-52]"}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "40922073515780390419466267011802459341278373239", "exponent2": -168}, "row_margin_display": "[0.00010937507395677629263236944343385866767955675967 +/- 1.91e-51]"}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "809640424246688186817652404509914681963650583025", "exponent2": -165}, "row_margin_display": "[0.017311826830324974737240240299612988012449391443 +/- 4.00e-49]"}
+{"stage": "PSD_CHECKED", "order": "AABB", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "71674167866912848449684983151095997534858346971", "exponent2": -159}, "row_margin_display": "[0.098082911487953246310385428484992502313242481103 +/- 4.11e-49]"}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABAB", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "187087013022446015169206274225405717056819774221", "exponent2": -173}, "row_margin_display": "[1.5626236441342273602327705599656112645182792872e-5 +/- 3.26e-52]"}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1122454648397883286136296739757749552184708464107", "exponent2": -174}, "row_margin_display": "[4.6875893326825092460256526586470358443802493611e-5 +/- 3.03e-52]"}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "467681091185209339732026844024461315098077943581", "exponent2": -172}, "row_margin_display": "[7.8125094756077359849230858406987602198058004351e-5 +/- 2.16e-52]"}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "40935519079916755277816962576431883850788283637", "exponent2": -168}, "row_margin_display": "[0.00010941101078610724987592660752524364199104692110 +/- 1.20e-51]"}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "828818079029336832641900916084982043288916284223", "exponent2": -165}, "row_margin_display": "[0.017721885701728127674540134102429488124260670341 +/- 1.35e-49]"}
+{"stage": "PSD_CHECKED", "order": "ABAB", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "572281768654730029745941314801220681663393523", "exponent2": -152}, "row_margin_display": "[0.10024219544712042810689284053150380831637845182 +/- 1.22e-48]"}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "ABBA", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "191962217943117578230140587027745946812155772147", "exponent2": -173}, "row_margin_display": "[1.6033432555918485349750632114425470450703907013e-5 +/- 1.22e-52]"}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "140309681587432215339357741931187182248952970413", "exponent2": -171}, "row_margin_display": "[4.6876845678895193303735286528854324336298729317e-5 +/- 4.91e-52]"}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "467680576865867991969838695023592162862849817051", "exponent2": -172}, "row_margin_display": "[7.8125008840165780339192236209374249642796056948e-5 +/- 3.25e-53]"}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "662139162315407212163848149110895068217218308223", "exponent2": -172}, "row_margin_display": "[0.00011060888663791428961597741206596076290035575882 +/- 4.10e-51]"}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "206286483197584665461629444414504442485594020259", "exponent2": -166}, "row_margin_display": "[0.0022054209298381238667658371022784599068817628138 +/- 3.98e-50]"}
+{"stage": "PSD_CHECKED", "order": "ABBA", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "285886994073335024944581471946955832975253111929", "exponent2": -161}, "row_margin_display": "[0.097805909610693957481038579979583166414696638391 +/- 6.48e-50]"}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BAAB", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "396790926754547658905736639884114983415817790889", "exponent2": -174}, "row_margin_display": "[1.6570762286161440790800123555167024986302402448e-5 +/- 2.84e-53]"}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "280608314391206779365876404180717491353935732367", "exponent2": -172}, "row_margin_display": "[4.6875000003954592441223421138562946882737632324e-5 +/- 2.22e-52]"}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "936663063468453312145867657395703568480292944359", "exponent2": -173}, "row_margin_display": "[7.8233749415166514604329306831339862296053956813e-5 +/- 7.74e-53]"}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1309505467042046513278785185172441182147064176745", "exponent2": -173}, "row_margin_display": "[0.00010937499999946189717276843419084817938524150425 +/- 3.81e-51]"}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "457103366215904744571564939026146152602799443083", "exponent2": -171}, "row_margin_display": "[0.00015271621826077742277671655551420736443765807019 +/- 2.15e-51]"}
+{"stage": "PSD_CHECKED", "order": "BAAB", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1098058174665066162901816112745153676278007088245", "exponent2": -163}, "row_margin_display": "[0.093915236443937314973831332037450731608719594145 +/- 1.97e-49]"}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BABA", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "574717659320447725330915076061884068901142070425", "exponent2": -174}, "row_margin_display": "[2.4001329345288776993963566809402319526205819077e-5 +/- 4.65e-52]"}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "561217033312678824454674055874348398490387973963", "exponent2": -173}, "row_margin_display": "[4.6875033791898878893064850452238914529836578564e-5 +/- 1.03e-52]"}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "935587380976555165523615150268369384911928103595", "exponent2": -173}, "row_margin_display": "[7.8143904221303720840306031401021373604087322654e-5 +/- 1.64e-52]"}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1204783833431660243031036546391042357083843096693", "exponent2": -172}, "row_margin_display": "[0.00020125648208035846989164264328154526373296198793 +/- 4.55e-51]"}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "607034613823879046518322558295007272501224353753", "exponent2": -165}, "row_margin_display": "[0.012979685549063264154350275689543248571791352994 +/- 4.63e-49]"}
+{"stage": "PSD_CHECKED", "order": "BABA", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "534231199238832851761543720859560818516112866587", "exponent2": -162}, "row_margin_display": "[0.091383954966770246296267088683060978374589963514 +/- 4.26e-49]"}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 0, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 1, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 2, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 3, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 4, "pair_index": 8, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 1, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 2, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 3, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 4, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 5, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 6, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 7, "pair_count": 8}
+{"stage": "LINK_ENCLOSED", "order": "BBAA", "spin": 5, "pair_index": 8, "pair_count": 8}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 0, "dimension": 168, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "748288838291607082669509361157807441531100319831", "exponent2": -175}, "row_margin_display": "[1.5624999999544477130399713551754002070516469691e-5 +/- 2.80e-52]"}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 1, "dimension": 360, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1122433257442725533011217990144164887658932123983", "exponent2": -174}, "row_margin_display": "[4.6874999998855392347935666739147588936660082667e-5 +/- 2.49e-53]"}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 2, "dimension": 300, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "935361047876783540733324661967201338944686622507", "exponent2": -173}, "row_margin_display": "[7.8124999998747615380142718799950073630476354169e-5 +/- 4.48e-53]"}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 3, "dimension": 140, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "890314251829262999831618217836960115947628497379", "exponent2": -172}, "row_margin_display": "[0.00014872503207383688681088826990048705307589857692 +/- 2.08e-51]"}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 4, "dimension": 36, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "919687640850824533094425370618682968327393428501", "exponent2": -165}, "row_margin_display": "[0.019664869366192235062021717101661051169149582484 +/- 1.11e-49]"}
+{"stage": "PSD_CHECKED", "order": "BBAA", "spin": 5, "dimension": 4, "positive_congruence_verified": true, "congruence_row_margin_endpoint": {"mantissa": "1269014212318889384559344809369817422259690267107", "exponent2": -163}, "row_margin_display": "[0.10853684490532391675872318867781228204769577499 +/- 1.48e-48]"}
+{"stage": "CERTIFICATE_CHECK_COMPLETED", "status": "QCCC_EXCLUSION_CERTIFIED"}

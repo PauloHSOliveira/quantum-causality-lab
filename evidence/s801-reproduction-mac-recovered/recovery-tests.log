@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/pholiveiradev/Documents/Lab/quantum-causality-lab/.venv312/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/pholiveiradev/Documents/Lab/quantum-causality-lab
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+tests/test_s801_reproduction.py::test_archived_certificate_gate[original-96-96-False-s606-qccc-certificate-96bit.json] PASSED [  6%]
+tests/test_s801_reproduction.py::test_archived_certificate_gate[original-160-160-False-s606-qccc-certificate-160bit.json] PASSED [ 13%]
+tests/test_s801_reproduction.py::test_archived_certificate_gate[reference-96-96-True-s703-qccc-reference-certificate-96bit.json] PASSED [ 20%]
+tests/test_s801_reproduction.py::test_certificate_corruption_rejected[margin] PASSED [ 26%]
+tests/test_s801_reproduction.py::test_certificate_corruption_rejected[sector] PASSED [ 33%]
+tests/test_s801_reproduction.py::test_certificate_corruption_rejected[provenance] PASSED [ 40%]
+tests/test_s801_reproduction.py::test_certificate_corruption_rejected[worker] PASSED [ 46%]
+tests/test_s801_reproduction.py::test_certificate_corruption_rejected[positive] PASSED [ 53%]
+tests/test_s801_reproduction.py::test_junit_gate PASSED                  [ 60%]
+tests/test_s801_reproduction.py::test_junit_gate_rejects[missing] PASSED [ 66%]
+tests/test_s801_reproduction.py::test_junit_gate_rejects[new_skip] PASSED [ 73%]
+tests/test_s801_reproduction.py::test_junit_gate_rejects[no_runner] PASSED [ 80%]
+tests/test_s801_reproduction.py::test_manifest_includes_worker_logs PASSED [ 86%]
+tests/test_s801_reproduction.py::test_recovery_allows_only_interrupted_stage_drift PASSED [ 93%]
+tests/test_s801_reproduction.py::test_recovery_rejects_completed_stage_drift PASSED [100%]
+
+- generated xml file: /Users/pholiveiradev/Documents/Lab/quantum-causality-lab/evidence/s801-reproduction-mac-recovered/recovery-tests.xml -
+============================== 15 passed in 0.09s ==============================

@@ -1,0 +1,122 @@
+{
+  "archive-audit.json": {
+    "bytes": 2712,
+    "sha256": "78d5d888a66ab51ad9755f4bd4b03f34a38d99ce115f8f8975cb7fc8f4d68e86"
+  },
+  "archive-audit.log": {
+    "bytes": 2712,
+    "sha256": "78d5d888a66ab51ad9755f4bd4b03f34a38d99ce115f8f8975cb7fc8f4d68e86"
+  },
+  "environment.json": {
+    "bytes": 486,
+    "sha256": "9f1130ae3f414e6ca9115bc18b389b9133d3f389ab09bd5aa65db758e0dde2ec"
+  },
+  "error-bound.json": {
+    "bytes": 3016,
+    "sha256": "3acda69d552ff722a71a4f4d65a9060e5bde1616ecd667674b3ccc6fd282b292"
+  },
+  "error-bound.log": {
+    "bytes": 3016,
+    "sha256": "3acda69d552ff722a71a4f4d65a9060e5bde1616ecd667674b3ccc6fd282b292"
+  },
+  "full-tests.log": {
+    "bytes": 94398,
+    "sha256": "a30e45a1add8e93ab2a6e96da83dff3c417c74b3d0a9c279f73b154435280f8a"
+  },
+  "full-tests.xml": {
+    "bytes": 117381,
+    "sha256": "ba23fa01a888f550caa5cb8b49ed47e7d84f31ce73b64c82d15019f4b1e0fd12"
+  },
+  "numeric-config.log": {
+    "bytes": 4293,
+    "sha256": "90e4f654b677835ff431e4f692305c9a4175c8d9ad5b97843daefc96c51907d9"
+  },
+  "original-160.json": {
+    "bytes": 16027,
+    "sha256": "dd7d1f31fc8a4bedd33597e5e44cdf0407c6fa057f62ece846df2fc06f423153"
+  },
+  "original-160.log": {
+    "bytes": 16027,
+    "sha256": "2357bf4f456cf11efa9096e2912d4dfec5914b8982388e01fe6c77878b232fa2"
+  },
+  "original-160.worker.log": {
+    "bytes": 37309,
+    "sha256": "e8f56f41d179854a5df8791aff674222560bc6585da55d767ebbd7227fe50694"
+  },
+  "original-96.json": {
+    "bytes": 14526,
+    "sha256": "84a0ef2fe351b48c06dda6fd2875bed1c6bf4b1d7d52ebdf9c45eac99dad40dd"
+  },
+  "original-96.log": {
+    "bytes": 14526,
+    "sha256": "38419ab5072081ffdc8d524ea1d75fec5cb1541b6fe2a20fa5eca60e0afaf8d7"
+  },
+  "original-96.worker.log": {
+    "bytes": 35922,
+    "sha256": "d20204c5efda9471cadbe4dada59f3876c3f0d6aa0d0e6e4b47d71f0669f6944"
+  },
+  "packages.json": {
+    "bytes": 1403,
+    "sha256": "ce15c84a278fbd851f06246bba1638abc724c929ce25d11c18927ee82c0b21a1"
+  },
+  "pip-check.log": {
+    "bytes": 30,
+    "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+  },
+  "previous-environment.json": {
+    "bytes": 486,
+    "sha256": "49ad25b62ccb913e5a54e8c441a662febaeace89be01f2d7fc4696e57b6de55b"
+  },
+  "previous-manifest.json": {
+    "bytes": 2609,
+    "sha256": "591b915c3a96a0f88d4e4c339346d4ded21b24187e763d4689f13014b0c62ecb"
+  },
+  "previous-numeric-config.log": {
+    "bytes": 4293,
+    "sha256": "90e4f654b677835ff431e4f692305c9a4175c8d9ad5b97843daefc96c51907d9"
+  },
+  "previous-packages.json": {
+    "bytes": 1403,
+    "sha256": "ce15c84a278fbd851f06246bba1638abc724c929ce25d11c18927ee82c0b21a1"
+  },
+  "previous-pip-check.log": {
+    "bytes": 30,
+    "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+  },
+  "previous-requirements-reproduction.txt": {
+    "bytes": 516,
+    "sha256": "428aabc9f04335089d781389b828a5944f9b4d343101148ca99ddb22030b78b6"
+  },
+  "previous-summary.json": {
+    "bytes": 439,
+    "sha256": "481355373d9db0ece799608f8ed8c47201a168f69762b2e3bc8c96e04a45ffe6"
+  },
+  "recovery-tests.log": {
+    "bytes": 2069,
+    "sha256": "896a79606f03d6a62757c0b6e52b5d87fabfa0bc29ae37fdfbef17203734f3e6"
+  },
+  "recovery-tests.xml": {
+    "bytes": 2095,
+    "sha256": "bbe2d4d37724cf04a86fb9273b7a5c1338c787f9078896e5233d2e22d1977399"
+  },
+  "reference-96.json": {
+    "bytes": 16299,
+    "sha256": "327df5bdcbd4271b865492f5c09718239015a4b7f5e87b3c2d9065d315fa69aa"
+  },
+  "reference-96.log": {
+    "bytes": 16299,
+    "sha256": "e4aeb067e7893fb4db3b81e37e2b624d7292f02efa2d3d9fef8c77a159e4f14f"
+  },
+  "reference-96.worker.log": {
+    "bytes": 33595,
+    "sha256": "ee386e75df9b5d24d82af68aaaae8424ab90d3c39ca874bcbe29b54f9d2b2724"
+  },
+  "requirements-reproduction.txt": {
+    "bytes": 516,
+    "sha256": "428aabc9f04335089d781389b828a5944f9b4d343101148ca99ddb22030b78b6"
+  },
+  "summary.json": {
+    "bytes": 3661,
+    "sha256": "c2641beb250234349577745cf506428f9c85ecd7081e27b31258b4536ec7456d"
+  }
+}

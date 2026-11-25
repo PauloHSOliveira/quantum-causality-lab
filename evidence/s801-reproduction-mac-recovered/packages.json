@@ -1,0 +1,102 @@
+[
+  {
+    "name": "cffi",
+    "version": "2.1.1"
+  },
+  {
+    "name": "clarabel",
+    "version": "0.11.1"
+  },
+  {
+    "name": "cloudpickle",
+    "version": "3.1.3"
+  },
+  {
+    "name": "cvxpy",
+    "version": "1.9.3"
+  },
+  {
+    "name": "highspy",
+    "version": "1.16.0"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1"
+  },
+  {
+    "name": "Jinja2",
+    "version": "3.1.6"
+  },
+  {
+    "name": "joblib",
+    "version": "1.6.0"
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.4"
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.5"
+  },
+  {
+    "name": "osqp",
+    "version": "1.1.3"
+  },
+  {
+    "name": "packaging",
+    "version": "26.3"
+  },
+  {
+    "name": "pip",
+    "version": "26.3"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0"
+  },
+  {
+    "name": "psutil",
+    "version": "7.2.2"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0"
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0"
+  },
+  {
+    "name": "python-flint",
+    "version": "0.9.0"
+  },
+  {
+    "name": "qdldl",
+    "version": "0.1.9.post1"
+  },
+  {
+    "name": "quantum-causality-lab",
+    "version": "0.4.2a1"
+  },
+  {
+    "name": "scipy",
+    "version": "1.18.1"
+  },
+  {
+    "name": "scs",
+    "version": "3.3.2"
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1"
+  },
+  {
+    "name": "sparsediffpy",
+    "version": "0.6.1"
+  }
+]

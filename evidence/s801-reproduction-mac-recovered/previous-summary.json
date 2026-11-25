@@ -1,0 +1,11 @@
+{
+  "error": "KeyboardInterrupt: ",
+  "evidence_baseline": "d8ae8a0869aa841c13480f67aa4199b2df53c64c",
+  "execution_commit": "68b41692ac87fb0687886591d604c07ef1eef4a6",
+  "finished_at_utc": "2026-11-25T01:01:36.672958+00:00",
+  "independent_external_review": false,
+  "novelty_established": false,
+  "schema": "QCL-S8-01-REPRODUCTION-1",
+  "started_at_utc": "2026-11-25T00:49:13.213804+00:00",
+  "status": "S801_REPRODUCTION_INCOMPLETE"
+}

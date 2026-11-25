@@ -1,0 +1,332 @@
+{"stage": "REFERENCE_RECONSTRUCTION_STARTED"}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "AABB"}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "51697817764988729244639203433", "exponent2": -186}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950293", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "1796392728080845311115373507", "exponent2": -176}, "positivity_gap_lower": {"mantissa": "79228162514264337593543948849", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "25076157027927289894191821265", "exponent2": -181}, "positivity_gap_lower": {"mantissa": "39614081257132168796771974843", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "68628090566009215570838827879", "exponent2": -186}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950279", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "3012003177764899800012226051", "exponent2": -189}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "AABB", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "AABB", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "45945771007935108304354819657", "exponent2": -197}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "ABAB"}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "3783640399793784490973377059", "exponent2": -181}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950237", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "42237692301294508586959311925", "exponent2": -181}, "positivity_gap_lower": {"mantissa": "79228162514264337593543949243", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "43445866789188813122981497067", "exponent2": -183}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975027", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "31948754071300961161582139387", "exponent2": -182}, "positivity_gap_lower": {"mantissa": "39614081257132168796771974961", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "24770353840041647007183334467", "exponent2": -192}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABAB", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABAB", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "33047848408890613150420379885", "exponent2": -199}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "ABBA"}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "68189565049344340647553109687", "exponent2": -183}, "positivity_gap_lower": {"mantissa": "39614081257132168796771974947", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "13335841209448188890727859119", "exponent2": -179}, "positivity_gap_lower": {"mantissa": "19807040628566084398385987239", "exponent2": -94}}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "77222679231117379937045770677", "exponent2": -183}, "positivity_gap_lower": {"mantissa": "79228162514264337593543949835", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "573486230188621063142032443", "exponent2": -177}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950097", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "77904462734481636120846960939", "exponent2": -193}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "ABBA", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "ABBA", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "53881237539490797647355745155", "exponent2": -199}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "BAAB"}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "25411326148809201109260199093", "exponent2": -184}, "positivity_gap_lower": {"mantissa": "19807040628566084398385987563", "exponent2": -94}}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "32823804753259143129958847261", "exponent2": -179}, "positivity_gap_lower": {"mantissa": "79228162514264337593543946941", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "41925712782496527825735305167", "exponent2": -183}, "positivity_gap_lower": {"mantissa": "4951760157141521099596496879", "exponent2": -92}}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "15381586768069164893258302371", "exponent2": -182}, "positivity_gap_lower": {"mantissa": "9903520314283042199192993767", "exponent2": -93}}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "48455639066302565978732918689", "exponent2": -185}, "positivity_gap_lower": {"mantissa": "4951760157141521099596496891", "exponent2": -92}}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BAAB", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BAAB", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "45344952516285170171159549105", "exponent2": -197}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "BABA"}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "59211460789452576140349295675", "exponent2": -185}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950239", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "73296629521097869582123972643", "exponent2": -181}, "positivity_gap_lower": {"mantissa": "9903520314283042199192993555", "exponent2": -93}}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "38135885955272557349410222727", "exponent2": -182}, "positivity_gap_lower": {"mantissa": "39614081257132168796771974921", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "39863152630368732911759489693", "exponent2": -187}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975159", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "11828808209815152295737807585", "exponent2": -191}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BABA", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BABA", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "18666600926102181999343978823", "exponent2": -196}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "CAUSAL_RECONSTRUCTION", "order": "BBAA"}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 0, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 0, "dimension": 168, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "44199792776184519346201666383", "exponent2": -184}, "positivity_gap_lower": {"mantissa": "4951760157141521099596496887", "exponent2": -92}}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 2, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 2, "dimension": 360, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "11343014341749153537209088217", "exponent2": -178}, "positivity_gap_lower": {"mantissa": "79228162514264337593543947989", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 4, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 4, "dimension": 300, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "6084074943996760764258698627", "exponent2": -180}, "positivity_gap_lower": {"mantissa": "19807040628566084398385987505", "exponent2": -94}}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 6, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 6, "dimension": 140, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "61766953243019163213645483137", "exponent2": -186}, "positivity_gap_lower": {"mantissa": "79228162514264337593543950285", "exponent2": -96}}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 8, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 8, "dimension": 36, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "6261860498640109816931407447", "exponent2": -190}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 1}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 2}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 3}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 4}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 5}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 6}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 7}
+{"stage": "REFERENCE_LINK", "order": "BBAA", "twice_spin": 10, "pair_index": 8}
+{"stage": "REFERENCE_PSD", "order": "BBAA", "twice_spin": 10, "dimension": 4, "positive_verified": true, "frobenius_squared_upper": {"mantissa": "40207031221357177142673017053", "exponent2": -198}, "positivity_gap_lower": {"mantissa": "39614081257132168796771975167", "exponent2": -95}}
+{"stage": "REFERENCE_CERTIFICATE_COMPLETED", "status": "QCCC_REFERENCE_EXCLUSION_CERTIFIED"}
