@@ -1,0 +1,22 @@
+import QuantumCausality
+
+#print axioms QuantumCausality.archived_margin_identity
+#print axioms QuantumCausality.archived_margin_positive
+#print axioms QuantumCausality.spectral_slack_positive
+#print axioms QuantumCausality.perturbation_margin_positive
+#print axioms QuantumCausality.adjusted_scalar_slack
+#print axioms QuantumCausality.fixed_shift_example
+#print axioms QuantumCausality.closed_noise_radius_inside
+#print axioms QuantumCausality.closed_noise_bound_identity
+#print axioms QuantumCausality.closed_noise_bound_positive
+#print axioms QuantumCausality.terminal_trace_arithmetic
+#print axioms QuantumCausality.labelled_level_counts
+#print axioms QuantumCausality.type_level_counts
+#print axioms QuantumCausality.terminal_type_inventory
+#print axioms QuantumCausality.labelled_node_count
+#print axioms QuantumCausality.type_node_count
+#print axioms QuantumCausality.labelled_edge_count
+#print axioms QuantumCausality.canonical_edge_count
+#print axioms QuantumCausality.zero_edge_count
+#print axioms QuantumCausality.labelled_projection_valid
+#print axioms QuantumCausality.canonical_lift_valid
