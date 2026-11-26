@@ -14,9 +14,9 @@ def typeHistories : Nat → List (List Bool)
   | 0 => [[]]
   | n + 1 =>
       (typeHistories n).flatMap fun h =>
-        ([false, true].filter fun b => h.count b < 2).map fun b => h ++ [b]
+        ([false, true].filter fun b => decide (h.count b < 2)).map fun b => h ++ [b]
 
-def typeWord (h : List Nat) : List Bool := h.map fun i => i ≥ 2
+def typeWord (h : List Nat) : List Bool := h.map fun i => decide (i ≥ 2)
 
 def canonicalAux (a b : Nat) : List Bool → List Nat
   | [] => []
@@ -58,7 +58,7 @@ theorem canonical_edge_count :
 
 theorem zero_edge_count : (64 : Nat) - 18 = 46 := by decide
 
--- Exhaustive finite Boolean checks; no numerical proposals or native_decide.
+-- Exhaustive finite Boolean checks using kernel reduction.
 theorem labelled_projection_valid :
     (List.range 5).all (fun n =>
       (labelledHistories n).all (fun h => (typeHistories n).contains (typeWord h))) = true := by
